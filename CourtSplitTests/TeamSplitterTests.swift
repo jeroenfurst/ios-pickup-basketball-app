@@ -1,0 +1,126 @@
+import XCTest
+@testable import CourtSplit
+
+final class TeamSplitterTests: XCTestCase {
+    func testEightPlayersAcrossTwoTeams() throws {
+        try assertSplit(count: 8, teamCount: 2, sizes: [4, 4])
+    }
+
+    func testThirteenPlayersAcrossThreeTeams() throws {
+        try assertSplit(count: 13, teamCount: 3, sizes: [4, 4, 5])
+    }
+
+    func testTwentyOnePlayersAcrossFourTeams() throws {
+        try assertSplit(count: 21, teamCount: 4, sizes: [5, 5, 5, 6])
+    }
+
+    func testMissingRatingsCountAsThreeAndStayUnset() throws {
+        let players = makePlayers([nil, 5, 3, 1])
+        let teams = try TeamSplitter.split(players, into: 2)
+
+        XCTAssertEqual(players[0].skill, 3)
+        XCTAssertEqual(teams.map(average), [3, 3])
+        XCTAssertNil(teams.flatMap { $0 }.first { $0.id == players[0].id }?.rating)
+    }
+
+    func testTooFewPlayersAreRejected() {
+        for teamCount in 2...4 {
+            let players = makePlayers(Array(repeating: nil, count: teamCount * 2 - 1))
+            XCTAssertThrowsError(try TeamSplitter.split(players, into: teamCount)) {
+                XCTAssertEqual($0 as? TeamSplitter.SplitError, .tooFewPlayers)
+            }
+        }
+    }
+
+    func testOnlyFeasibleTeamCountsAreOffered() {
+        XCTAssertEqual(TeamSplitter.teamCounts(for: 3), [])
+        XCTAssertEqual(TeamSplitter.teamCounts(for: 4), [2])
+        XCTAssertEqual(TeamSplitter.teamCounts(for: 6), [2, 3])
+        XCTAssertEqual(TeamSplitter.teamCounts(for: 8), [2, 3, 4])
+    }
+
+    func testDuplicateNamesStillRepresentSeparatePlayers() throws {
+        let players = (0..<8).map { _ in PlayerSnapshot(id: UUID(), name: "Sam", rating: 3) }
+        let teams = try TeamSplitter.split(players, into: 2)
+
+        assertUniqueMembership(teams, from: players)
+    }
+
+    func testSamePlayerCannotBePassedInTwice() {
+        let players = makePlayers([1, 2, 3, 4])
+        XCTAssertThrowsError(try TeamSplitter.split(players + [players[0]], into: 2)) {
+            XCTAssertEqual($0 as? TeamSplitter.SplitError, .duplicatePlayer)
+        }
+    }
+
+    func testSkewedRatingsBecomeMoreBalancedThanConsecutiveGroups() throws {
+        let players = makePlayers([5, 5, 5, 5, 5, 3, 1, 1, 1, 1, 1, 1, 1])
+        let consecutive = [Array(players[0..<5]), Array(players[5..<9]), Array(players[9..<13])]
+        let teams = try TeamSplitter.split(players, into: 3)
+
+        XCTAssertLessThan(spread(teams), spread(consecutive))
+        XCTAssertEqual(spread(teams), 0.5, accuracy: 0.0001)
+        assertUniqueMembership(teams, from: players)
+    }
+
+    func testShareTextContainsNamesAndNoRatings() {
+        let players = makePlayers([4, nil, 1, 5])
+        let teams = [Array(players.prefix(2)), Array(players.suffix(2))]
+
+        let expected = """
+        Court Split
+
+        Team 1
+        • Speler A
+        • Speler B
+
+        Team 2
+        • Speler C
+        • Speler D
+        """
+        XCTAssertEqual(TeamShareText.format(teams), expected)
+    }
+
+    func testInputDetectsChangesToSelectedPlayersAndTeamCount() {
+        let players = makePlayers([nil, 1, 2, 3, 4, 5])
+        let input = SplitInput(players: players, teamCount: 2)
+        XCTAssertEqual(input, SplitInput(players: players.reversed(), teamCount: 2))
+        XCTAssertNotEqual(input, SplitInput(players: Array(players.dropFirst()), teamCount: 2))
+        XCTAssertNotEqual(input, SplitInput(players: players, teamCount: 3))
+
+        var changed = players
+        changed[0] = PlayerSnapshot(id: players[0].id, name: "Gewijzigd", rating: nil)
+        XCTAssertNotEqual(input, SplitInput(players: changed, teamCount: 2))
+        changed[0] = PlayerSnapshot(id: players[0].id, name: players[0].name, rating: 3)
+        XCTAssertNotEqual(input, SplitInput(players: changed, teamCount: 2))
+    }
+
+    private func assertSplit(count: Int, teamCount: Int, sizes: [Int]) throws {
+        let players = makePlayers((0..<count).map { $0 % 5 + 1 })
+        let teams = try TeamSplitter.split(players, into: teamCount)
+
+        XCTAssertEqual(teams.map(\.count).sorted(), sizes)
+        assertUniqueMembership(teams, from: players)
+    }
+
+    private func assertUniqueMembership(_ teams: [[PlayerSnapshot]], from players: [PlayerSnapshot]) {
+        let assigned = teams.flatMap { $0 }.map(\.id)
+        XCTAssertEqual(assigned.count, players.count)
+        XCTAssertEqual(Set(assigned), Set(players.map(\.id)))
+    }
+
+    private func average(_ team: [PlayerSnapshot]) -> Double {
+        Double(team.map(\.skill).reduce(0, +)) / Double(team.count)
+    }
+
+    private func spread(_ teams: [[PlayerSnapshot]]) -> Double {
+        let averages = teams.map(average)
+        return averages.max()! - averages.min()!
+    }
+
+    private func makePlayers(_ ratings: [Int?]) -> [PlayerSnapshot] {
+        ratings.enumerated().map { index, rating in
+            PlayerSnapshot(id: UUID(), name: "Speler \(Character(UnicodeScalar(65 + index)!))", rating: rating)
+        }
+    }
+}

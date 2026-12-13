@@ -1,0 +1,113 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000003 /* CourtSplit/App/CourtSplitApp.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002; };
+		000000000000000000000006 /* CourtSplit/Domain/SplitInput.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005; };
+		000000000000000000000008 /* CourtSplit/Domain/TeamShareText.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
+		00000000000000000000000A /* CourtSplit/Domain/TeamSplitter.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009; };
+		00000000000000000000000D /* CourtSplit/Features/AttendanceView.swift build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C; };
+		00000000000000000000000F /* CourtSplit/Features/PlayerEditor.swift build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E; };
+		000000000000000000000011 /* CourtSplit/Features/PlayersView.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000010; };
+		000000000000000000000013 /* CourtSplit/Features/TeamResultView.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000012; };
+		000000000000000000000016 /* CourtSplit/Models/ExamplePlayers.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+		000000000000000000000018 /* CourtSplit/Models/Player.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017; };
+		00000000000000000000001B /* CourtSplit/Resources/Localizable.xcstrings build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
+		000000000000000000000027 /* CourtSplitTests/TeamSplitterTests.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000026; };
+		000000000000000000000034 /* CourtSplitUITests/CourtSplitFlowTests.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000033; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		00000000000000000000002A /* CourtSplitTests proxy */ = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001; proxyType = 1; remoteGlobalIDString = 000000000000000000000025; remoteInfo = CourtSplit; };
+		000000000000000000000037 /* CourtSplitUITests proxy */ = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001; proxyType = 1; remoteGlobalIDString = 000000000000000000000025; remoteInfo = CourtSplit; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000002 /* CourtSplit/App/CourtSplitApp.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtSplitApp.swift; sourceTree = "<group>"; };
+		000000000000000000000005 /* CourtSplit/Domain/SplitInput.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitInput.swift; sourceTree = "<group>"; };
+		000000000000000000000007 /* CourtSplit/Domain/TeamShareText.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamShareText.swift; sourceTree = "<group>"; };
+		000000000000000000000009 /* CourtSplit/Domain/TeamSplitter.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamSplitter.swift; sourceTree = "<group>"; };
+		00000000000000000000000C /* CourtSplit/Features/AttendanceView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceView.swift; sourceTree = "<group>"; };
+		00000000000000000000000E /* CourtSplit/Features/PlayerEditor.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEditor.swift; sourceTree = "<group>"; };
+		000000000000000000000010 /* CourtSplit/Features/PlayersView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersView.swift; sourceTree = "<group>"; };
+		000000000000000000000012 /* CourtSplit/Features/TeamResultView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamResultView.swift; sourceTree = "<group>"; };
+		000000000000000000000015 /* CourtSplit/Models/ExamplePlayers.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamplePlayers.swift; sourceTree = "<group>"; };
+		000000000000000000000017 /* CourtSplit/Models/Player.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
+		00000000000000000000001A /* CourtSplit/Resources/Localizable.xcstrings ref */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		00000000000000000000001E /* CourtSplit product */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CourtSplit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000026 /* CourtSplitTests/TeamSplitterTests.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamSplitterTests.swift; sourceTree = "<group>"; };
+		000000000000000000000029 /* CourtSplitTests product */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtSplitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000033 /* CourtSplitUITests/CourtSplitFlowTests.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtSplitFlowTests.swift; sourceTree = "<group>"; };
+		000000000000000000000036 /* CourtSplitUITests product */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtSplitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000020 /* CourtSplit PBXFrameworksBuildPhase */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002D /* CourtSplitTests PBXFrameworksBuildPhase */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000003A /* CourtSplitUITests PBXFrameworksBuildPhase */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000004 /* CourtSplit/App */ = {isa = PBXGroup; children = (000000000000000000000002); path = App; sourceTree = "<group>"; };
+		00000000000000000000000B /* CourtSplit/Domain */ = {isa = PBXGroup; children = (000000000000000000000005, 000000000000000000000007, 000000000000000000000009); path = Domain; sourceTree = "<group>"; };
+		000000000000000000000014 /* CourtSplit/Features */ = {isa = PBXGroup; children = (00000000000000000000000C, 00000000000000000000000E, 000000000000000000000010, 000000000000000000000012); path = Features; sourceTree = "<group>"; };
+		000000000000000000000019 /* CourtSplit/Models */ = {isa = PBXGroup; children = (000000000000000000000015, 000000000000000000000017); path = Models; sourceTree = "<group>"; };
+		00000000000000000000001C /* CourtSplit/Resources */ = {isa = PBXGroup; children = (00000000000000000000001A); path = Resources; sourceTree = "<group>"; };
+		00000000000000000000001D /* CourtSplit */ = {isa = PBXGroup; children = (000000000000000000000004, 00000000000000000000000B, 000000000000000000000014, 000000000000000000000019, 00000000000000000000001C); path = CourtSplit; sourceTree = "<group>"; };
+		000000000000000000000028 /* CourtSplitTests */ = {isa = PBXGroup; children = (000000000000000000000026); path = CourtSplitTests; sourceTree = "<group>"; };
+		000000000000000000000035 /* CourtSplitUITests */ = {isa = PBXGroup; children = (000000000000000000000033); path = CourtSplitUITests; sourceTree = "<group>"; };
+		000000000000000000000040 /* Products */ = {isa = PBXGroup; children = (00000000000000000000001E, 000000000000000000000029, 000000000000000000000036); name = Products; sourceTree = "<group>"; };
+		000000000000000000000041 /* main */ = {isa = PBXGroup; children = (00000000000000000000001D, 000000000000000000000028, 000000000000000000000035, 000000000000000000000040); sourceTree = "<group>"; };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000025 /* CourtSplit target */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000024; buildPhases = (00000000000000000000001F, 000000000000000000000020, 000000000000000000000021); buildRules = (); dependencies = (); name = CourtSplit; productName = CourtSplit; productReference = 00000000000000000000001E; productType = "com.apple.product-type.application"; };
+		000000000000000000000032 /* CourtSplitTests target */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000031; buildPhases = (00000000000000000000002C, 00000000000000000000002D, 00000000000000000000002E); buildRules = (); dependencies = (00000000000000000000002B); name = CourtSplitTests; productName = CourtSplitTests; productReference = 000000000000000000000029; productType = "com.apple.product-type.bundle.unit-test"; };
+		00000000000000000000003F /* CourtSplitUITests target */ = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000003E; buildPhases = (000000000000000000000039, 00000000000000000000003A, 00000000000000000000003B); buildRules = (); dependencies = (000000000000000000000038); name = CourtSplitUITests; productName = CourtSplitUITests; productReference = 000000000000000000000036; productType = "com.apple.product-type.bundle.ui-testing"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2700; TargetAttributes = {000000000000000000000025 = {CreatedOnToolsVersion = 27.0; }; 000000000000000000000032 = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; }; 00000000000000000000003F = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; };}; }; buildConfigurationList = 000000000000000000000044; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, Base); mainGroup = 000000000000000000000041; productRefGroup = 000000000000000000000040; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000025, 000000000000000000000032, 00000000000000000000003F); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000021 /* CourtSplit PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001B); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002E /* CourtSplitTests PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000003B /* CourtSplitUITests PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		00000000000000000000001F /* CourtSplit PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000003, 000000000000000000000006, 000000000000000000000008, 00000000000000000000000A, 00000000000000000000000D, 00000000000000000000000F, 000000000000000000000011, 000000000000000000000013, 000000000000000000000016, 000000000000000000000018); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002C /* CourtSplitTests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000027); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000000039 /* CourtSplitUITests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000034); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		00000000000000000000002B /* CourtSplitTests dependency */ = {isa = PBXTargetDependency; target = 000000000000000000000025; targetProxy = 00000000000000000000002A; };
+		000000000000000000000038 /* CourtSplitUITests dependency */ = {isa = PBXTargetDependency; target = 000000000000000000000025; targetProxy = 000000000000000000000037; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000022 /* CourtSplit Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; INFOPLIST_KEY_CFBundleDisplayName = "Court Split"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; SWIFT_EMIT_LOC_STRINGS = YES; ENABLE_TESTABILITY = YES;}; name = Debug; };
+		000000000000000000000023 /* CourtSplit Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; INFOPLIST_KEY_CFBundleDisplayName = "Court Split"; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+		00000000000000000000002F /* CourtSplitTests Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CourtSplit.app/CourtSplit"; BUNDLE_LOADER = "$(TEST_HOST)"; }; name = Debug; };
+		000000000000000000000030 /* CourtSplitTests Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/CourtSplit.app/CourtSplit"; BUNDLE_LOADER = "$(TEST_HOST)"; }; name = Release; };
+		00000000000000000000003C /* CourtSplitUITests Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = CourtSplit; }; name = Debug; };
+		00000000000000000000003D /* CourtSplitUITests Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = nl.courtsplit.app.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; TARGETED_DEVICE_FAMILY = 1; TEST_TARGET_NAME = CourtSplit; }; name = Release; };
+		000000000000000000000042 /* project Debug */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;}; name = Debug; };
+		000000000000000000000043 /* project Release */ = {isa = XCBuildConfiguration; buildSettings = {CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000024 /* configList CourtSplit */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000022, 000000000000000000000023); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000031 /* configList CourtSplitTests */ = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000002F, 000000000000000000000030); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		00000000000000000000003E /* configList CourtSplitUITests */ = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000003C, 00000000000000000000003D); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000000044 /* configList project */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000042, 000000000000000000000043); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}

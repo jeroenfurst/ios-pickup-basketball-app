@@ -1,0 +1,42 @@
+name: iOS CI
+
+on:
+  push:
+    branches: [main, codex/court-split-simulator]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Selecteer Xcode 27
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
+          xcodebuild -version
+      - name: Bouw voor de iPhone-simulator
+        run: |
+          xcodebuild build -project CourtSplit.xcodeproj -scheme CourtSplit \
+            -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+      - name: Kies een beschikbare iPhone
+        run: |
+          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"].startswith("iPhone")))')
+          echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
+          xcrun simctl list devices available
+      - name: Draai unit-tests en de UI-flow
+        run: |
+          xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
+            -destination "platform=iOS Simulator,id=$DEVICE_ID" -parallel-testing-enabled NO \
+            -resultBundlePath CourtSplit.xcresult CODE_SIGNING_ALLOWED=NO
+      - name: Bewaar testresultaten
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: CourtSplit-testresultaten
+          path: CourtSplit.xcresult
+          if-no-files-found: ignore
