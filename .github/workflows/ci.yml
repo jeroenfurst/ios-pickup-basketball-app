@@ -11,13 +11,13 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - name: Selecteer Xcode 27
+      - name: Selecteer Xcode 26.6
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
+          sudo xcode-select -s /Applications/Xcode_26.6.app/Contents/Developer
           xcodebuild -version
       - name: Bouw voor de iPhone-simulator
         run: |
@@ -25,9 +25,12 @@ jobs:
             -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
       - name: Kies een beschikbare iPhone
         run: |
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"].startswith("iPhone")))')
+          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; devices=json.load(sys.stdin)["devices"]; print(next(device["udid"] for runtime in sorted(devices, reverse=True) for device in devices[runtime] if device["name"] == "iPhone 17"))')
           echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
           xcrun simctl list devices available
+      - name: Start de iPhone-simulator
+        timeout-minutes: 5
+        run: xcrun simctl bootstatus "$DEVICE_ID" -b
       - name: Draai unit-tests en de UI-flow
         run: |
           xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
