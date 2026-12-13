@@ -32,15 +32,6 @@ final class CourtSplitFlowTests: XCTestCase {
         let makeTeams = app.buttons["make-teams"]
         XCTAssertTrue(makeTeams.waitForExistence(timeout: 5))
 
-        let search = app.searchFields.firstMatch
-        XCTAssertTrue(search.exists)
-        search.tap()
-        search.typeText("Cato")
-        XCTAssertTrue(app.buttons["attendance-Cato Test"].exists)
-        XCTAssertFalse(app.buttons["attendance-Bo Test"].exists)
-        let cancelSearch = app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "Annuleer", "Cancel"))
-        cancelSearch.firstMatch.tap()
-
         let bulkSelection = app.buttons["bulk-selection"]
         bulkSelection.tap()
         app.buttons["Selecteer iedereen"].tap()
@@ -71,5 +62,12 @@ final class CourtSplitFlowTests: XCTestCase {
         app.buttons["Deselecteer iedereen"].tap()
         XCTAssertTrue(app.staticTexts["De vorige indeling is vervallen."].exists)
         XCTAssertFalse(makeTeams.isEnabled)
+
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.exists)
+        search.tap()
+        search.typeText("Cato")
+        XCTAssertTrue(app.buttons["attendance-Cato Test"].exists)
+        XCTAssertFalse(app.buttons["attendance-Bo Test"].exists)
     }
 }
