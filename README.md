@@ -48,6 +48,8 @@ Kandidaten voor fase 2 zijn een wedstrijdschema met timer, wisselrotaties met ee
 | `APP_STORE_CONNECT_PRIVATE_KEY` | Volledige inhoud van het bijbehorende .p8-bestand |
 
 3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v0.1.0`. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
-4. Wacht tot de build is verwerkt. Vul zo nodig de exportcompliance in en wijs de build in het tabblad **TestFlight** toe aan een interne testgroep. Voor externe testers gelden de stappen voor TestFlight Beta App Review.
+4. Wacht tot de build is verwerkt en controleer in **TestFlight** of hij is toegewezen aan de interne testgroep. Voor externe testers gelden de stappen voor TestFlight Beta App Review.
+
+Court Split implementeert geen eigen encryptie. Xcode zet daarom `ITSAppUsesNonExemptEncryption` op `false` in de app. CI controleert deze waarde in het Release-archief. Beoordeel de instelling opnieuw als de app encryptie of externe afhankelijkheden toevoegt.
 
 [Builds uploaden](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) · [Interne testers toevoegen](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) · [TestFlight bij Apple](https://developer.apple.com/testflight/)
