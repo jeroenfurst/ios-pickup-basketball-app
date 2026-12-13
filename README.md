@@ -13,7 +13,7 @@ xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit \
   -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 ```
 
-GitHub Actions volgt de opzet van Slangenwissel. De workflow selecteert Xcode 26.6, bouwt voor de simulator en start een schone iPhone 17-simulator. Daarna draait hij de unit- en UI-tests en bewaart hij het testresultaat. De UI-test gebruikt een eigen lege database, voegt spelers toe, herstart de app, deelt een indeling via **Kopieer** en controleert dat een gewijzigde selectie de oude indeling laat vervallen. De unit-test controleert de exacte tekst die wordt gedeeld.
+GitHub Actions volgt de opzet van Slangenwissel. De workflow selecteert Xcode 27, bouwt voor de simulator en controleert het Release-archief zonder ondertekening. Daarna draait hij de unit- en UI-tests op een beschikbare iPhone-simulator en bewaart hij het testresultaat. De UI-test gebruikt een eigen lege database, voegt spelers toe, herstart de app, deelt een indeling via **Kopieer** en controleert dat een gewijzigde selectie de oude indeling laat vervallen. De unit-test controleert de exacte tekst die wordt gedeeld.
 
 ## Hoe de indeling werkt
 
@@ -26,3 +26,24 @@ Vervolgens zoekt het algoritme steeds de beste ruil tussen twee spelers uit vers
 ## Roadmap voor Court Split Pro
 
 Kandidaten voor fase 2 zijn een wedstrijdschema met timer, wisselrotaties met eerlijke speeltijd, handmatig schuiven en spelers vastzetten, en trainingshistorie. Een apart Pro-onderdeel kan later de teams als waarden uit `TeamSplitter` ontvangen via het resultatenscherm. Handmatige aanpassingen kunnen op een eigen kopie werken en historie kan een eigen opslagmodel krijgen. De basisflow blijft gratis.
+
+## TestFlight voorbereiden
+
+1. Registreer een expliciete Bundle ID in het Apple Developer Program en maak daarmee de iOS-app **Court Split** aan in App Store Connect. Het project gebruikt standaard `nl.courtsplit.app`. Vul in GitHub onder **Settings → Secrets and variables → Actions → Variables** de gekozen identifier in bij `APP_BUNDLE_ID`.
+2. Maak voor die identifier een **App Store Connect-provisioningprofiel** en een **Apple Distribution-certificaat** met privésleutel. Maak een App Store Connect-team-API-sleutel met een rol die builds mag uploaden. Voeg de volgende waarden toe als **Actions-secrets**.
+
+| Secret | Waarde |
+| --- | --- |
+| `APPLE_TEAM_ID` | Team-ID van het Apple Developer-account |
+| `APPLE_CERTIFICATE_P12_BASE64` | Base64 van het exportbestand met het distributiecertificaat en de privésleutel |
+| `APPLE_CERTIFICATE_PASSWORD` | Wachtwoord van het .p12-bestand |
+| `APPLE_PROVISIONING_PROFILE_BASE64` | Base64 van het .mobileprovision-bestand |
+| `APPLE_PROVISIONING_PROFILE_NAME` | Naam uit het provisioningprofiel |
+| `APP_STORE_CONNECT_KEY_ID` | Key ID van de teamsleutel |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID van het App Store Connect-team |
+| `APP_STORE_CONNECT_PRIVATE_KEY` | Volledige inhoud van het bijbehorende .p8-bestand |
+
+3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v0.1.0`. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
+4. Wacht tot de build is verwerkt. Vul zo nodig de exportcompliance in en wijs de build in het tabblad **TestFlight** toe aan een interne testgroep. Voor externe testers gelden de stappen voor TestFlight Beta App Review.
+
+[Builds uploaden](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/) · [Interne testers toevoegen](https://developer.apple.com/help/app-store-connect/test-a-beta-version/add-internal-testers/) · [TestFlight bij Apple](https://developer.apple.com/testflight/)
