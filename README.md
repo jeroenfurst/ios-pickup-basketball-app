@@ -15,6 +15,10 @@ xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit \
 
 GitHub Actions volgt de opzet van Slangenwissel. De workflow selecteert Xcode 27, bouwt voor de simulator en controleert het Release-archief zonder ondertekening. Daarna draait hij de unit- en UI-tests op een beschikbare iPhone-simulator en bewaart hij het testresultaat. De UI-test gebruikt een eigen lege database, voegt spelers toe, herstart de app, deelt een indeling via **Kopieer** en controleert dat een gewijzigde selectie de oude indeling laat vervallen. De unit-test controleert de exacte tekst die wordt gedeeld.
 
+## Huisstijl en logo
+
+Het logo is een basketbal die in het midden in twee teamkleuren is gesplitst: oranje en blauw op marineblauw. `CourtSplit/Design/Theme.swift` bevat het kleurenpalet (licht en donker), de teamkleuren, de spelersavatar, de niveaustippen en de knopstijlen. `CourtSplit/Design/CourtLogo.swift` tekent het logo als SwiftUI-vorm, zodat het scherp blijft op elk formaat. Het appicoon komt uit `scripts/make_app_icon.py` (`pip install pillow`, daarna `python scripts/make_app_icon.py`). Houd de geometrie van het script en van `CourtLogo.swift` gelijk. De accentkleur staat ook in `AccentColor.colorset`.
+
 ## Hoe de indeling werkt
 
 `TeamSplitter` bevat zuivere Swift. Elk team krijgt eerst een vaste capaciteit. Eventuele restspelers verhogen de capaciteit van de eerste teams met één. Daarna worden de spelers van hoog naar laag op niveau doorlopen. Een oningevuld niveau telt als 3. Iedere speler gaat naar het team met de laagste huidige som gedeeld door zijn eindcapaciteit, zolang er plek is.

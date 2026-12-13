@@ -12,15 +12,34 @@ struct TeamResultView: View {
                 ForEach(teams.indices, id: \.self) { index in
                     Section {
                         ForEach(teams[index]) { player in
-                            Text(player.name)
+                            HStack(spacing: 12) {
+                                PlayerAvatar(name: player.name, color: Theme.teamColor(index))
+                                Text(player.name)
+                            }
+                            .frame(minHeight: 44)
+                            .courtRowBackground()
                         }
                     } header: {
-                        Text(TeamShareText.teamName(index + 1))
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("result-team-\(index + 1)")
+                        HStack(spacing: 8) {
+                            Circle()
+                                .fill(Theme.teamColor(index))
+                                .frame(width: 12, height: 12)
+                                .accessibilityHidden(true)
+                            Text(TeamShareText.teamName(index + 1))
+                                .font(.system(.headline, design: .rounded, weight: .bold))
+                                .foregroundStyle(.primary)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("result-team-\(index + 1)")
+                            Spacer()
+                            Text("\(teams[index].count) spelers")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .textCase(nil)
                     }
                 }
             }
+            .courtListStyle()
             .navigationTitle("Teamindeling")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -37,9 +56,8 @@ struct TeamResultView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 Button(action: redistribute) {
                     Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
-                        .frame(maxWidth: .infinity, minHeight: 30)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(CourtSecondaryButtonStyle())
                 .padding(.horizontal)
                 .padding(.vertical, 8)
                 .background(.bar)

@@ -39,19 +39,29 @@ struct AttendanceView: View {
             Group {
                 if players.isEmpty {
                     ContentUnavailableView {
-                        Label("Voeg eerst spelers toe", systemImage: "person.2")
+                        VStack(spacing: 16) {
+                            CourtLogoMark()
+                                .frame(width: 96, height: 96)
+                            Text("Voeg eerst spelers toe")
+                                .font(.system(.title2, design: .rounded, weight: .bold))
+                        }
                     } description: {
                         Text("Maak een spelerslijst om aan te geven wie er vandaag meedoet.")
                     } actions: {
                         Button("Naar spelers", action: openPlayers)
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(CourtPrimaryButtonStyle())
+                            .frame(maxWidth: 260)
                     }
+                    .background(Theme.background.ignoresSafeArea())
                 } else {
                     attendanceList
                 }
             }
             .navigationTitle("Indelen")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) { CourtWordmark() }
+            }
             .sheet(isPresented: $showsResult) {
                 if let validResult {
                     TeamResultView(teams: validResult.teams, redistribute: makeTeams)
@@ -89,8 +99,9 @@ struct AttendanceView: View {
                         }
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.vertical, 6)
             }
+            .courtRowBackground()
 
             Section("Spelers") {
                 ForEach(players) { player in
@@ -98,23 +109,30 @@ struct AttendanceView: View {
                     Button {
                         updateSelection(player.id, isSelected: !isSelected)
                     } label: {
-                        HStack {
+                        HStack(spacing: 12) {
+                            PlayerAvatar(
+                                name: player.name,
+                                color: isSelected ? Theme.orange : Theme.separator
+                            )
                             Text(player.name)
                                 .foregroundStyle(.primary)
                             Spacer(minLength: 8)
                             Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                                .font(.title3)
+                                .foregroundStyle(isSelected ? Theme.accent : Color.secondary)
                                 .accessibilityHidden(true)
                         }
-                        .frame(minHeight: 44)
+                        .frame(minHeight: 48)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .courtRowBackground()
                     .accessibilityValue(isSelected ? Text("Aanwezig") : Text("Afwezig"))
                     .accessibilityIdentifier("attendance-\(player.name)")
                 }
             }
         }
+        .courtListStyle()
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 6) {
                 if needsNewSplit {
@@ -127,9 +145,8 @@ struct AttendanceView: View {
                     showsResult = validResult != nil
                 } label: {
                     Text(validResult == nil ? LocalizedStringKey("Maak teams") : "Bekijk teams")
-                        .frame(maxWidth: .infinity, minHeight: 30)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(CourtPrimaryButtonStyle())
                 .disabled(teamOptions.isEmpty)
                 .accessibilityIdentifier("make-teams")
             }
@@ -140,9 +157,14 @@ struct AttendanceView: View {
     }
 
     private var attendanceCount: some View {
-        Label("\(selectedPlayers.count) aanwezig", systemImage: "person.2.fill")
-            .font(.subheadline.weight(.semibold))
-            .monospacedDigit()
+        Label {
+            Text("\(selectedPlayers.count) aanwezig")
+        } icon: {
+            Image(systemName: "person.2.fill")
+                .foregroundStyle(Theme.accent)
+        }
+        .font(.system(.title3, design: .rounded, weight: .bold))
+        .monospacedDigit()
             .accessibilityIdentifier("attendance-count")
     }
 
@@ -169,8 +191,11 @@ struct AttendanceView: View {
                 }
             } label: {
                 Label("\(teamCount) teams", systemImage: "chevron.up.chevron.down")
-                    .font(.subheadline)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Theme.accent)
+                    .padding(.horizontal, 14)
                     .frame(minHeight: 44)
+                    .background(Theme.accent.opacity(0.12), in: Capsule())
             }
             .accessibilityIdentifier("team-count")
         }

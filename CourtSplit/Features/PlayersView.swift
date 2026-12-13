@@ -22,13 +22,20 @@ struct PlayersView: View {
             Group {
                 if players.isEmpty {
                     ContentUnavailableView {
-                        Label("Nog geen spelers", systemImage: "person.crop.circle")
+                        VStack(spacing: 16) {
+                            CourtLogoMark()
+                                .frame(width: 96, height: 96)
+                            Text("Nog geen spelers")
+                                .font(.system(.title2, design: .rounded, weight: .bold))
+                        }
                     } description: {
                         Text("Voeg je eigen spelers toe of probeer Court Split met fictieve spelers.")
                     } actions: {
                         exampleButton
-                            .buttonStyle(.bordered)
+                            .buttonStyle(CourtSecondaryButtonStyle())
+                            .frame(maxWidth: 320)
                     }
+                    .background(Theme.background.ignoresSafeArea())
                 } else {
                     playerList
                 }
@@ -36,6 +43,7 @@ struct PlayersView: View {
             .navigationTitle("Spelers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { CourtWordmark() }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         editor = EditorRoute(player: nil)
@@ -72,19 +80,26 @@ struct PlayersView: View {
                     Button {
                         editor = EditorRoute(player: player)
                     } label: {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(player.name)
-                                .foregroundStyle(.primary)
-                            if let rating = player.rating {
-                                Text("Niveau \(rating) van 5")
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                        HStack(spacing: 12) {
+                            PlayerAvatar(name: player.name)
+                            VStack(alignment: .leading, spacing: 5) {
+                                Text(player.name)
+                                    .foregroundStyle(.primary)
+                                if let rating = player.rating {
+                                    RatingDots(rating: rating)
+                                }
                             }
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .courtRowBackground()
                     .accessibilityIdentifier("roster-\(player.name)")
                     .swipeActions {
                         Button(role: .destructive) {
@@ -96,9 +111,10 @@ struct PlayersView: View {
                 }
             }
             if !missingExamples.isEmpty {
-                Section { exampleButton }
+                Section { exampleButton.courtRowBackground() }
             }
         }
+        .courtListStyle()
     }
 
     private var exampleButton: some View {
@@ -110,6 +126,7 @@ struct PlayersView: View {
             }
         } label: {
             Label("Voeg voorbeeldspelers toe", systemImage: "person.2.badge.plus")
+                .frame(minHeight: 44)
         }
         .accessibilityIdentifier("add-examples")
     }

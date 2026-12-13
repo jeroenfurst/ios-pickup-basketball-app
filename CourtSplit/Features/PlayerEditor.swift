@@ -25,12 +25,21 @@ struct PlayerEditor: View {
         NavigationStack {
             Form {
                 Section {
+                    HStack {
+                        Spacer()
+                        PlayerAvatar(name: trimmedName, size: 72)
+                        Spacer()
+                    }
+                    .listRowBackground(Color.clear)
+                }
+                Section {
                     TextField("Naam", text: $name)
                         .textContentType(.name)
                         .textInputAutocapitalization(.words)
                         .focused($nameFocused)
                         .accessibilityIdentifier("player-name")
                 }
+                .listRowBackground(Theme.card)
                 Section {
                     Picker("Vaardigheidsniveau", selection: $rating) {
                         Text("Niet ingesteld").tag(nil as Int?)
@@ -42,7 +51,9 @@ struct PlayerEditor: View {
                 } footer: {
                     Text("Zonder niveau telt een speler mee als niveau 3.")
                 }
+                .listRowBackground(Theme.card)
             }
+            .courtListStyle()
             .navigationTitle(isNewPlayer ? LocalizedStringKey("Speler toevoegen") : "Speler wijzigen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
