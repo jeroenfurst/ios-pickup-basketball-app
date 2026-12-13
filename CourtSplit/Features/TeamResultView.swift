@@ -23,17 +23,34 @@ struct TeamResultView: View {
                             if isSwapping {
                                 swapButton(player, teamIndex: index)
                             } else {
-                                playerLabel(player)
+                                playerLabel(player, teamIndex: index)
+                                    .frame(minHeight: 44)
+                                    .courtRowBackground()
                                     .accessibilityIdentifier("team-\(index + 1)-\(player.name)")
                             }
                         }
                     } header: {
-                        Text("Team \(index + 1) · \(teams[index].count) spelers")
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier("result-team-\(index + 1)")
+                        HStack(spacing: 8) {
+                            Circle()
+                                .fill(Theme.teamColor(index))
+                                .frame(width: 12, height: 12)
+                                .accessibilityHidden(true)
+                            Text("Team \(index + 1)")
+                                .font(.system(.headline, design: .rounded, weight: .bold))
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Text("\(teams[index].count) spelers")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .textCase(nil)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityAddTraits(.isHeader)
+                        .accessibilityIdentifier("result-team-\(index + 1)")
                     }
                 }
             }
+            .courtListStyle()
             .navigationTitle("Teamindeling")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -67,9 +84,8 @@ struct TeamResultView: View {
                 } else {
                     Button(action: redistribute) {
                         Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
-                            .frame(maxWidth: .infinity, minHeight: 30)
                     }
-                    .buttonStyle(.bordered)
+                    .buttonStyle(CourtSecondaryButtonStyle())
                     .padding(.horizontal)
                     .padding(.vertical, 8)
                     .background(.bar)
@@ -92,11 +108,11 @@ struct TeamResultView: View {
             }
         } label: {
             HStack {
-                playerLabel(player)
+                playerLabel(player, teamIndex: teamIndex)
                 Spacer()
                 if isFirst {
                     Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(Color.accentColor)
+                        .foregroundStyle(Theme.accent)
                         .accessibilityHidden(true)
                 }
             }
@@ -104,18 +120,22 @@ struct TeamResultView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .courtRowBackground()
         .disabled(firstTeam == teamIndex && !isFirst)
         .accessibilityValue(isFirst ? Text("Geselecteerd om te wisselen") : Text(""))
         .accessibilityIdentifier("swap-team-\(teamIndex + 1)-\(player.name)")
     }
 
-    private func playerLabel(_ player: PlayerSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(player.name)
-            if !player.positions.isEmpty {
-                Text(BasketballPosition.summary(player.positions))
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+    private func playerLabel(_ player: PlayerSnapshot, teamIndex: Int) -> some View {
+        HStack(spacing: 12) {
+            PlayerAvatar(name: player.name, color: Theme.teamColor(teamIndex))
+            VStack(alignment: .leading, spacing: 3) {
+                Text(player.name)
+                if !player.positions.isEmpty {
+                    Text(BasketballPosition.summary(player.positions))
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .accessibilityElement(children: .combine)

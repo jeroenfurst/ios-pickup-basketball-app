@@ -26,6 +26,7 @@ struct CourtSplitApp: App {
             if let store {
                 CourtSplitTabs()
                     .modelContainer(store)
+                    .tint(Theme.accent)
             } else {
                 ContentUnavailableView(
                     "Spelerslijst onbeschikbaar",
@@ -45,11 +46,11 @@ private struct CourtSplitTabs: View {
     var body: some View {
         TabView(selection: $tab) {
             AttendanceView(openPlayers: { tab = .players })
-                .tabItem { Label("Indelen", systemImage: "person.2") }
+                .tabItem { Label("Indelen", systemImage: "person.2.fill") }
                 .tag(Tab.attendance)
 
             PlayersView()
-                .tabItem { Label("Spelers", systemImage: "person.crop.circle") }
+                .tabItem { Label("Spelers", systemImage: "person.crop.circle.fill") }
                 .tag(Tab.players)
         }
     }

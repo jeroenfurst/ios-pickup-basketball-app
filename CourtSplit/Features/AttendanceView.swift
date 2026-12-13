@@ -38,13 +38,20 @@ struct AttendanceView: View {
             Group {
                 if players.isEmpty {
                     ContentUnavailableView {
-                        Label("Voeg eerst spelers toe", systemImage: "person.2")
+                        VStack(spacing: 16) {
+                            CourtLogoMark()
+                                .frame(width: 96, height: 96)
+                            Text("Voeg eerst spelers toe")
+                                .font(.system(.title2, design: .rounded, weight: .bold))
+                        }
                     } description: {
                         Text("Maak een spelerslijst om aan te geven wie er vandaag meedoet.")
                     } actions: {
                         Button("Naar spelers", action: openPlayers)
-                            .buttonStyle(.borderedProminent)
+                            .buttonStyle(CourtPrimaryButtonStyle())
+                            .frame(maxWidth: 260)
                     }
+                    .background(Theme.background.ignoresSafeArea())
                 } else {
                     attendanceList
                 }
@@ -52,6 +59,7 @@ struct AttendanceView: View {
             .navigationTitle("Indelen")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { CourtWordmark() }
                 if !players.isEmpty {
                     ToolbarItem(placement: .primaryAction) { selectionMenu }
                 }
@@ -81,10 +89,15 @@ struct AttendanceView: View {
         let matches = Player.matching(search, in: players)
         return List {
             Section {
-                Label("\(selectedPlayers.count) van \(players.count) aanwezig", systemImage: "person.2.fill")
-                    .font(.subheadline.weight(.semibold))
-                    .monospacedDigit()
-                    .accessibilityIdentifier("attendance-count")
+                Label {
+                    Text("\(selectedPlayers.count) van \(players.count) aanwezig")
+                } icon: {
+                    Image(systemName: "person.2.fill")
+                        .foregroundStyle(Theme.accent)
+                }
+                .font(.system(.headline, design: .rounded, weight: .bold))
+                .monospacedDigit()
+                .accessibilityIdentifier("attendance-count")
                 ViewThatFits(in: .horizontal) {
                     HStack {
                         teamPicker
@@ -97,6 +110,7 @@ struct AttendanceView: View {
                     }
                 }
             }
+            .courtRowBackground()
 
             Section("Spelers") {
                 if matches.isEmpty {
@@ -107,6 +121,7 @@ struct AttendanceView: View {
                 }
             }
         }
+        .courtListStyle()
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Zoek speler")
         .safeAreaInset(edge: .bottom, spacing: 0) { splitAction }
     }
@@ -121,7 +136,12 @@ struct AttendanceView: View {
                 selectedIDs.insert(player.id)
             }
         } label: {
-            HStack {
+            HStack(spacing: 12) {
+                PlayerAvatar(
+                    name: player.name,
+                    color: isSelected ? Theme.orange : Theme.separator,
+                    foreground: isSelected ? Theme.ink : .primary
+                )
                 VStack(alignment: .leading, spacing: 3) {
                     Text(player.name)
                         .foregroundStyle(.primary)
@@ -133,13 +153,15 @@ struct AttendanceView: View {
                 }
                 Spacer(minLength: 8)
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    .font(.title3)
+                    .foregroundStyle(isSelected ? Theme.accent : Color.secondary)
                     .accessibilityHidden(true)
             }
-            .frame(minHeight: 44)
+            .frame(minHeight: 48)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .courtRowBackground()
         .accessibilityValue(isSelected ? Text("Aanwezig") : Text("Afwezig"))
         .accessibilityIdentifier("attendance-\(player.name)")
     }
@@ -179,9 +201,8 @@ struct AttendanceView: View {
                 showsResult = validResult != nil
             } label: {
                 Text(validResult == nil ? LocalizedStringKey("Maak teams") : "Bekijk teams")
-                    .frame(maxWidth: .infinity, minHeight: 30)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(CourtPrimaryButtonStyle())
             .disabled(!teamOptions.contains(teamCount))
             .accessibilityIdentifier("make-teams")
         }
@@ -204,8 +225,7 @@ struct AttendanceView: View {
                 }
             }
         } label: {
-            Label("\(teamCount) teams", systemImage: "chevron.up.chevron.down")
-                .frame(minHeight: 44)
+            settingLabel("\(teamCount) teams")
         }
         .disabled(teamOptions.isEmpty)
         .accessibilityIdentifier("team-count")
@@ -225,10 +245,18 @@ struct AttendanceView: View {
                 }
             }
         } label: {
-            Label("Minimaal \(minimumTeamSize) per team", systemImage: "chevron.up.chevron.down")
-                .frame(minHeight: 44)
+            settingLabel("Minimaal \(minimumTeamSize) per team")
         }
         .accessibilityIdentifier("minimum-team-size")
+    }
+
+    private func settingLabel(_ title: LocalizedStringKey) -> some View {
+        Label(title, systemImage: "chevron.up.chevron.down")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(Theme.accent)
+            .padding(.horizontal, 12)
+            .frame(minHeight: 44)
+            .background(Theme.accent.opacity(0.12), in: Capsule())
     }
 
     private func replaceSelection(with ids: Set<UUID>) {

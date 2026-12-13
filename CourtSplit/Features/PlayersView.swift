@@ -20,10 +20,16 @@ struct PlayersView: View {
             Group {
                 if players.isEmpty {
                     ContentUnavailableView {
-                        Label("Nog geen spelers", systemImage: "person.crop.circle")
+                        VStack(spacing: 16) {
+                            CourtLogoMark()
+                                .frame(width: 96, height: 96)
+                            Text("Nog geen spelers")
+                                .font(.system(.title2, design: .rounded, weight: .bold))
+                        }
                     } description: {
                         Text("Tik op het plusteken om een speler toe te voegen.")
                     }
+                    .background(Theme.background.ignoresSafeArea())
                 } else {
                     playerList
                 }
@@ -31,6 +37,7 @@ struct PlayersView: View {
             .navigationTitle("Spelers")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .principal) { CourtWordmark() }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         editor = EditorRoute(player: nil)
@@ -69,24 +76,35 @@ struct PlayersView: View {
                     Button {
                         editor = EditorRoute(player: player)
                     } label: {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(player.name)
-                                .foregroundStyle(.primary)
-                            if let rating = player.rating {
-                                Text(PlayerEditor.levelLabel(rating))
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
+                        HStack(spacing: 12) {
+                            PlayerAvatar(name: player.name)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text(player.name)
+                                    .foregroundStyle(.primary)
+                                if let rating = player.rating {
+                                    Text(PlayerEditor.levelLabel(rating))
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                    RatingDots(rating: rating)
+                                        .accessibilityHidden(true)
+                                }
+                                if !player.positions.isEmpty {
+                                    Text(BasketballPosition.summary(player.positions))
+                                        .font(.subheadline)
+                                        .foregroundStyle(.secondary)
+                                }
                             }
-                            if !player.positions.isEmpty {
-                                Text(BasketballPosition.summary(player.positions))
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
+                            Spacer(minLength: 8)
+                            Image(systemName: "chevron.right")
+                                .font(.footnote.weight(.semibold))
+                                .foregroundStyle(.tertiary)
+                                .accessibilityHidden(true)
                         }
-                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    .courtRowBackground()
                     .accessibilityIdentifier("roster-\(player.name)")
                     .swipeActions {
                         Button(role: .destructive) {
@@ -98,6 +116,7 @@ struct PlayersView: View {
                 }
             }
         }
+        .courtListStyle()
         .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Zoek speler")
         .overlay {
             if matches.isEmpty {
