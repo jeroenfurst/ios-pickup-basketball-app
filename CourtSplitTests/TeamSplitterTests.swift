@@ -54,12 +54,14 @@ final class TeamSplitterTests: XCTestCase {
     }
 
     func testSkewedRatingsBecomeMoreBalancedThanConsecutiveGroups() throws {
-        let players = makePlayers([5, 5, 5, 5, 5, 3, 1, 1, 1, 1, 1, 1, 1])
+        // The initial greedy assignment has averages 3.2, 3.0 and 2.75.
+        // A 5-for-4 swap makes all three averages 3.0.
+        let players = makePlayers([5, 5, 5, 5, 5, 4, 4, 1, 1, 1, 1, 1, 1])
         let consecutive = [Array(players[0..<5]), Array(players[5..<9]), Array(players[9..<13])]
         let teams = try TeamSplitter.split(players, into: 3)
 
         XCTAssertLessThan(spread(teams), spread(consecutive))
-        XCTAssertEqual(spread(teams), 0.5, accuracy: 0.0001)
+        XCTAssertEqual(teams.map(average), [3, 3, 3])
         assertUniqueMembership(teams, from: players)
     }
 
