@@ -5,7 +5,7 @@ final class CourtSplitFlowTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    func testAddPlayersRelaunchSplitAndOpenShareSheet() {
+    func testAddPlayersRelaunchSearchSplitAndSwap() {
         let app = XCUIApplication()
         app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(nl)", "-AppleLocale", "nl_NL"]
@@ -31,35 +31,44 @@ final class CourtSplitFlowTests: XCTestCase {
 
         let makeTeams = app.buttons["make-teams"]
         XCTAssertTrue(makeTeams.waitForExistence(timeout: 5))
-        XCTAssertFalse(makeTeams.isEnabled)
-        for name in names {
-            app.buttons["attendance-\(name)"].tap()
-        }
+
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.exists)
+        search.tap()
+        search.typeText("Cato")
+        XCTAssertTrue(app.buttons["attendance-Cato Test"].exists)
+        XCTAssertFalse(app.buttons["attendance-Bo Test"].exists)
+        let cancelSearch = app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "Annuleer", "Cancel"))
+        cancelSearch.firstMatch.tap()
+
+        let bulkSelection = app.buttons["bulk-selection"]
+        bulkSelection.tap()
+        app.buttons["Selecteer iedereen"].tap()
+        XCTAssertFalse(makeTeams.isEnabled, "Vier spelers zijn te weinig bij het standaardminimum van vier per team.")
+        app.buttons["minimum-team-size"].tap()
+        app.buttons["2 spelers"].tap()
         XCTAssertTrue(makeTeams.isEnabled)
         makeTeams.tap()
 
-        let share = app.buttons["share-teams"]
-        XCTAssertTrue(share.waitForExistence(timeout: 5))
-        for name in names {
-            XCTAssertTrue(app.staticTexts[name].exists)
-        }
-        XCTAssertTrue(app.staticTexts["result-team-1"].exists)
-        XCTAssertTrue(app.staticTexts["result-team-2"].exists)
-        app.buttons["Opnieuw verdelen"].tap()
-        share.tap()
-
-        let copy = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@ OR label == %@", "Kopieer", "Copy")).firstMatch
-        if !copy.waitForExistence(timeout: 5) || !copy.isHittable {
-            app.swipeUp()
-        }
-        XCTAssertTrue(copy.waitForExistence(timeout: 5), app.debugDescription)
-        copy.tap()
+        let enableSwap = app.buttons["toggle-swap"]
+        XCTAssertTrue(enableSwap.waitForExistence(timeout: 5))
+        enableSwap.tap()
+        let first = names.first { app.buttons["swap-team-1-\($0)"].exists }
+        let second = names.first { app.buttons["swap-team-2-\($0)"].exists }
+        guard let first, let second else { return XCTFail("Geen twee wisselbare spelers gevonden.") }
+        app.buttons["swap-team-1-\(first)"].tap()
+        app.buttons["swap-team-2-\(second)"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["team-2-\(first)"].firstMatch.exists)
+        XCTAssertTrue(app.descendants(matching: .any)["team-1-\(second)"].firstMatch.exists)
 
         let done = app.buttons["Gereed"]
         XCTAssertTrue(done.waitForExistence(timeout: 5))
         done.tap()
-        app.buttons["attendance-Ari Test"].tap()
+        makeTeams.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["team-2-\(first)"].firstMatch.waitForExistence(timeout: 5))
+        done.tap()
+        bulkSelection.tap()
+        app.buttons["Deselecteer iedereen"].tap()
         XCTAssertTrue(app.staticTexts["De vorige indeling is vervallen."].exists)
         XCTAssertFalse(makeTeams.isEnabled)
     }

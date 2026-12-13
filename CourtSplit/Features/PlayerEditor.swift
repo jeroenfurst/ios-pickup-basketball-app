@@ -5,14 +5,16 @@ struct PlayerEditor: View {
     @FocusState private var nameFocused: Bool
     @State private var name: String
     @State private var rating: Int?
+    @State private var positions: Set<BasketballPosition>
     @State private var showsSaveError = false
 
     private let isNewPlayer: Bool
-    private let save: (String, Int?) -> Bool
+    private let save: (String, Int?, Set<BasketballPosition>) -> Bool
 
-    init(player: Player?, save: @escaping (String, Int?) -> Bool) {
+    init(player: Player?, save: @escaping (String, Int?, Set<BasketballPosition>) -> Bool) {
         _name = State(initialValue: player?.name ?? "")
         _rating = State(initialValue: player?.rating)
+        _positions = State(initialValue: player?.positions ?? [])
         isNewPlayer = player == nil
         self.save = save
     }
@@ -33,14 +35,31 @@ struct PlayerEditor: View {
                 }
                 Section {
                     Picker("Vaardigheidsniveau", selection: $rating) {
-                        Text("Niet ingesteld").tag(nil as Int?)
+                        Text("Onbekend").tag(nil as Int?)
                         ForEach(1...5, id: \.self) { value in
-                            Text("\(value)").tag(Optional(value))
+                            Text(Self.levelLabel(value)).tag(Optional(value))
                         }
                     }
                     .pickerStyle(.menu)
                 } footer: {
-                    Text("Zonder niveau telt een speler mee als niveau 3.")
+                    if let rating {
+                        Text(Self.levelDescription(rating))
+                    } else {
+                        Text("Zonder niveau telt een speler mee als niveau 3.")
+                    }
+                }
+                Section {
+                    ForEach(BasketballPosition.allCases, id: \.self) { position in
+                        Toggle(position.title, isOn: Binding(
+                            get: { positions.contains(position) },
+                            set: { setPosition(position, isOn: $0) }
+                        ))
+                        .accessibilityIdentifier("position-\(position.rawValue)")
+                    }
+                } header: {
+                    Text("Posities")
+                } footer: {
+                    Text("Kies één of meer posities, of kies Allround voor een speler die overal inzetbaar is.")
                 }
             }
             .navigationTitle(isNewPlayer ? LocalizedStringKey("Speler toevoegen") : "Speler wijzigen")
@@ -51,7 +70,7 @@ struct PlayerEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        if save(trimmedName, rating) {
+                        if save(trimmedName, rating, positions) {
                             dismiss()
                         } else {
                             showsSaveError = true
@@ -67,6 +86,39 @@ struct PlayerEditor: View {
             } message: {
                 Text("Probeer het opnieuw.")
             }
+        }
+    }
+
+    private func setPosition(_ position: BasketballPosition, isOn: Bool) {
+        if !isOn {
+            positions.remove(position)
+        } else if position == .allround {
+            positions = [.allround]
+        } else {
+            positions.remove(.allround)
+            positions.insert(position)
+        }
+    }
+
+    static func levelLabel(_ rating: Int) -> LocalizedStringKey {
+        switch rating {
+        case 1: "1 · Beginner"
+        case 2: "2 · Recreatief"
+        case 3: "3 · Gemiddeld"
+        case 4: "4 · Gevorderd"
+        case 5: "5 · Sterk"
+        default: "Onbekend"
+        }
+    }
+
+    private static func levelDescription(_ rating: Int) -> LocalizedStringKey {
+        switch rating {
+        case 1: "Leert de spelregels en basistechniek."
+        case 2: "Speelt af en toe en beheerst de basis."
+        case 3: "Speelt regelmatig en kan goed meedoen in een gemengd team."
+        case 4: "Speelt met veel controle en maakt ook onder druk goede keuzes."
+        case 5: "Maakt meestal het verschil in een recreatieve wedstrijd."
+        default: "Zonder niveau telt een speler mee als niveau 3."
         }
     }
 }

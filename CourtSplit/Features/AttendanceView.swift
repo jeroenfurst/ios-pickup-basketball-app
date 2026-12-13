@@ -4,29 +4,28 @@ import SwiftUI
 struct AttendanceView: View {
     let openPlayers: () -> Void
 
-    @Query(sort: \Player.name) private var players: [Player]
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Query(sort: \Player.name) private var storedPlayers: [Player]
     @State private var selectedIDs: Set<UUID> = []
-    @State private var preferredTeamCount = 2
+    @State private var search = ""
+    @State private var teamCount = 2
+    @State private var minimumTeamSize = 4
     @State private var result: SplitResult?
     @State private var needsNewSplit = false
     @State private var showsResult = false
     @State private var showsSplitError = false
+
+    private var players: [Player] { storedPlayers.filter(\.belongsToRoster) }
 
     private var selectedPlayers: [PlayerSnapshot] {
         players.filter { selectedIDs.contains($0.id) }.map(\.snapshot)
     }
 
     private var teamOptions: [Int] {
-        TeamSplitter.teamCounts(for: selectedPlayers.count)
-    }
-
-    private var teamCount: Int {
-        teamOptions.contains(preferredTeamCount) ? preferredTeamCount : 2
+        TeamSplitter.teamCounts(for: selectedPlayers.count, minimumTeamSize: minimumTeamSize)
     }
 
     private var input: SplitInput {
-        SplitInput(players: selectedPlayers, teamCount: teamCount)
+        SplitInput(players: selectedPlayers, teamCount: teamCount, minimumTeamSize: minimumTeamSize)
     }
 
     private var validResult: SplitResult? {
@@ -52,14 +51,20 @@ struct AttendanceView: View {
             }
             .navigationTitle("Indelen")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if !players.isEmpty {
+                    ToolbarItem(placement: .primaryAction) { selectionMenu }
+                }
+            }
             .sheet(isPresented: $showsResult) {
                 if let validResult {
-                    TeamResultView(teams: validResult.teams, redistribute: makeTeams)
+                    TeamResultView(teams: validResult.teams, redistribute: makeTeams) { first, second in
+                        result?.swap(first, with: second)
+                    }
                 }
             }
             .onChange(of: input) { _, snapshot in
                 if result?.input != snapshot { invalidateResult() }
-                if !teamOptions.contains(preferredTeamCount) { preferredTeamCount = 2 }
             }
             .onChange(of: players.map(\.id)) { _, currentIDs in
                 selectedIDs.formIntersection(currentIDs)
@@ -73,117 +78,163 @@ struct AttendanceView: View {
     }
 
     private var attendanceList: some View {
-        List {
+        let matches = Player.matching(search, in: players)
+        return List {
             Section {
-                Group {
-                    if dynamicTypeSize.isAccessibilitySize {
-                        VStack(alignment: .leading, spacing: 4) {
-                            attendanceCount
-                            teamPicker
-                        }
-                    } else {
-                        HStack {
-                            attendanceCount
-                            Spacer(minLength: 8)
-                            teamPicker
-                        }
+                Label("\(selectedPlayers.count) van \(players.count) aanwezig", systemImage: "person.2.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+                    .accessibilityIdentifier("attendance-count")
+                ViewThatFits(in: .horizontal) {
+                    HStack {
+                        teamPicker
+                        Spacer(minLength: 12)
+                        minimumPicker
+                    }
+                    VStack(alignment: .leading) {
+                        teamPicker
+                        minimumPicker
                     }
                 }
-                .padding(.vertical, 4)
             }
 
             Section("Spelers") {
-                ForEach(players) { player in
-                    let isSelected = selectedIDs.contains(player.id)
-                    Button {
-                        updateSelection(player.id, isSelected: !isSelected)
-                    } label: {
-                        HStack {
-                            Text(player.name)
-                                .foregroundStyle(.primary)
-                            Spacer(minLength: 8)
-                            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
-                                .accessibilityHidden(true)
-                        }
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityValue(isSelected ? Text("Aanwezig") : Text("Afwezig"))
-                    .accessibilityIdentifier("attendance-\(player.name)")
+                if matches.isEmpty {
+                    ContentUnavailableView.search(text: search)
+                }
+                ForEach(matches) { player in
+                    attendanceRow(player)
                 }
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            VStack(spacing: 6) {
-                if needsNewSplit {
-                    Text("De vorige indeling is vervallen.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                Button {
-                    if validResult == nil { makeTeams() }
-                    showsResult = validResult != nil
-                } label: {
-                    Text(validResult == nil ? LocalizedStringKey("Maak teams") : "Bekijk teams")
-                        .frame(maxWidth: .infinity, minHeight: 30)
-                }
-                .buttonStyle(.borderedProminent)
-                .disabled(teamOptions.isEmpty)
-                .accessibilityIdentifier("make-teams")
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Zoek speler")
+        .safeAreaInset(edge: .bottom, spacing: 0) { splitAction }
+    }
+
+    private func attendanceRow(_ player: Player) -> some View {
+        let isSelected = selectedIDs.contains(player.id)
+        return Button {
+            invalidateResult()
+            if isSelected {
+                selectedIDs.remove(player.id)
+            } else {
+                selectedIDs.insert(player.id)
             }
-            .padding(.horizontal)
-            .padding(.vertical, 8)
-            .background(.bar)
-        }
-    }
-
-    private var attendanceCount: some View {
-        Label("\(selectedPlayers.count) aanwezig", systemImage: "person.2.fill")
-            .font(.subheadline.weight(.semibold))
-            .monospacedDigit()
-            .accessibilityIdentifier("attendance-count")
-    }
-
-    @ViewBuilder
-    private var teamPicker: some View {
-        if teamOptions.isEmpty {
-            Text("Kies minstens 4 spelers")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-        } else {
-            Menu {
-                ForEach(teamOptions, id: \.self) { count in
-                    Button {
-                        guard count != teamCount else { return }
-                        invalidateResult()
-                        preferredTeamCount = count
-                    } label: {
-                        if count == teamCount {
-                            Label("\(count) teams", systemImage: "checkmark")
-                        } else {
-                            Text("\(count) teams")
-                        }
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(player.name)
+                        .foregroundStyle(.primary)
+                    if !player.positions.isEmpty {
+                        Text(BasketballPosition.summary(player.positions))
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
                     }
                 }
+                Spacer(minLength: 8)
+                Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                    .foregroundStyle(isSelected ? Color.accentColor : Color.secondary)
+                    .accessibilityHidden(true)
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(isSelected ? Text("Aanwezig") : Text("Afwezig"))
+        .accessibilityIdentifier("attendance-\(player.name)")
+    }
+
+    private var selectionMenu: some View {
+        Menu {
+            Button("Selecteer iedereen", systemImage: "checkmark.circle") {
+                replaceSelection(with: Set(players.map(\.id)))
+            }
+            .disabled(selectedPlayers.count == players.count)
+            Button("Deselecteer iedereen", systemImage: "circle") {
+                replaceSelection(with: [])
+            }
+            .disabled(selectedIDs.isEmpty)
+        } label: {
+            Label("Aanwezigheid wijzigen", systemImage: "checklist")
+        }
+        .accessibilityIdentifier("bulk-selection")
+    }
+
+    private var splitAction: some View {
+        VStack(spacing: 6) {
+            if !teamOptions.contains(teamCount) {
+                Text("Kies minstens \(teamCount * minimumTeamSize) spelers voor \(teamCount) teams.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .accessibilityIdentifier("minimum-required")
+            }
+            if needsNewSplit {
+                Text("De vorige indeling is vervallen.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            Button {
+                if validResult == nil { makeTeams() }
+                showsResult = validResult != nil
             } label: {
-                Label("\(teamCount) teams", systemImage: "chevron.up.chevron.down")
-                    .font(.subheadline)
-                    .frame(minHeight: 44)
+                Text(validResult == nil ? LocalizedStringKey("Maak teams") : "Bekijk teams")
+                    .frame(maxWidth: .infinity, minHeight: 30)
             }
-            .accessibilityIdentifier("team-count")
+            .buttonStyle(.borderedProminent)
+            .disabled(!teamOptions.contains(teamCount))
+            .accessibilityIdentifier("make-teams")
         }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
     }
 
-    private func updateSelection(_ id: UUID, isSelected: Bool) {
-        guard selectedIDs.contains(id) != isSelected else { return }
-        invalidateResult()
-        if isSelected {
-            selectedIDs.insert(id)
-        } else {
-            selectedIDs.remove(id)
+    private var teamPicker: some View {
+        Menu {
+            ForEach(teamOptions, id: \.self) { count in
+                Button {
+                    teamCount = count
+                } label: {
+                    if count == teamCount {
+                        Label("\(count) teams", systemImage: "checkmark")
+                    } else {
+                        Text("\(count) teams")
+                    }
+                }
+            }
+        } label: {
+            Label("\(teamCount) teams", systemImage: "chevron.up.chevron.down")
+                .frame(minHeight: 44)
         }
+        .disabled(teamOptions.isEmpty)
+        .accessibilityIdentifier("team-count")
+    }
+
+    private var minimumPicker: some View {
+        Menu {
+            ForEach(2...max(5, players.count / 2, minimumTeamSize), id: \.self) { minimum in
+                Button {
+                    minimumTeamSize = minimum
+                } label: {
+                    if minimum == minimumTeamSize {
+                        Label("\(minimum) spelers", systemImage: "checkmark")
+                    } else {
+                        Text("\(minimum) spelers")
+                    }
+                }
+            }
+        } label: {
+            Label("Minimaal \(minimumTeamSize) per team", systemImage: "chevron.up.chevron.down")
+                .frame(minHeight: 44)
+        }
+        .accessibilityIdentifier("minimum-team-size")
+    }
+
+    private func replaceSelection(with ids: Set<UUID>) {
+        guard ids != selectedIDs else { return }
+        invalidateResult()
+        selectedIDs = ids
     }
 
     private func invalidateResult() {
@@ -196,7 +247,9 @@ struct AttendanceView: View {
     private func makeTeams() {
         let snapshot = input
         do {
-            let teams = try TeamSplitter.split(snapshot.players.shuffled(), into: snapshot.teamCount)
+            let teams = try TeamSplitter.split(
+                snapshot.players.shuffled(), into: snapshot.teamCount, minimumTeamSize: snapshot.minimumTeamSize
+            )
             result = SplitResult(
                 input: snapshot,
                 teams: teams.map { team in
@@ -208,9 +261,4 @@ struct AttendanceView: View {
             showsSplitError = true
         }
     }
-}
-
-private struct SplitResult {
-    let input: SplitInput
-    let teams: [[PlayerSnapshot]]
 }

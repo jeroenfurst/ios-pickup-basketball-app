@@ -4,52 +4,69 @@ struct PlayerSnapshot: Equatable, Identifiable {
     let id: UUID
     let name: String
     let rating: Int?
+    let positions: Set<BasketballPosition>
+
+    init(id: UUID, name: String, rating: Int?, positions: Set<BasketballPosition> = []) {
+        self.id = id
+        self.name = name
+        self.rating = rating
+        self.positions = positions
+    }
 
     var skill: Int { rating ?? 3 }
 }
 
 enum TeamSplitter {
+    static let supportedTeamCounts = 2...8
+
     enum SplitError: Error, Equatable {
         case invalidTeamCount
+        case invalidMinimumTeamSize
         case tooFewPlayers
         case duplicatePlayer
     }
 
-    static func teamCounts(for playerCount: Int) -> [Int] {
-        (2...4).filter { $0 * 2 <= playerCount }
+    static func teamCounts(for playerCount: Int, minimumTeamSize: Int) -> [Int] {
+        guard minimumTeamSize >= 2 else { return [] }
+        return supportedTeamCounts.filter { playerCount / $0 >= minimumTeamSize }
     }
 
-    static func split(_ players: [PlayerSnapshot], into teamCount: Int) throws -> [[PlayerSnapshot]] {
-        guard (2...4).contains(teamCount) else { throw SplitError.invalidTeamCount }
-        guard teamCounts(for: players.count).contains(teamCount) else { throw SplitError.tooFewPlayers }
+    static func split(
+        _ players: [PlayerSnapshot],
+        into teamCount: Int,
+        minimumTeamSize: Int
+    ) throws -> [[PlayerSnapshot]] {
+        guard supportedTeamCounts.contains(teamCount) else { throw SplitError.invalidTeamCount }
+        guard minimumTeamSize >= 2 else { throw SplitError.invalidMinimumTeamSize }
+        guard players.count / teamCount >= minimumTeamSize else { throw SplitError.tooFewPlayers }
         guard Set(players.map(\.id)).count == players.count else { throw SplitError.duplicatePlayer }
 
         let capacities = (0..<teamCount).map { index in
             players.count / teamCount + (index < players.count % teamCount ? 1 : 0)
         }
         var teams = Array(repeating: [PlayerSnapshot](), count: teamCount)
-        var totals = Array(repeating: 0, count: teamCount)
+        var balance = Array(repeating: TeamBalance(), count: teamCount)
 
         for player in players.sorted(by: { $0.skill > $1.skill }) {
             let team = teams.indices.filter { teams[$0].count < capacities[$0] }.min { left, right in
-                totals[left] * capacities[right] < totals[right] * capacities[left]
+                balance[left].skill * capacities[right] < balance[right].skill * capacities[left]
             }!
             teams[team].append(player)
-            totals[team] += player.skill
+            balance[team].adjust(for: player, by: 1)
         }
 
-        // All team averages have the same denominator when scaled by this product.
-        // Comparing integers makes the stopping condition independent of rounding.
+        // Fixed capacities give all ratios a common denominator for integer comparisons.
         let commonDenominator = Set(capacities).reduce(1, *)
         let weights = capacities.map { commonDenominator / $0 }
+        let specialistRoles = Set(players.flatMap(\.positions).compactMap(\.role))
 
-        while let swap = bestSwap(in: teams, totals: totals, weights: weights) {
+        while let swap = bestSwap(in: teams, balance: balance, weights: weights, roles: specialistRoles) {
             let player = teams[swap.leftTeam][swap.leftPlayer]
             let other = teams[swap.rightTeam][swap.rightPlayer]
             teams[swap.leftTeam][swap.leftPlayer] = other
             teams[swap.rightTeam][swap.rightPlayer] = player
-            totals[swap.leftTeam] += other.skill - player.skill
-            totals[swap.rightTeam] += player.skill - other.skill
+            balance[swap.leftTeam].replace(player, with: other)
+            balance[swap.rightTeam].replace(other, with: player)
         }
 
         return teams
@@ -62,25 +79,66 @@ enum TeamSplitter {
         let rightPlayer: Int
     }
 
-    private static func bestSwap(in teams: [[PlayerSnapshot]], totals: [Int], weights: [Int]) -> Swap? {
-        let averages = zip(totals, weights).map { $0 * $1 }
-        var bestScore = score(averages)
+    private struct PlayerProfile: Hashable {
+        let skill: Int
+        let positions: Set<BasketballPosition>
+
+        init(_ player: PlayerSnapshot) {
+            skill = player.skill
+            positions = player.positions
+        }
+    }
+
+    private struct TeamBalance {
+        var skill = 0
+        var roleCounts = [0, 0, 0]
+        var positions: [BasketballPosition: Int] = [:]
+
+        mutating func adjust(for player: PlayerSnapshot, by amount: Int) {
+            skill += player.skill * amount
+            for position in player.positions {
+                positions[position, default: 0] += amount
+            }
+            let roles = player.positions.contains(.allround)
+                ? Set(roleCounts.indices)
+                : Set(player.positions.compactMap(\.role))
+            for role in roles {
+                roleCounts[role] += amount
+            }
+        }
+
+        mutating func replace(_ outgoing: PlayerSnapshot, with incoming: PlayerSnapshot) {
+            adjust(for: outgoing, by: -1)
+            adjust(for: incoming, by: 1)
+        }
+    }
+
+    private static func bestSwap(
+        in teams: [[PlayerSnapshot]],
+        balance: [TeamBalance],
+        weights: [Int],
+        roles: Set<Int>
+    ) -> Swap? {
+        var bestScore = score(balance, weights: weights, roles: roles)
         var best: Swap?
 
-        // Players of equal skill produce the same score, so try one per level and team.
-        let candidates = teams.map { team in
-            (1...5).compactMap { skill in team.firstIndex { $0.skill == skill } }
+        // A swap only needs one representative of each skill and position combination.
+        let profiles = teams.map { $0.map(PlayerProfile.init) }
+        let candidates = profiles.map { team in
+            var seen: Set<PlayerProfile> = []
+            return team.indices.filter { seen.insert(team[$0]).inserted }
         }
         for left in teams.indices {
             for right in teams.indices.dropFirst(left + 1) {
                 for first in candidates[left] {
                     for second in candidates[right] {
-                        let difference = teams[left][first].skill - teams[right][second].skill
-                        guard difference != 0 else { continue }
-                        var updated = averages
-                        updated[left] -= difference * weights[left]
-                        updated[right] += difference * weights[right]
-                        let newScore = score(updated)
+                        guard profiles[left][first] != profiles[right][second] else { continue }
+                        var updated = balance
+                        let firstPlayer = teams[left][first]
+                        let secondPlayer = teams[right][second]
+                        updated[left].replace(firstPlayer, with: secondPlayer)
+                        updated[right].replace(secondPlayer, with: firstPlayer)
+                        let newScore = score(updated, weights: weights, roles: roles)
                         if newScore < bestScore {
                             bestScore = newScore
                             best = Swap(leftTeam: left, leftPlayer: first, rightTeam: right, rightPlayer: second)
@@ -92,8 +150,20 @@ enum TeamSplitter {
         return best
     }
 
-    private static func score(_ averages: [Int]) -> (spread: Int, squaredDifferences: Double) {
+    private static func score(
+        _ teams: [TeamBalance],
+        weights: [Int],
+        roles: Set<Int>
+    ) -> (skillSpread: Int, missingRoles: Int, positionSpread: Int, skillDifferences: Double) {
+        let averages = zip(teams, weights).map { $0.skill * $1 }
         let spread = averages.max()! - averages.min()!
+        let missingRoles = teams.reduce(0) { total, team in
+            total + roles.filter { team.roleCounts[$0] == 0 }.count
+        }
+        let positionSpread = BasketballPosition.allCases.reduce(0) { total, position in
+            let ratios = zip(teams, weights).map { $0.positions[position, default: 0] * $1 }
+            return total + ratios.max()! - ratios.min()!
+        }
         var squaredDifferences = 0.0
         for left in averages.indices {
             for right in averages.indices.dropFirst(left + 1) {
@@ -101,6 +171,6 @@ enum TeamSplitter {
                 squaredDifferences += difference * difference
             }
         }
-        return (spread, squaredDifferences)
+        return (spread, missingRoles, positionSpread, squaredDifferences)
     }
 }

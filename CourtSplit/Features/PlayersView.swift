@@ -3,19 +3,17 @@ import SwiftUI
 
 struct PlayersView: View {
     @Environment(\.modelContext) private var context
-    @Query(sort: \Player.name) private var players: [Player]
+    @Query(sort: \Player.name) private var storedPlayers: [Player]
     @State private var editor: EditorRoute?
     @State private var showsSaveError = false
+    @State private var search = ""
 
     private struct EditorRoute: Identifiable {
         let id = UUID()
         let player: Player?
     }
 
-    private var missingExamples: [PlayerSnapshot] {
-        let ids = Set(players.map(\.id))
-        return ExamplePlayers.players.filter { !ids.contains($0.id) }
-    }
+    private var players: [Player] { storedPlayers.filter(\.belongsToRoster) }
 
     var body: some View {
         NavigationStack {
@@ -24,10 +22,7 @@ struct PlayersView: View {
                     ContentUnavailableView {
                         Label("Nog geen spelers", systemImage: "person.crop.circle")
                     } description: {
-                        Text("Voeg je eigen spelers toe of probeer Court Split met fictieve spelers.")
-                    } actions: {
-                        exampleButton
-                            .buttonStyle(.bordered)
+                        Text("Tik op het plusteken om een speler toe te voegen.")
                     }
                 } else {
                     playerList
@@ -46,13 +41,14 @@ struct PlayersView: View {
                 }
             }
             .sheet(item: $editor) { route in
-                PlayerEditor(player: route.player) { name, rating in
+                PlayerEditor(player: route.player) { name, rating, positions in
                     saveChanges {
                         if let player = route.player {
                             player.name = name
                             player.rating = rating
+                            player.positions = positions
                         } else {
-                            context.insert(Player(name: name, rating: rating))
+                            context.insert(Player(name: name, rating: rating, positions: positions))
                         }
                     }
                 }
@@ -66,9 +62,10 @@ struct PlayersView: View {
     }
 
     private var playerList: some View {
-        List {
+        let matches = Player.matching(search, in: players)
+        return List {
             Section {
-                ForEach(players) { player in
+                ForEach(matches) { player in
                     Button {
                         editor = EditorRoute(player: player)
                     } label: {
@@ -76,7 +73,12 @@ struct PlayersView: View {
                             Text(player.name)
                                 .foregroundStyle(.primary)
                             if let rating = player.rating {
-                                Text("Niveau \(rating) van 5")
+                                Text(PlayerEditor.levelLabel(rating))
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            if !player.positions.isEmpty {
+                                Text(BasketballPosition.summary(player.positions))
                                     .font(.subheadline)
                                     .foregroundStyle(.secondary)
                             }
@@ -95,23 +97,13 @@ struct PlayersView: View {
                     }
                 }
             }
-            if !missingExamples.isEmpty {
-                Section { exampleButton }
+        }
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always), prompt: "Zoek speler")
+        .overlay {
+            if matches.isEmpty {
+                ContentUnavailableView.search(text: search)
             }
         }
-    }
-
-    private var exampleButton: some View {
-        Button {
-            showsSaveError = !saveChanges {
-                for example in missingExamples {
-                    context.insert(Player(id: example.id, name: example.name, rating: example.rating))
-                }
-            }
-        } label: {
-            Label("Voeg voorbeeldspelers toe", systemImage: "person.2.badge.plus")
-        }
-        .accessibilityIdentifier("add-examples")
     }
 
     private func saveChanges(_ change: () -> Void) -> Bool {

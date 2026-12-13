@@ -2,9 +2,17 @@ import SwiftUI
 
 struct TeamResultView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var isSwapping = false
+    @State private var firstPlayerID: UUID?
 
     let teams: [[PlayerSnapshot]]
     let redistribute: () -> Void
+    let swap: (UUID, UUID) -> Void
+
+    private var firstTeam: Int? {
+        guard let firstPlayerID else { return nil }
+        return teams.firstIndex { team in team.contains { $0.id == firstPlayerID } }
+    }
 
     var body: some View {
         NavigationStack {
@@ -12,10 +20,15 @@ struct TeamResultView: View {
                 ForEach(teams.indices, id: \.self) { index in
                     Section {
                         ForEach(teams[index]) { player in
-                            Text(player.name)
+                            if isSwapping {
+                                swapButton(player, teamIndex: index)
+                            } else {
+                                playerLabel(player)
+                                    .accessibilityIdentifier("team-\(index + 1)-\(player.name)")
+                            }
                         }
                     } header: {
-                        Text(TeamShareText.teamName(index + 1))
+                        Text("Team \(index + 1) · \(teams[index].count) spelers")
                             .accessibilityAddTraits(.isHeader)
                             .accessibilityIdentifier("result-team-\(index + 1)")
                     }
@@ -28,22 +41,83 @@ struct TeamResultView: View {
                     Button("Gereed") { dismiss() }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    ShareLink(item: TeamShareText.format(teams)) {
-                        Label("Delen", systemImage: "square.and.arrow.up")
+                    Button {
+                        isSwapping.toggle()
+                        firstPlayerID = nil
+                    } label: {
+                        if isSwapping {
+                            Label("Annuleer wissel", systemImage: "xmark")
+                        } else {
+                            Label("Wissel spelers", systemImage: "arrow.left.arrow.right")
+                        }
                     }
-                    .accessibilityIdentifier("share-teams")
+                    .accessibilityIdentifier("toggle-swap")
                 }
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                Button(action: redistribute) {
-                    Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
-                        .frame(maxWidth: .infinity, minHeight: 30)
+                if isSwapping {
+                    Text(firstPlayerID == nil
+                         ? LocalizedStringKey("Kies de eerste speler.")
+                         : "Kies een speler uit een ander team.")
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(.bar)
+                } else {
+                    Button(action: redistribute) {
+                        Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
+                            .frame(maxWidth: .infinity, minHeight: 30)
+                    }
+                    .buttonStyle(.bordered)
+                    .padding(.horizontal)
+                    .padding(.vertical, 8)
+                    .background(.bar)
                 }
-                .buttonStyle(.bordered)
-                .padding(.horizontal)
-                .padding(.vertical, 8)
-                .background(.bar)
             }
         }
+    }
+
+    private func swapButton(_ player: PlayerSnapshot, teamIndex: Int) -> some View {
+        let isFirst = player.id == firstPlayerID
+        return Button {
+            if isFirst {
+                firstPlayerID = nil
+            } else if let firstPlayerID {
+                swap(firstPlayerID, player.id)
+                self.firstPlayerID = nil
+                isSwapping = false
+            } else {
+                firstPlayerID = player.id
+            }
+        } label: {
+            HStack {
+                playerLabel(player)
+                Spacer()
+                if isFirst {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(Color.accentColor)
+                        .accessibilityHidden(true)
+                }
+            }
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(firstTeam == teamIndex && !isFirst)
+        .accessibilityValue(isFirst ? Text("Geselecteerd om te wisselen") : Text(""))
+        .accessibilityIdentifier("swap-team-\(teamIndex + 1)-\(player.name)")
+    }
+
+    private func playerLabel(_ player: PlayerSnapshot) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text(player.name)
+            if !player.positions.isEmpty {
+                Text(BasketballPosition.summary(player.positions))
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .accessibilityElement(children: .combine)
     }
 }

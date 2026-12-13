@@ -9,13 +9,14 @@
 		000000000000000000000049 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000048; };
 		000000000000000000000003 /* CourtSplit/App/CourtSplitApp.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000002; };
 		000000000000000000000006 /* CourtSplit/Domain/SplitInput.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000005; };
-		000000000000000000000008 /* CourtSplit/Domain/TeamShareText.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
+		000000000000000000000008 /* CourtSplit/Domain/BasketballPosition.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
 		00000000000000000000000A /* CourtSplit/Domain/TeamSplitter.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000009; };
 		00000000000000000000000D /* CourtSplit/Features/AttendanceView.swift build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000C; };
 		00000000000000000000000F /* CourtSplit/Features/PlayerEditor.swift build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000000E; };
 		000000000000000000000011 /* CourtSplit/Features/PlayersView.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000010; };
 		000000000000000000000013 /* CourtSplit/Features/TeamResultView.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000012; };
-		000000000000000000000016 /* CourtSplit/Models/ExamplePlayers.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+		000000000000000000000016 /* CourtSplit/Models/LegacyExamplePlayers.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000015; };
+		00000000000000000000004B /* CourtSplitTests/PlayerStoreTests.swift build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000004A; };
 		000000000000000000000018 /* CourtSplit/Models/Player.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000017; };
 		00000000000000000000001B /* CourtSplit/Resources/Localizable.xcstrings build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001A; };
 		000000000000000000000027 /* CourtSplitTests/TeamSplitterTests.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000026; };
@@ -31,17 +32,18 @@
 		000000000000000000000048 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		000000000000000000000002 /* CourtSplit/App/CourtSplitApp.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtSplitApp.swift; sourceTree = "<group>"; };
 		000000000000000000000005 /* CourtSplit/Domain/SplitInput.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplitInput.swift; sourceTree = "<group>"; };
-		000000000000000000000007 /* CourtSplit/Domain/TeamShareText.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamShareText.swift; sourceTree = "<group>"; };
+		000000000000000000000007 /* CourtSplit/Domain/BasketballPosition.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasketballPosition.swift; sourceTree = "<group>"; };
 		000000000000000000000009 /* CourtSplit/Domain/TeamSplitter.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamSplitter.swift; sourceTree = "<group>"; };
 		00000000000000000000000C /* CourtSplit/Features/AttendanceView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttendanceView.swift; sourceTree = "<group>"; };
 		00000000000000000000000E /* CourtSplit/Features/PlayerEditor.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEditor.swift; sourceTree = "<group>"; };
 		000000000000000000000010 /* CourtSplit/Features/PlayersView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayersView.swift; sourceTree = "<group>"; };
 		000000000000000000000012 /* CourtSplit/Features/TeamResultView.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamResultView.swift; sourceTree = "<group>"; };
-		000000000000000000000015 /* CourtSplit/Models/ExamplePlayers.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExamplePlayers.swift; sourceTree = "<group>"; };
+		000000000000000000000015 /* CourtSplit/Models/LegacyExamplePlayers.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyExamplePlayers.swift; sourceTree = "<group>"; };
 		000000000000000000000017 /* CourtSplit/Models/Player.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Player.swift; sourceTree = "<group>"; };
 		00000000000000000000001A /* CourtSplit/Resources/Localizable.xcstrings ref */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		00000000000000000000001E /* CourtSplit product */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CourtSplit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000026 /* CourtSplitTests/TeamSplitterTests.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamSplitterTests.swift; sourceTree = "<group>"; };
+		00000000000000000000004A /* CourtSplitTests/PlayerStoreTests.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerStoreTests.swift; sourceTree = "<group>"; };
 		000000000000000000000029 /* CourtSplitTests product */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtSplitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000033 /* CourtSplitUITests/CourtSplitFlowTests.swift ref */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtSplitFlowTests.swift; sourceTree = "<group>"; };
 		000000000000000000000036 /* CourtSplitUITests product */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtSplitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -60,7 +62,7 @@
 		000000000000000000000019 /* CourtSplit/Models */ = {isa = PBXGroup; children = (000000000000000000000015, 000000000000000000000017); path = Models; sourceTree = "<group>"; };
 		00000000000000000000001C /* CourtSplit/Resources */ = {isa = PBXGroup; children = (00000000000000000000001A, 000000000000000000000048); path = Resources; sourceTree = "<group>"; };
 		00000000000000000000001D /* CourtSplit */ = {isa = PBXGroup; children = (000000000000000000000004, 00000000000000000000000B, 000000000000000000000014, 000000000000000000000019, 00000000000000000000001C); path = CourtSplit; sourceTree = "<group>"; };
-		000000000000000000000028 /* CourtSplitTests */ = {isa = PBXGroup; children = (000000000000000000000026); path = CourtSplitTests; sourceTree = "<group>"; };
+		000000000000000000000028 /* CourtSplitTests */ = {isa = PBXGroup; children = (000000000000000000000026, 00000000000000000000004A); path = CourtSplitTests; sourceTree = "<group>"; };
 		000000000000000000000035 /* CourtSplitUITests */ = {isa = PBXGroup; children = (000000000000000000000033); path = CourtSplitUITests; sourceTree = "<group>"; };
 		000000000000000000000040 /* Products */ = {isa = PBXGroup; children = (00000000000000000000001E, 000000000000000000000029, 000000000000000000000036); name = Products; sourceTree = "<group>"; };
 		000000000000000000000041 /* main */ = {isa = PBXGroup; children = (00000000000000000000001D, 000000000000000000000028, 000000000000000000000035, 000000000000000000000040); sourceTree = "<group>"; };
@@ -84,7 +86,7 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		00000000000000000000001F /* CourtSplit PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000003, 000000000000000000000006, 000000000000000000000008, 00000000000000000000000A, 00000000000000000000000D, 00000000000000000000000F, 000000000000000000000011, 000000000000000000000013, 000000000000000000000016, 000000000000000000000018); runOnlyForDeploymentPostprocessing = 0; };
-		00000000000000000000002C /* CourtSplitTests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000027); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002C /* CourtSplitTests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000027, 00000000000000000000004B); runOnlyForDeploymentPostprocessing = 0; };
 		000000000000000000000039 /* CourtSplitUITests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000034); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 
