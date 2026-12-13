@@ -13,7 +13,7 @@ xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit \
   -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
 ```
 
-GitHub Actions volgt de opzet van Slangenwissel. De workflow selecteert Xcode 26.6, bouwt voor de simulator en start een iPhone 17 op. Daarna draait hij de unit- en UI-tests en bewaart hij het testresultaat. De UI-test gebruikt een eigen lege database, voegt spelers toe, herstart de app, deelt een indeling via **Kopieer** en controleert dat een gewijzigde selectie de oude indeling laat vervallen. De unit-test controleert de exacte tekst die wordt gedeeld.
+GitHub Actions volgt de opzet van Slangenwissel. De workflow selecteert Xcode 26.6, bouwt voor de simulator en start een schone iPhone 17-simulator. Daarna draait hij de unit- en UI-tests en bewaart hij het testresultaat. De UI-test gebruikt een eigen lege database, voegt spelers toe, herstart de app, deelt een indeling via **Kopieer** en controleert dat een gewijzigde selectie de oude indeling laat vervallen. De unit-test controleert de exacte tekst die wordt gedeeld.
 
 ## Hoe de indeling werkt
 
