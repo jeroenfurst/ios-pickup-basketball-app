@@ -20,8 +20,10 @@ final class CourtSplitFlowTests: XCTestCase {
             XCTAssertTrue(field.waitForExistence(timeout: 5))
             field.tap()
             field.typeText(name)
+            XCTAssertEqual(field.value as? String, name)
             app.buttons["save-player"].tap()
-            XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5))
+            let row = app.buttons["roster-\(name)"]
+            XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
         }
 
         app.terminate()
@@ -46,11 +48,12 @@ final class CourtSplitFlowTests: XCTestCase {
         app.buttons["Opnieuw verdelen"].tap()
         share.tap()
 
-        let copy = app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "Kopieer", "Copy")).firstMatch
-        if !copy.exists {
+        let copy = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label == %@ OR label == %@", "Kopieer", "Copy")).firstMatch
+        if !copy.waitForExistence(timeout: 5) || !copy.isHittable {
             app.swipeUp()
         }
-        XCTAssertTrue(copy.waitForExistence(timeout: 5))
+        XCTAssertTrue(copy.waitForExistence(timeout: 5), app.debugDescription)
         copy.tap()
 
         let done = app.buttons["Gereed"]

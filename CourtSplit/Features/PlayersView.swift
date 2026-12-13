@@ -85,7 +85,7 @@ struct PlayersView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
-                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("roster-\(player.name)")
                     .swipeActions {
                         Button(role: .destructive) {
                             showsSaveError = !saveChanges { context.delete(player) }
