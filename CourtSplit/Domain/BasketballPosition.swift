@@ -29,6 +29,8 @@ enum BasketballPosition: String, CaseIterable, Hashable {
     }
 
     static func summary(_ positions: Set<Self>) -> String {
-        allCases.filter(positions.contains).map(\.rawValue).joined(separator: " · ")
+        allCases.filter(positions.contains).map { position in
+            position == .allround ? position.title : position.rawValue
+        }.joined(separator: " · ")
     }
 }

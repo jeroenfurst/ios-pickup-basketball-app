@@ -1,5 +1,721 @@
 {
-  "sourceLanguage" : "nl",
-  "strings" : {},
-  "version" : "1.0"
+  "sourceLanguage": "nl",
+  "strings": {
+    "%lld spelers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld players"
+          }
+        }
+      }
+    },
+    "%lld teams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld teams"
+          }
+        }
+      }
+    },
+    "%lld van %lld aanwezig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of %lld attending"
+          }
+        }
+      }
+    },
+    "1 · Beginner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 · Beginner"
+          }
+        }
+      }
+    },
+    "2 · Recreatief": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 · Casual"
+          }
+        }
+      }
+    },
+    "3 · Gemiddeld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 · Intermediate"
+          }
+        }
+      }
+    },
+    "4 · Gevorderd": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4 · Advanced"
+          }
+        }
+      }
+    },
+    "5 · Sterk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 · Strong"
+          }
+        }
+      }
+    },
+    "Aanwezig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attending"
+          }
+        }
+      }
+    },
+    "Aanwezigheid wijzigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change attendance"
+          }
+        }
+      }
+    },
+    "Afwezig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absent"
+          }
+        }
+      }
+    },
+    "Allround": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All-round"
+          }
+        }
+      }
+    },
+    "Annuleer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Annuleer wissel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel swap"
+          }
+        }
+      }
+    },
+    "Bekijk teams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View teams"
+          }
+        }
+      }
+    },
+    "Bewaar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "C · Center": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C · Centre"
+          }
+        }
+      }
+    },
+    "Controleer de selectie en probeer opnieuw.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the selection and try again."
+          }
+        }
+      }
+    },
+    "De vorige indeling is vervallen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous lineup has been cleared."
+          }
+        }
+      }
+    },
+    "Deselecteer iedereen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deselect everyone"
+          }
+        }
+      }
+    },
+    "Gereed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        }
+      }
+    },
+    "Geselecteerd om te wisselen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected to swap"
+          }
+        }
+      }
+    },
+    "Indelen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Split teams"
+          }
+        }
+      }
+    },
+    "Indelen is niet gelukt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not make teams"
+          }
+        }
+      }
+    },
+    "Kies de eerste speler.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the first player."
+          }
+        }
+      }
+    },
+    "Kies één of meer posities, of kies Allround voor een speler die overal inzetbaar is.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one or more positions, or choose All-round for a player who can play anywhere."
+          }
+        }
+      }
+    },
+    "Kies een speler uit een ander team.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a player from another team."
+          }
+        }
+      }
+    },
+    "Kies minstens %lld spelers voor %lld teams.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select at least %lld players for %lld teams."
+          }
+        }
+      }
+    },
+    "Leert de spelregels en basistechniek.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learning the rules and basic skills."
+          }
+        }
+      }
+    },
+    "Maak een spelerslijst om aan te geven wie er vandaag meedoet.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add players to mark who is playing today."
+          }
+        }
+      }
+    },
+    "Maak teams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make teams"
+          }
+        }
+      }
+    },
+    "Maakt meestal het verschil in een recreatieve wedstrijd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Often makes the difference in a pickup game."
+          }
+        }
+      }
+    },
+    "Minimaal %lld per team": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least %lld per team"
+          }
+        }
+      }
+    },
+    "Naam": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Naar spelers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to players"
+          }
+        }
+      }
+    },
+    "Niveau %lld van 5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld out of 5"
+          }
+        }
+      }
+    },
+    "Nog geen spelers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No players yet"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Onbekend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "Opnieuw verdelen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shuffle teams"
+          }
+        }
+      }
+    },
+    "Opslaan is niet gelukt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not save"
+          }
+        }
+      }
+    },
+    "PF · Power forward": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PF · Power forward"
+          }
+        }
+      }
+    },
+    "PG · Point guard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PG · Point guard"
+          }
+        }
+      }
+    },
+    "Posities": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Positions"
+          }
+        }
+      }
+    },
+    "Probeer het opnieuw.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again."
+          }
+        }
+      }
+    },
+    "Selecteer iedereen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select everyone"
+          }
+        }
+      }
+    },
+    "SF · Small forward": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SF · Small forward"
+          }
+        }
+      }
+    },
+    "SG · Shooting guard": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SG · Shooting guard"
+          }
+        }
+      }
+    },
+    "Sluit Court Split en open de app opnieuw.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close Court Split and reopen it."
+          }
+        }
+      }
+    },
+    "Speelt af en toe en beheerst de basis.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays occasionally and knows the basics."
+          }
+        }
+      }
+    },
+    "Speelt met veel controle en maakt ook onder druk goede keuzes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays with control and makes good decisions under pressure."
+          }
+        }
+      }
+    },
+    "Speelt regelmatig en kan goed meedoen in een gemengd team.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays regularly and is comfortable in a mixed-skill team."
+          }
+        }
+      }
+    },
+    "Speler toevoegen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add player"
+          }
+        }
+      }
+    },
+    "Speler wijzigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit player"
+          }
+        }
+      }
+    },
+    "Spelers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Players"
+          }
+        }
+      }
+    },
+    "Spelerslijst onbeschikbaar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Player list unavailable"
+          }
+        }
+      }
+    },
+    "Team %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team %lld"
+          }
+        }
+      }
+    },
+    "Teamindeling": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team lineup"
+          }
+        }
+      }
+    },
+    "Tik op het plusteken om een speler toe te voegen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the plus button to add a player."
+          }
+        }
+      }
+    },
+    "Vaardigheidsniveau": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skill level"
+          }
+        }
+      }
+    },
+    "Verwijder speler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete player"
+          }
+        }
+      }
+    },
+    "Voeg eerst spelers toe": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add players first"
+          }
+        }
+      }
+    },
+    "Wissel spelers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swap players"
+          }
+        }
+      }
+    },
+    "Zoek speler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search players"
+          }
+        }
+      }
+    },
+    "Zonder niveau telt een speler mee als niveau 3.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Players without a rating count as level 3."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
 }

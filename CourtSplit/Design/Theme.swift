@@ -59,21 +59,28 @@ extension Color {
 
 // MARK: - Componenten
 
-/// Ronde avatar met de beginletter van een speler.
+/// Ronde avatar met de initialen van een speler.
 struct PlayerAvatar: View {
     let name: String
     var color: Color = Theme.orange
     var size: CGFloat = 36
     var foreground: Color = Theme.ink
 
-    private var initial: String {
-        name.trimmingCharacters(in: .whitespacesAndNewlines).first.map { String($0).uppercased() } ?? "?"
+    nonisolated static func initials(for name: String) -> String {
+        let parts = name.split(whereSeparator: \.isWhitespace)
+        guard let first = parts.first?.first else { return "?" }
+        let last = parts.count > 1 ? parts.last?.first : nil
+        let letters = String(first) + (last.map { String($0) } ?? "")
+        return letters.uppercased()
     }
 
     var body: some View {
-        Text(verbatim: initial)
+        Text(verbatim: Self.initials(for: name))
             .font(.system(size: size * 0.44, weight: .bold, design: .rounded))
             .foregroundStyle(foreground)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .padding(.horizontal, size * 0.08)
             .frame(width: size, height: size)
             .background(color, in: Circle())
             .accessibilityHidden(true)

@@ -23,6 +23,7 @@
 		000000000000000000000034 /* CourtSplitUITests/CourtSplitFlowTests.swift build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000033; };
 		000000000000000000000051 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000050; };
 		000000000000000000000053 /* CourtLogo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000052; };
+		000000000000000000000056 /* PlayerAvatarTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000055; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -51,6 +52,7 @@
 		000000000000000000000036 /* CourtSplitUITests product */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CourtSplitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		000000000000000000000050 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		000000000000000000000052 /* CourtLogo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CourtLogo.swift; sourceTree = "<group>"; };
+		000000000000000000000055 /* PlayerAvatarTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerAvatarTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,7 +68,7 @@
 		000000000000000000000019 /* CourtSplit/Models */ = {isa = PBXGroup; children = (000000000000000000000015, 000000000000000000000017); path = Models; sourceTree = "<group>"; };
 		00000000000000000000001C /* CourtSplit/Resources */ = {isa = PBXGroup; children = (00000000000000000000001A, 000000000000000000000048); path = Resources; sourceTree = "<group>"; };
 		00000000000000000000001D /* CourtSplit */ = {isa = PBXGroup; children = (000000000000000000000004, 000000000000000000000054, 00000000000000000000000B, 000000000000000000000014, 000000000000000000000019, 00000000000000000000001C); path = CourtSplit; sourceTree = "<group>"; };
-		000000000000000000000028 /* CourtSplitTests */ = {isa = PBXGroup; children = (000000000000000000000026, 00000000000000000000004A); path = CourtSplitTests; sourceTree = "<group>"; };
+		000000000000000000000028 /* CourtSplitTests */ = {isa = PBXGroup; children = (000000000000000000000026, 00000000000000000000004A, 000000000000000000000055); path = CourtSplitTests; sourceTree = "<group>"; };
 		000000000000000000000035 /* CourtSplitUITests */ = {isa = PBXGroup; children = (000000000000000000000033); path = CourtSplitUITests; sourceTree = "<group>"; };
 		000000000000000000000040 /* Products */ = {isa = PBXGroup; children = (00000000000000000000001E, 000000000000000000000029, 000000000000000000000036); name = Products; sourceTree = "<group>"; };
 		000000000000000000000041 /* main */ = {isa = PBXGroup; children = (00000000000000000000001D, 000000000000000000000028, 000000000000000000000035, 000000000000000000000040); sourceTree = "<group>"; };
@@ -80,7 +82,7 @@
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		000000000000000000000001 /* project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2700; TargetAttributes = {000000000000000000000025 = {CreatedOnToolsVersion = 27.0; }; 000000000000000000000032 = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; }; 00000000000000000000003F = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; };}; }; buildConfigurationList = 000000000000000000000044; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, Base); mainGroup = 000000000000000000000041; productRefGroup = 000000000000000000000040; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000025, 000000000000000000000032, 00000000000000000000003F); };
+		000000000000000000000001 /* project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 2700; TargetAttributes = {000000000000000000000025 = {CreatedOnToolsVersion = 27.0; }; 000000000000000000000032 = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; }; 00000000000000000000003F = {CreatedOnToolsVersion = 27.0; TestTargetID = 000000000000000000000025; };}; }; buildConfigurationList = 000000000000000000000044; compatibilityVersion = "Xcode 14.0"; developmentRegion = nl; hasScannedForEncodings = 0; knownRegions = (nl, en, Base); mainGroup = 000000000000000000000041; productRefGroup = 000000000000000000000040; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000025, 000000000000000000000032, 00000000000000000000003F); };
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
@@ -91,7 +93,7 @@
 
 /* Begin PBXSourcesBuildPhase section */
 		00000000000000000000001F /* CourtSplit PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000051, 000000000000000000000053, 000000000000000000000003, 000000000000000000000006, 000000000000000000000008, 00000000000000000000000A, 00000000000000000000000D, 00000000000000000000000F, 000000000000000000000011, 000000000000000000000013, 000000000000000000000016, 000000000000000000000018); runOnlyForDeploymentPostprocessing = 0; };
-		00000000000000000000002C /* CourtSplitTests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000027, 00000000000000000000004B); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000002C /* CourtSplitTests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000027, 00000000000000000000004B, 000000000000000000000056); runOnlyForDeploymentPostprocessing = 0; };
 		000000000000000000000039 /* CourtSplitUITests PBXSourcesBuildPhase */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000034); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXSourcesBuildPhase section */
 

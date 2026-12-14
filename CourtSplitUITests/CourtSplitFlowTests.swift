@@ -69,5 +69,14 @@ final class CourtSplitFlowTests: XCTestCase {
         search.typeText("Cato")
         XCTAssertTrue(app.buttons["attendance-Cato Test"].exists)
         XCTAssertFalse(app.buttons["attendance-Bo Test"].exists)
+
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
+        app.launch()
+
+        XCTAssertTrue(makeTeams.waitForExistence(timeout: 10))
+        XCTAssertEqual(makeTeams.label, "Make teams")
+        XCTAssertEqual(app.staticTexts["minimum-required"].label, "Select at least 8 players for 2 teams.")
+        XCTAssertTrue(app.buttons["attendance-Ari Test"].exists)
     }
 }

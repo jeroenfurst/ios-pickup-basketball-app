@@ -1,6 +1,6 @@
 # Court Split
 
-Court Split is een Nederlandstalige, offline iPhone-app voor recreatief basketbal. Voeg spelers, posities en niveaus toe onder **Spelers**. Zoek onder **Indelen** op naam of selecteer via het menu iedereen in één keer. Kies hoeveel teams je wilt en hoeveel spelers elk team minstens moet hebben. Standaard zijn dat twee teams met minimaal vier spelers. Tik op **Maak teams**. Met **Wissel spelers** kun je twee spelers uit verschillende teams omruilen. De spelerslijst staat lokaal in SwiftData. De aanwezigheid en indeling gelden voor de huidige sessie.
+Court Split is een offline iPhone-app voor recreatief basketbal met een Nederlandse en Engelse interface. De app volgt de taalvoorkeur van iOS. Voeg spelers, posities en niveaus toe onder **Spelers**. De avatars tonen de eerste letter van de voornaam en, als er een achternaam is ingevuld, de eerste letter van het laatste naamdeel. Zoek onder **Indelen** op naam of selecteer via het menu iedereen in één keer. Kies hoeveel teams je wilt en hoeveel spelers elk team minstens moet hebben. Standaard zijn dat twee teams met minimaal vier spelers. Tik op **Maak teams**. Met **Wissel spelers** kun je twee spelers uit verschillende teams omruilen. De spelerslijst staat lokaal in SwiftData. De aanwezigheid en indeling gelden voor de huidige sessie.
 
 ## Starten en testen
 
