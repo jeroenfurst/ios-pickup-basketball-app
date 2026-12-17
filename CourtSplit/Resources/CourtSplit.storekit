@@ -1,0 +1,37 @@
+{
+  "identifier" : "3288C5D8-1558-4272-881B-C17384732B96",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "3D73ECF8-847F-4BA2-8002-1DB9A3329624",
+      "localizations" : [
+        {
+          "description" : "Beheer meerdere groepen en deel teams per groep in.",
+          "displayName" : "Court Split Premium",
+          "locale" : "nl"
+        },
+        {
+          "description" : "Manage multiple groups and split teams for each group.",
+          "displayName" : "Court Split Premium",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "courtsplit.premium",
+      "referenceName" : "Court Split Premium",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "nl_NL",
+    "_storefront" : "NLD",
+    "_storeKitErrors" : []
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 3,
+    "minor" : 0
+  }
+}

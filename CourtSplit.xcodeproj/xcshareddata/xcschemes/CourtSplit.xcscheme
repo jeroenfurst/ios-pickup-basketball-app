@@ -21,6 +21,7 @@
     <BuildableProductRunnable runnableDebuggingMode="0">
       <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="000000000000000000000025" BuildableName="CourtSplit.app" BlueprintName="CourtSplit" ReferencedContainer="container:CourtSplit.xcodeproj"/>
     </BuildableProductRunnable>
+    <StoreKitConfigurationFileReference identifier="../../CourtSplit/Resources/CourtSplit.storekit"/>
   </LaunchAction>
   <ProfileAction buildConfiguration="Release" shouldUseLaunchSchemeArgsEnv="YES" savedToolIdentifier="" useCustomWorkingDirectory="NO" debugDocumentVersioning="YES">
     <BuildableProductRunnable runnableDebuggingMode="0">

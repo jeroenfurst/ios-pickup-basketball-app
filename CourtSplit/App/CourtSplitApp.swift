@@ -3,6 +3,8 @@ import SwiftUI
 
 @main
 struct CourtSplitApp: App {
+    @State private var premium = PremiumStore()
+    @Environment(\.scenePhase) private var scenePhase
     private let store: ModelContainer?
 
     init() {
@@ -18,7 +20,7 @@ struct CourtSplitApp: App {
         #else
         configuration = ModelConfiguration(cloudKitDatabase: .none)
         #endif
-        store = try? ModelContainer(for: Player.self, configurations: configuration)
+        store = try? ModelContainer(for: Player.self, RosterGroup.self, configurations: configuration)
     }
 
     var body: some Scene {
@@ -26,7 +28,12 @@ struct CourtSplitApp: App {
             if let store {
                 CourtSplitTabs()
                     .modelContainer(store)
+                    .environment(premium)
                     .tint(Theme.accent)
+                    .task { await premium.observeTransactions() }
+                    .task(id: scenePhase) {
+                        if scenePhase == .active { await premium.refreshEntitlement() }
+                    }
             } else {
                 ContentUnavailableView(
                     "Spelerslijst onbeschikbaar",
@@ -39,19 +46,35 @@ struct CourtSplitApp: App {
 }
 
 private struct CourtSplitTabs: View {
-    enum Tab { case attendance, players }
+    enum Tab { case attendance, players, groups }
 
+    @Environment(PremiumStore.self) private var premium
+    @Query(sort: \RosterGroup.name) private var groups: [RosterGroup]
+    @AppStorage("selectedRosterGroupID") private var selectedGroupID = ""
     @State private var tab: Tab = .attendance
+
+    private var activeGroup: RosterGroup? {
+        guard premium.isPremium else { return nil }
+        return groups.first { $0.id.uuidString == selectedGroupID }
+    }
 
     var body: some View {
         TabView(selection: $tab) {
-            AttendanceView(openPlayers: { tab = .players })
+            AttendanceView(group: activeGroup, openPlayers: { tab = .players }, openGroups: { tab = .groups })
+                .id(activeGroup?.id)
                 .tabItem { Label("Indelen", systemImage: "person.2.fill") }
                 .tag(Tab.attendance)
 
-            PlayersView()
+            PlayersView(group: activeGroup, openGroups: { tab = .groups })
+                .id(activeGroup?.id)
                 .tabItem { Label("Spelers", systemImage: "person.crop.circle.fill") }
                 .tag(Tab.players)
+
+            GroupsView(groups: groups, activeGroup: activeGroup) { group in
+                selectedGroupID = group?.id.uuidString ?? ""
+            }
+            .tabItem { Label("Groepen", systemImage: "person.3.fill") }
+            .tag(Tab.groups)
         }
     }
 }

@@ -2,8 +2,11 @@ import SwiftData
 import SwiftUI
 
 struct AttendanceView: View {
+    let group: RosterGroup?
     let openPlayers: () -> Void
+    let openGroups: () -> Void
 
+    @Environment(PremiumStore.self) private var premium
     @Query(sort: \Player.name) private var storedPlayers: [Player]
     @State private var selectedIDs: Set<UUID> = []
     @State private var search = ""
@@ -14,7 +17,7 @@ struct AttendanceView: View {
     @State private var showsResult = false
     @State private var showsSplitError = false
 
-    private var players: [Player] { storedPlayers.filter(\.belongsToRoster) }
+    private var players: [Player] { RosterGroup.roster(from: storedPlayers, in: group) }
 
     private var selectedPlayers: [PlayerSnapshot] {
         players.filter { selectedIDs.contains($0.id) }.map(\.snapshot)
@@ -60,6 +63,11 @@ struct AttendanceView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) { CourtWordmark() }
+                if premium.isPremium {
+                    ToolbarItem(placement: .topBarLeading) {
+                        ActiveGroupButton(group: group, action: openGroups)
+                    }
+                }
                 if !players.isEmpty {
                     ToolbarItem(placement: .primaryAction) { selectionMenu }
                 }

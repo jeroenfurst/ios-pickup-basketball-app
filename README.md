@@ -27,9 +27,24 @@ Vervolgens zoekt het algoritme steeds de beste ruil tussen twee spelers uit vers
 
 `SplitInput` legt de identiteit, naam, posities en het optionele niveau van elke aanwezige vast, samen met het aantal teams en de minimale teamgrootte. Een wijziging maakt de uitkomst ongeldig. Spelers met dezelfde weergavenaam houden ieder hun eigen ID. Ongewijzigde voorbeeldspelers uit de eerste versie worden verborgen.
 
-## Roadmap voor Court Split Pro
+## Groepen en Court Split Premium
 
-Kandidaten voor fase 2 zijn een wedstrijdschema met timer, wisselrotaties met eerlijke speeltijd, spelers vastzetten en trainingshistorie. Een apart Pro-onderdeel kan later de actuele teams ontvangen via het resultatenscherm. Historie kan een eigen opslagmodel krijgen. De basisflow blijft gratis.
+De standaardgroep is gratis en bevat bij de update je bestaande spelers. Met Court Split Premium kun je onder **Groepen** extra groepen toevoegen en wisselen. **Spelers** en **Indelen** volgen de geselecteerde groep. Onder **Spelers → Spelers koppelen** kun je bestaande spelers aan deze groep toevoegen of eruit halen. Naam, niveau en posities horen bij één gedeeld profiel. Als je een profiel wijzigt, zie je die wijziging in elke groep waarin de speler zit.
+
+Premium is een eenmalige aankoop. De lokale StoreKit-configuratie gebruikt € 2,99 en is gekoppeld aan de Run-actie van de gedeelde Xcode-scheme. Test via **Groepen → Groep toevoegen**. Gebruik **Debug → StoreKit → Manage Transactions** in Xcode om aankopen te wissen of een terugbetaling te simuleren. De geautomatiseerde UI-test activeert Premium voor de groepsflow in een eigen simulatordatabase. Test de daadwerkelijke aankoop via Xcode of TestFlight.
+
+## App Store voorbereiden
+
+1. Laat de accounthouder in App Store Connect de **Paid Apps Agreement** activeren en de bank- en belastinggegevens invullen. Controleer of de App ID uit de TestFlight-configuratie is geregistreerd en In-App Purchase ondersteunt. [Apple-configuratie voor in-app aankopen](https://developer.apple.com/help/app-store-connect/configure-in-app-purchase-settings/overview-for-configuring-in-app-purchases/)
+2. Maak bij **Monetization → In-App Purchases** voor Court Split een **Non-Consumable** met product-ID `courtsplit.premium` en referentienaam **Court Split Premium**. Kies Nederland als basisstorefront met **€ 2,99**. Stel de gewenste beschikbaarheid in. De app toont de prijs die StoreKit teruggeeft. [Prijs instellen](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/set-a-price-for-an-in-app-purchase)
+3. Gebruik **Court Split Premium** als weergavenaam voor Nederlands en Engels. Gebruik “Beheer meerdere groepen en deel teams per groep in.” als Nederlandse omschrijving en “Manage multiple groups and split teams for each group.” als Engelse vertaling. Voeg een screenshot van het Premium-scherm toe aan de reviewinformatie van de aankoop.
+4. Zet een publieke versie van het [privacybeleid](docs/privacy.md) online en vul de URL in bij **App Privacy**. De app bewaart spelers en groepen lokaal, bevat een privacymanifest voor de opgeslagen groepskeuze en verzendt zelf geen spelersgegevens of analytics. Vul appprivacy, de leeftijdsclassificatie, de support-URL en de iPhone-screenshots in voor de versiepagina. [Apple over appprivacy](https://developer.apple.com/app-store/app-privacy-details/)
+5. Upload release `v0.3.0` via de TestFlight-workflow hieronder. Controleer op een iPhone de Nederlandse prijs, aanschaf, annulering, herstart, offline toegang na aankoop en **Aankoop herstellen**. Installeer de update ook over een oudere build met spelers. Maak twee groepen, koppel een speler aan beide en controleer de aanwezigheid en teamindeling na het wisselen van groep. [Testen in de Apple-sandbox](https://developer.apple.com/documentation/storekit/testing-in-app-purchases-with-sandbox)
+6. Koppel de verwerkte build en de eerste Premium-aankoop samen aan de nieuwe appversie in App Store Connect en dien ze samen in. [In-app aankoop indienen](https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-in-app-purchase/)
+
+Voeg deze Engelse reviewnotitie toe.
+
+> Open Groups and tap Add group to find the one-time Court Split Premium purchase. After purchase, add a group, open Players and either add a player or tap Link players to reuse existing players. The Split tab uses the selected group's roster. Restore purchase is available on the Premium screen.
 
 ## TestFlight voorbereiden
 
@@ -47,7 +62,7 @@ Kandidaten voor fase 2 zijn een wedstrijdschema met timer, wisselrotaties met ee
 | `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID van het App Store Connect-team |
 | `APP_STORE_CONNECT_PRIVATE_KEY` | Volledige inhoud van het bijbehorende .p8-bestand |
 
-3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v0.1.0`. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
+3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v0.3.0`. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
 4. Wacht tot de build is verwerkt en controleer in **TestFlight** of hij is toegewezen aan de interne testgroep. Voor externe testers gelden de stappen voor TestFlight Beta App Review.
 
 Court Split implementeert geen eigen encryptie. Xcode zet daarom `ITSAppUsesNonExemptEncryption` op `false` in de app. CI controleert deze waarde in het Release-archief. Beoordeel de instelling opnieuw als de app encryptie of externe afhankelijkheden toevoegt.

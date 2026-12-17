@@ -89,6 +89,28 @@
         }
       }
     },
+    "Aankoop herstellen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchase"
+          }
+        }
+      }
+    },
+    "Aankopen is niet gelukt. Probeer het opnieuw.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase failed. Try again."
+          }
+        }
+      }
+    },
     "Aanwezig": {
       "extractionState": "manual",
       "localizations": {
@@ -155,6 +177,17 @@
         }
       }
     },
+    "Apple verwerkt aankopen en aankoopherstel via de App Store. Court Split ontvangt van Apple de aankoopstatus om Premium te activeren.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple processes purchases and restores through the App Store. Court Split receives the purchase status from Apple to unlock Premium."
+          }
+        }
+      }
+    },
     "Bekijk teams": {
       "extractionState": "manual",
       "localizations": {
@@ -199,6 +232,72 @@
         }
       }
     },
+    "Court Split Premium": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Court Split Premium"
+          }
+        }
+      }
+    },
+    "Court Split bewaart namen, niveaus, posities, groepen en je groepskeuze op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Court Split stores names, skill levels, positions, groups, and your selected group on this device. The app does not send this data to the developer or use ads or analytics."
+          }
+        }
+      }
+    },
+    "De aankoop kon niet worden geverifieerd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase could not be verified."
+          }
+        }
+      }
+    },
+    "De aankoop wacht op goedkeuring.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase is awaiting approval."
+          }
+        }
+      }
+    },
+    "De prijs is momenteel niet beschikbaar.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The price is currently unavailable."
+          }
+        }
+      }
+    },
+    "De spelers blijven beschikbaar om aan een andere groep te koppelen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Players will still be available to link to another group."
+          }
+        }
+      }
+    },
     "De vorige indeling is vervallen.": {
       "extractionState": "manual",
       "localizations": {
@@ -217,6 +316,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deselect everyone"
+          }
+        }
+      }
+    },
+    "Eenmalige aankoop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time purchase"
+          }
+        }
+      }
+    },
+    "Er is geen Premium-aankoop gevonden.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Premium purchase was found."
           }
         }
       }
@@ -243,6 +364,72 @@
         }
       }
     },
+    "Groep toevoegen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add group"
+          }
+        }
+      }
+    },
+    "Groep verwijderen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete group?"
+          }
+        }
+      }
+    },
+    "Groepen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groups"
+          }
+        }
+      }
+    },
+    "Groepsnaam": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group name"
+          }
+        }
+      }
+    },
+    "Herstellen is niet gelukt. Probeer het opnieuw.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The purchase could not be restored. Try again."
+          }
+        }
+      }
+    },
+    "Het profiel van %@ wordt uit alle groepen verwijderd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@'s profile will be deleted from all groups."
+          }
+        }
+      }
+    },
     "Indelen": {
       "extractionState": "manual",
       "localizations": {
@@ -265,6 +452,17 @@
         }
       }
     },
+    "Je kunt spelers en extra groepen in de app verwijderen. Verwijder de app om de lokale gegevens van het apparaat te wissen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can delete players and extra groups in the app. Uninstall the app to erase its local data from the device."
+          }
+        }
+      }
+    },
     "Kies de eerste speler.": {
       "extractionState": "manual",
       "localizations": {
@@ -272,17 +470,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose the first player."
-          }
-        }
-      }
-    },
-    "Kies één of meer posities, of kies Allround voor een speler die overal inzetbaar is.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose one or more positions, or choose All-round for a player who can play anywhere."
           }
         }
       }
@@ -309,6 +496,39 @@
         }
       }
     },
+    "Kies welke groep je gebruikt bij Spelers en Indelen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the group to use in Players and Split."
+          }
+        }
+      }
+    },
+    "Kies één of meer posities, of kies Allround voor een speler die overal inzetbaar is.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one or more positions, or choose All-round for a player who can play anywhere."
+          }
+        }
+      }
+    },
+    "Koop Premium voor %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy Premium for %@"
+          }
+        }
+      }
+    },
     "Leert de spelregels en basistechniek.": {
       "extractionState": "manual",
       "localizations": {
@@ -316,6 +536,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Learning the rules and basic skills."
+          }
+        }
+      }
+    },
+    "Maak een groep per speelmoment of vriendengroep. Gebruik dezelfde speler in meerdere groepen en deel teams in voor de groep die vandaag speelt.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a group for each session or circle of friends. Reuse players across groups and split teams for the group playing today."
           }
         }
       }
@@ -353,6 +584,17 @@
         }
       }
     },
+    "Met Premium kun je meerdere groepen beheren.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium lets you manage multiple groups."
+          }
+        }
+      }
+    },
     "Minimaal %lld per team": {
       "extractionState": "manual",
       "localizations": {
@@ -371,6 +613,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        }
+      }
+    },
+    "Naam wijzigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
           }
         }
       }
@@ -430,6 +683,17 @@
         }
       }
     },
+    "Ontkoppel speler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlink player"
+          }
+        }
+      }
+    },
     "Opnieuw verdelen": {
       "extractionState": "manual",
       "localizations": {
@@ -485,6 +749,28 @@
         }
       }
     },
+    "Premium is actief": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium is active"
+          }
+        }
+      }
+    },
+    "Privacybeleid": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
     "Probeer het opnieuw.": {
       "extractionState": "manual",
       "localizations": {
@@ -496,13 +782,13 @@
         }
       }
     },
-    "Selecteer iedereen": {
+    "Probeer opnieuw": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select everyone"
+            "value": "Try again"
           }
         }
       }
@@ -525,6 +811,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "SG · Shooting guard"
+          }
+        }
+      }
+    },
+    "Selecteer iedereen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select everyone"
           }
         }
       }
@@ -573,6 +870,17 @@
         }
       }
     },
+    "Speler overal verwijderen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete player from all groups?"
+          }
+        }
+      }
+    },
     "Speler toevoegen": {
       "extractionState": "manual",
       "localizations": {
@@ -606,6 +914,17 @@
         }
       }
     },
+    "Spelers koppelen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link players"
+          }
+        }
+      }
+    },
     "Spelerslijst onbeschikbaar": {
       "extractionState": "manual",
       "localizations": {
@@ -613,6 +932,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Player list unavailable"
+          }
+        }
+      }
+    },
+    "Standaardgroep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default group"
           }
         }
       }
@@ -661,6 +991,17 @@
         }
       }
     },
+    "Verwijder groep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete group"
+          }
+        }
+      }
+    },
     "Verwijder speler": {
       "extractionState": "manual",
       "localizations": {
@@ -690,6 +1031,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swap players"
+          }
+        }
+      }
+    },
+    "Wissel van groep": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch groups"
           }
         }
       }

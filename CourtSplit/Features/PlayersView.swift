@@ -2,18 +2,25 @@ import SwiftData
 import SwiftUI
 
 struct PlayersView: View {
+    let group: RosterGroup?
+    let openGroups: () -> Void
+
+    @Environment(PremiumStore.self) private var premium
     @Environment(\.modelContext) private var context
     @Query(sort: \Player.name) private var storedPlayers: [Player]
     @State private var editor: EditorRoute?
     @State private var showsSaveError = false
     @State private var search = ""
+    @State private var playerToDelete: Player?
 
     private struct EditorRoute: Identifiable {
         let id = UUID()
         let player: Player?
     }
 
-    private var players: [Player] { storedPlayers.filter(\.belongsToRoster) }
+    @State private var showsMembershipEditor = false
+
+    private var players: [Player] { RosterGroup.roster(from: storedPlayers, in: group) }
 
     var body: some View {
         NavigationStack {
@@ -38,6 +45,19 @@ struct PlayersView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) { CourtWordmark() }
+                if premium.isPremium {
+                    ToolbarItem(placement: .topBarLeading) {
+                        ActiveGroupButton(group: group, action: openGroups)
+                    }
+                    ToolbarItem(placement: .primaryAction) {
+                        Button {
+                            showsMembershipEditor = true
+                        } label: {
+                            Label("Spelers koppelen", systemImage: "link")
+                        }
+                        .accessibilityIdentifier("link-players")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         editor = EditorRoute(player: nil)
@@ -49,16 +69,46 @@ struct PlayersView: View {
             }
             .sheet(item: $editor) { route in
                 PlayerEditor(player: route.player) { name, rating, positions in
-                    saveChanges {
+                    guard group == nil || premium.isPremium else { return false }
+                    return saveChanges {
                         if let player = route.player {
                             player.name = name
                             player.rating = rating
                             player.positions = positions
                         } else {
-                            context.insert(Player(name: name, rating: rating, positions: positions))
+                            let player = Player(name: name, rating: rating, positions: positions)
+                            if group != nil { player.isInDefaultGroup = false }
+                            context.insert(player)
+                            if let group {
+                                RosterGroup.setMembership(true, for: player, in: group)
+                            }
                         }
                     }
                 }
+            }
+            .sheet(isPresented: $showsMembershipEditor) {
+                if premium.isPremium {
+                    MembershipEditor(group: group, players: storedPlayers.filter(\.belongsToRoster)) { changes in
+                        guard premium.isPremium else { return false }
+                        return saveChanges {
+                            for (player, isMember) in changes {
+                                RosterGroup.setMembership(isMember, for: player, in: group)
+                            }
+                        }
+                    }
+                }
+            }
+            .onChange(of: premium.isPremium) { _, isPremium in
+                if !isPremium { showsMembershipEditor = false }
+            }
+            .alert("Speler overal verwijderen?", isPresented: Binding(
+                get: { playerToDelete != nil },
+                set: { if !$0 { playerToDelete = nil } }
+            ), presenting: playerToDelete) { player in
+                Button("Annuleer", role: .cancel) {}
+                Button("Verwijder speler", role: .destructive) { deletePlayer(player) }
+            } message: { player in
+                Text("Het profiel van \(player.name) wordt uit alle groepen verwijderd.")
             }
             .alert("Opslaan is niet gelukt", isPresented: $showsSaveError) {
                 Button("OK", role: .cancel) {}
@@ -106,9 +156,24 @@ struct PlayersView: View {
                     .buttonStyle(.plain)
                     .courtRowBackground()
                     .accessibilityIdentifier("roster-\(player.name)")
-                    .swipeActions {
+                    .swipeActions(allowsFullSwipe: group == nil && player.groups?.isEmpty != false) {
+                        if let group {
+                            Button {
+                                guard premium.isPremium else { return }
+                                showsSaveError = !saveChanges {
+                                    RosterGroup.setMembership(false, for: player, in: group)
+                                }
+                            } label: {
+                                Label("Ontkoppel speler", systemImage: "link.badge.minus")
+                            }
+                            .tint(Theme.accent)
+                        }
                         Button(role: .destructive) {
-                            showsSaveError = !saveChanges { context.delete(player) }
+                            if group != nil || player.groups?.isEmpty == false {
+                                playerToDelete = player
+                            } else {
+                                deletePlayer(player)
+                            }
                         } label: {
                             Label("Verwijder speler", systemImage: "trash")
                         }
@@ -123,6 +188,10 @@ struct PlayersView: View {
                 ContentUnavailableView.search(text: search)
             }
         }
+    }
+
+    private func deletePlayer(_ player: Player) {
+        showsSaveError = !saveChanges { context.delete(player) }
     }
 
     private func saveChanges(_ change: () -> Void) -> Bool {

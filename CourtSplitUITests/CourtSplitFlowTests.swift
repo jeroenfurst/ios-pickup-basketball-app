@@ -15,15 +15,7 @@ final class CourtSplitFlowTests: XCTestCase {
         app.buttons["Naar spelers"].tap()
         let names = ["Ari Test", "Bo Test", "Cato Test", "Devi Test"]
         for name in names {
-            app.buttons["add-player"].tap()
-            let field = app.textFields["player-name"]
-            XCTAssertTrue(field.waitForExistence(timeout: 5))
-            field.tap()
-            field.typeText(name)
-            XCTAssertEqual(field.value as? String, name)
-            app.buttons["save-player"].tap()
-            let row = app.buttons["roster-\(name)"]
-            XCTAssertTrue(row.waitForExistence(timeout: 10), app.debugDescription)
+            addPlayer(name, to: app)
         }
 
         app.terminate()
@@ -78,5 +70,91 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertEqual(makeTeams.label, "Make teams")
         XCTAssertEqual(app.staticTexts["minimum-required"].label, "Select at least 8 players for 2 teams.")
         XCTAssertTrue(app.buttons["attendance-Ari Test"].exists)
+    }
+
+    func testAddingAGroupOpensPremiumForFreeUsers() {
+        let app = launchGroupTest(premium: false)
+        app.tabBars.buttons["Groepen"].tap()
+        app.buttons["add-group"].tap()
+        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.textFields["group-name"].exists)
+    }
+
+    func testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup() {
+        let app = launchGroupTest(premium: true)
+        app.tabBars.buttons["Spelers"].tap()
+        addPlayer("Noa", to: app)
+        addPlayer("Sam", to: app)
+
+        app.tabBars.buttons["Groepen"].tap()
+        addGroup("Dinsdag", to: app)
+        app.tabBars.buttons["Spelers"].tap()
+        linkPlayer("Noa", in: app)
+        addPlayer("Ari", to: app)
+        app.tabBars.buttons["Indelen"].tap()
+        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["attendance-Ari"].exists)
+        XCTAssertFalse(app.buttons["attendance-Sam"].exists)
+        app.buttons["attendance-Noa"].tap()
+
+        app.tabBars.buttons["Groepen"].tap()
+        addGroup("Vrijdag", to: app)
+        app.tabBars.buttons["Spelers"].tap()
+        linkPlayer("Noa", in: app)
+        app.tabBars.buttons["Indelen"].tap()
+        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["attendance-Noa"].value as? String, "Afwezig")
+        XCTAssertFalse(app.buttons["attendance-Ari"].exists)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.buttons["attendance-Sam"].exists)
+
+        app.tabBars.buttons["Groepen"].tap()
+        app.buttons["default-group"].tap()
+        app.tabBars.buttons["Indelen"].tap()
+        XCTAssertTrue(app.buttons["attendance-Sam"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["attendance-Noa"].exists)
+        XCTAssertFalse(app.buttons["attendance-Ari"].exists)
+    }
+
+    private func launchGroupTest(premium: Bool) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
+        app.launchEnvironment["COURT_SPLIT_TEST_PREMIUM"] = premium ? "1" : "0"
+        app.launchArguments = ["-AppleLanguages", "(nl)", "-AppleLocale", "nl_NL"]
+        app.launch()
+        return app
+    }
+
+    private func addPlayer(_ name: String, to app: XCUIApplication) {
+        app.buttons["add-player"].tap()
+        let field = app.textFields["player-name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(name)
+        XCTAssertEqual(field.value as? String, name)
+        app.buttons["save-player"].tap()
+        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 10), app.debugDescription)
+    }
+
+    private func addGroup(_ name: String, to app: XCUIApplication) {
+        app.buttons["add-group"].tap()
+        let field = app.textFields["group-name"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText(name)
+        app.buttons["save-group"].tap()
+        XCTAssertTrue(app.buttons["group-\(name)"].waitForExistence(timeout: 5))
+    }
+
+    private func linkPlayer(_ name: String, in app: XCUIApplication) {
+        app.buttons["link-players"].tap()
+        let toggle = app.switches["member-\(name)"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        app.buttons["save-membership"].tap()
+        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 5))
     }
 }

@@ -7,6 +7,8 @@ final class Player {
     var name: String
     var rating: Int?
     private var positionCodes: String? = nil
+    var isInDefaultGroup: Bool? = nil
+    var groups: [RosterGroup]? = nil
 
     init(id: UUID = UUID(), name: String, rating: Int? = nil, positions: Set<BasketballPosition> = []) {
         self.id = id
