@@ -16,7 +16,7 @@ jobs:
           set -euo pipefail
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"] == "iPhone 18 Pro"))')
           xcrun simctl boot "$device" || true
-          xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100 || true
+          xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryLevel 100 || true
           xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
             -destination "platform=iOS Simulator,id=$device" -parallel-testing-enabled NO \
             -only-testing:CourtSplitUITests/CourtSplitFlowTests/testCaptureReviewScreenshots \
@@ -46,7 +46,7 @@ jobs:
             -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO
           xcrun simctl bootstatus "$device" -b
           xcrun simctl ui "$device" appearance light
-          xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryLevel 100 || true
           xcrun simctl install "$device" "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/CourtSplit.app"
           mkdir -p "$RUNNER_TEMP/court-split-direct"
           for screen in players attendance premium; do
