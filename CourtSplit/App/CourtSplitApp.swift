@@ -65,6 +65,10 @@ private struct CourtSplitTabs: View {
     @Query(sort: \RosterGroup.name) private var groups: [RosterGroup]
     @AppStorage("selectedRosterGroupID") private var selectedGroupID = ""
     @State private var tab: Tab = .attendance
+    #if DEBUG && targetEnvironment(simulator)
+    @State private var reviewPremium = false
+    #endif
+
 
     private var activeGroup: RosterGroup? {
         guard premium.isPremium else { return nil }
@@ -89,5 +93,18 @@ private struct CourtSplitTabs: View {
             .tabItem { Label("Groepen", systemImage: "person.3.fill") }
             .tag(Tab.groups)
         }
+        #if DEBUG && targetEnvironment(simulator)
+        .onAppear {
+            let environment = ProcessInfo.processInfo.environment
+            guard environment["COURT_SPLIT_REVIEW_SCREENSHOTS"] == "1" else { return }
+            if environment["COURT_SPLIT_REVIEW_SCREEN"] == "players" {
+                tab = .players
+            } else if environment["COURT_SPLIT_REVIEW_SCREEN"] == "premium" {
+                tab = .groups
+                reviewPremium = true
+            }
+        }
+        .sheet(isPresented: $reviewPremium) { PremiumView() }
+        #endif
     }
 }
