@@ -1,3 +1,4 @@
+import StoreKitTest
 import XCTest
 
 final class CourtSplitFlowTests: XCTestCase {
@@ -120,6 +121,43 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["attendance-Sam"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["attendance-Noa"].exists)
         XCTAssertFalse(app.buttons["attendance-Ari"].exists)
+    }
+
+    func testCaptureReviewScreenshots() throws {
+        let store = try SKTestSession(configurationFileNamed: "CourtSplit")
+        store.clearTransactions()
+        let app = launchGroupTest(premium: false)
+        defer { app.terminate() }
+        app.tabBars.buttons["Spelers"].tap()
+        for name in ["Noa", "Sam", "Ari", "Bo"] { addPlayer(name, to: app) }
+        capture("01-spelers")
+        app.tabBars.buttons["Indelen"].tap()
+        app.buttons["bulk-selection"].tap()
+        app.buttons["Selecteer iedereen"].tap()
+        app.buttons["minimum-team-size"].tap()
+        app.buttons["2 spelers"].tap()
+        capture("02-indelen")
+        app.buttons["make-teams"].tap()
+        XCTAssertTrue(app.buttons["Gereed"].waitForExistence(timeout: 10))
+        capture("03-teams")
+        app.buttons["Gereed"].tap()
+        app.tabBars.buttons["Groepen"].tap()
+        app.buttons["add-group"].tap()
+        let purchase = app.buttons["buy-premium"]
+        if purchase.waitForExistence(timeout: 25) {
+            XCTAssertTrue(purchase.label.contains("2,99"), purchase.label)
+            capture("04-premium-prijs")
+        } else {
+            XCTAssertTrue(app.buttons["Aankoop herstellen"].exists, app.debugDescription)
+            capture("05-premium")
+        }
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func launchGroupTest(premium: Bool) -> XCUIApplication {

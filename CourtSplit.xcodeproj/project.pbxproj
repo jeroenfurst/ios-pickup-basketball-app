@@ -30,6 +30,7 @@
 		00000000000000000000005E /* MembershipEditor.swift in build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005D; };
 		000000000000000000000060 /* PremiumView.swift in build */ = {isa = PBXBuildFile; fileRef = 00000000000000000000005F; };
 		000000000000000000000062 /* PrivacyInfo.xcprivacy in build */ = {isa = PBXBuildFile; fileRef = 000000000000000000000061; };
+		000000000000000000000064 /* StoreKit configuration for review captures */ = {isa = PBXBuildFile; fileRef = 000000000000000000000063; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -101,7 +102,7 @@
 /* Begin PBXResourcesBuildPhase section */
 		000000000000000000000021 /* CourtSplit PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001B, 000000000000000000000049, 000000000000000000000062); runOnlyForDeploymentPostprocessing = 0; };
 		00000000000000000000002E /* CourtSplitTests PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
-		00000000000000000000003B /* CourtSplitUITests PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00000000000000000000003B /* CourtSplitUITests PBXResourcesBuildPhase */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000064); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
