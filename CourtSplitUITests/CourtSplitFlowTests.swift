@@ -10,6 +10,7 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
         app.launchArguments = ["-AppleLanguages", "(nl)", "-AppleLocale", "nl_NL"]
         app.launch()
+        defer { app.terminate() }
 
         XCTAssertTrue(app.buttons["Naar spelers"].waitForExistence(timeout: 5))
         app.buttons["Naar spelers"].tap()
@@ -74,6 +75,7 @@ final class CourtSplitFlowTests: XCTestCase {
 
     func testAddingAGroupOpensPremiumForFreeUsers() {
         let app = launchGroupTest(premium: false)
+        defer { app.terminate() }
         app.tabBars.buttons["Groepen"].tap()
         app.buttons["add-group"].tap()
         XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 10))
@@ -82,6 +84,7 @@ final class CourtSplitFlowTests: XCTestCase {
 
     func testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup() {
         let app = launchGroupTest(premium: true)
+        defer { app.terminate() }
         app.tabBars.buttons["Spelers"].tap()
         addPlayer("Noa", to: app)
         addPlayer("Sam", to: app)
