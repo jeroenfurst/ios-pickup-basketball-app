@@ -21,6 +21,19 @@ struct CourtSplitApp: App {
         configuration = ModelConfiguration(cloudKitDatabase: .none)
         #endif
         store = try? ModelContainer(for: Player.self, RosterGroup.self, configurations: configuration)
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.environment["COURT_SPLIT_REVIEW_SCREENSHOTS"] == "1",
+           ProcessInfo.processInfo.environment["COURT_SPLIT_TEST_STORE"] != nil,
+           let context = store?.mainContext {
+            let names = ["Ari Visser", "Bo Jansen", "Eva de Wit", "Jules Smit", "Mila Bakker", "Noa van Dijk", "Sam Meijer", "Tess Vos"]
+            for (index, name) in names.enumerated() {
+                let position = BasketballPosition.allCases[index % 5]
+                context.insert(Player(name: name, rating: 2 + index % 4, positions: [position]))
+            }
+            try? context.save()
+        }
+        #endif
+
     }
 
     var body: some Scene {

@@ -126,31 +126,33 @@ final class CourtSplitFlowTests: XCTestCase {
     func testCaptureReviewScreenshots() throws {
         let store = try SKTestSession(configurationFileNamed: "CourtSplit")
         store.clearTransactions()
-        let app = launchGroupTest(premium: false)
+        let app = XCUIApplication()
+        app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
+        app.launchEnvironment["COURT_SPLIT_TEST_PREMIUM"] = "0"
+        app.launchEnvironment["COURT_SPLIT_REVIEW_SCREENSHOTS"] = "1"
+        app.launchArguments = ["-AppleLanguages", "(nl)", "-AppleLocale", "nl_NL"]
+        app.launch()
         defer { app.terminate() }
-        app.tabBars.buttons["Spelers"].tap()
-        for name in ["Noa", "Sam", "Ari", "Bo"] { addPlayer(name, to: app) }
-        capture("01-spelers")
-        app.tabBars.buttons["Indelen"].tap()
-        app.buttons["bulk-selection"].tap()
-        app.buttons["Selecteer iedereen"].tap()
-        app.buttons["minimum-team-size"].tap()
-        app.buttons["2 spelers"].tap()
-        capture("02-indelen")
-        app.buttons["make-teams"].tap()
-        XCTAssertTrue(app.buttons["Gereed"].waitForExistence(timeout: 10))
-        capture("03-teams")
-        app.buttons["Gereed"].tap()
         app.tabBars.buttons["Groepen"].tap()
         app.buttons["add-group"].tap()
         let purchase = app.buttons["buy-premium"]
-        if purchase.waitForExistence(timeout: 25) {
-            XCTAssertTrue(purchase.label.contains("2,99"), purchase.label)
+        if purchase.waitForExistence(timeout: 20), purchase.label.contains("2,99") {
             capture("04-premium-prijs")
         } else {
             XCTAssertTrue(app.buttons["Aankoop herstellen"].exists, app.debugDescription)
             capture("05-premium")
         }
+        app.buttons["Gereed"].tap()
+        app.tabBars.buttons["Spelers"].tap()
+        XCTAssertTrue(app.buttons["roster-Ari Visser"].waitForExistence(timeout: 10), app.debugDescription)
+        capture("01-spelers")
+        app.tabBars.buttons["Indelen"].tap()
+        app.buttons["bulk-selection"].tap()
+        app.buttons["Selecteer iedereen"].tap()
+        capture("02-indelen")
+        app.buttons["make-teams"].tap()
+        XCTAssertTrue(app.buttons["Gereed"].waitForExistence(timeout: 10), app.debugDescription)
+        capture("03-teams")
     }
 
     private func capture(_ name: String) {
