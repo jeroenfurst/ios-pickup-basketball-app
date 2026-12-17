@@ -24,15 +24,28 @@ struct MembershipEditor: View {
         NavigationStack {
             List {
                 ForEach(matches) { player in
-                    Toggle(isOn: Binding(
-                        get: { selectedIDs.contains(player.id) },
-                        set: { included in
-                            if included { selectedIDs.insert(player.id) } else { selectedIDs.remove(player.id) }
+                    let isSelected = selectedIDs.contains(player.id)
+                    Button {
+                        if isSelected {
+                            selectedIDs.remove(player.id)
+                        } else {
+                            selectedIDs.insert(player.id)
                         }
-                    )) {
-                        Text(player.name)
+                    } label: {
+                        HStack {
+                            Text(player.name)
+                                .foregroundStyle(.primary)
+                            Spacer(minLength: 12)
+                            Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(isSelected ? Theme.accent : Color.secondary)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                     .courtRowBackground()
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
                     .accessibilityIdentifier("member-\(player.name)")
                 }
             }

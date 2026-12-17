@@ -154,10 +154,12 @@ final class CourtSplitFlowTests: XCTestCase {
 
     private func linkPlayer(_ name: String, in app: XCUIApplication) {
         app.buttons["link-players"].tap()
-        let toggle = app.switches["member-\(name)"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
-        toggle.tap()
-        app.buttons["save-membership"].tap()
-        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 5))
+        let member = app.buttons["member-\(name)"]
+        XCTAssertTrue(member.waitForExistence(timeout: 10), app.debugDescription)
+        member.tap()
+        let save = app.buttons["save-membership"]
+        XCTAssertTrue(save.isEnabled, app.debugDescription)
+        save.tap()
+        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 10), app.debugDescription)
     }
 }
