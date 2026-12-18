@@ -61,7 +61,7 @@ console.log('Verified build 3, Dutch localization and ' + placementGroup);
 
 const libraryPath = 'appAssetLibraries/' + library.id + '/images?limit=100';
 const placementPath = 'appStoreVersionLocalizations/' + dutch.id + '/placements?filter[placementType]='
-  + placementType + '&filter[placementGroup]=' + placementGroup;
+  + placementType + '&filter[placementGroup]=' + placementGroup + '&include=image';
 const [existingImages, existingPlacements] = await Promise.all([api(libraryPath), api(placementPath)]);
 const placementIds = [];
 for (const [name, artifactName] of screenshotFiles) {
@@ -72,12 +72,12 @@ for (const [name, artifactName] of screenshotFiles) {
   }
   const imageType = 'appAssetLibraryImages';
   let image = existingImages.find(({ attributes }) => attributes.fileName === fileName
-    && attributes.assetDeliveryState?.state === 'COMPLETE');
+    && ['UPLOAD_COMPLETE', 'PREPARE_FOR_SUBMISSION'].includes(attributes.state));
   if (!image) {
     image = await api(imageType, 'POST', {
       type: imageType,
       attributes: { fileName, fileSize: content.length, category: 'APP_SCREENSHOTS_AND_PREVIEWS', referenceName: name },
-      relationships: { appAssetLibrary: { data: { type: 'appAssetLibraries', id: library.id } } },
+      relationships: { assetLibrary: { data: { type: 'appAssetLibraries', id: library.id } } },
     });
     for (const operation of image.attributes.uploadOperations) {
       const transfer = await fetch(operation.url, {
@@ -114,7 +114,7 @@ for (let attempt = 0; attempt < 18; attempt++) {
   const placements = await api(placementPath);
   const added = placements.filter(({ id }) => placementIds.includes(id));
   if (added.length === screenshotFiles.length
-    && added.every(({ attributes }) => attributes.state === 'PREPARED_FOR_SUBMISSION')) {
+    && added.every(({ attributes }) => attributes.state === 'PARENT_PREPARE_FOR_SUBMISSION')) {
     console.log('Verified all three Dutch iPhone screenshots are prepared for submission.');
     process.exit(0);
   }

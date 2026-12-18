@@ -2,6 +2,7 @@ name: Court Split review screenshots
 on:
   push:
     branches: [codex/court-split-review-assets]
+    paths: [.github/workflows/review-screenshots.yml, '**/CourtSplitFlowTests.swift']
 permissions:
   contents: read
 jobs:
