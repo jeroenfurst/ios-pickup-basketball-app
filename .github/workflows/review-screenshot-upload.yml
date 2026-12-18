@@ -1,0 +1,27 @@
+name: Upload Court Split App Store screenshots
+on:
+  push:
+    branches: [codex/court-split-review-assets]
+    paths: [.github/workflows/review-screenshot-upload.yml, .github/scripts/upload-review-screenshots.mjs]
+permissions:
+  contents: read
+  actions: read
+concurrency: court-split-review-screenshot-upload
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: court-split-review
+          run-id: 50164996164
+          github-token: ${{ github.token }}
+          path: review-screenshots
+      - name: Upload to the Dutch App Store product page
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+          ASC_ISSUER: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+        run: node .github/scripts/upload-review-screenshots.mjs
