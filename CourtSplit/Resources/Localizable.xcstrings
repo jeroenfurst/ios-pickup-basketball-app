@@ -45,6 +45,17 @@
         }
       }
     },
+    "1½ · Tussen beginner en recreatief": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1½ · Between beginner and casual"
+          }
+        }
+      }
+    },
     "2 · Recreatief": {
       "extractionState": "manual",
       "localizations": {
@@ -52,6 +63,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "2 · Casual"
+          }
+        }
+      }
+    },
+    "2½ · Tussen recreatief en gemiddeld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2½ · Between casual and intermediate"
           }
         }
       }
@@ -67,6 +89,17 @@
         }
       }
     },
+    "3½ · Tussen gemiddeld en gevorderd": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3½ · Between intermediate and advanced"
+          }
+        }
+      }
+    },
     "4 · Gevorderd": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +107,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "4 · Advanced"
+          }
+        }
+      }
+    },
+    "4½ · Tussen gevorderd en sterk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4½ · Between advanced and strong"
           }
         }
       }
@@ -316,6 +360,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deselect everyone"
+          }
+        }
+      }
+    },
+    "Een half niveau komt uit een terugblik en telt mee bij het indelen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half levels come from a review and count when splitting teams."
           }
         }
       }
@@ -639,13 +694,13 @@
         }
       }
     },
-    "Niveau %lld van 5": {
+    "Niveau %@ van 5": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level %lld out of 5"
+            "value": "Level %@ out of 5"
           }
         }
       }

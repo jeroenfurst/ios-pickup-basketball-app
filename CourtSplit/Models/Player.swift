@@ -7,6 +7,8 @@ final class Player {
     var name: String
     var rating: Int?
     private var positionCodes: String? = nil
+    var hasHalfLevel: Bool? = nil
+    var evidenceStartsAt: Date? = nil
     var isInDefaultGroup: Bool? = nil
     var groups: [RosterGroup]? = nil
 
@@ -29,8 +31,19 @@ final class Player {
         }
     }
 
+    var level: SkillLevel? { SkillLevel(rating: rating, hasHalf: hasHalfLevel == true) }
+
+    func setLevel(_ newLevel: SkillLevel?, at date: Date) {
+        guard newLevel != level else { return }
+        rating = newLevel?.rating
+        hasHalfLevel = newLevel?.hasHalf == true ? true : nil
+        evidenceStartsAt = date
+    }
+
     var snapshot: PlayerSnapshot {
-        PlayerSnapshot(id: id, name: name, rating: rating, positions: positions)
+        PlayerSnapshot(
+            id: id, name: name, rating: rating, positions: positions, hasHalfLevel: hasHalfLevel == true
+        )
     }
 
     var belongsToRoster: Bool {

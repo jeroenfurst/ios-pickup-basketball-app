@@ -68,15 +68,15 @@ struct PlayersView: View {
                 }
             }
             .sheet(item: $editor) { route in
-                PlayerEditor(player: route.player) { name, rating, positions in
+                PlayerEditor(player: route.player) { name, level, positions in
                     guard group == nil || premium.isPremium else { return false }
                     return saveChanges {
                         if let player = route.player {
                             player.name = name
-                            player.rating = rating
+                            player.setLevel(level, at: .now)
                             player.positions = positions
                         } else {
-                            let player = Player(name: name, rating: rating, positions: positions)
+                            let player = Player(name: name, rating: level?.rating, positions: positions)
                             if group != nil { player.isInDefaultGroup = false }
                             context.insert(player)
                             if let group {
@@ -131,11 +131,11 @@ struct PlayersView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(player.name)
                                     .foregroundStyle(.primary)
-                                if let rating = player.rating {
-                                    Text(PlayerEditor.levelLabel(rating))
+                                if let level = player.level {
+                                    Text(PlayerEditor.levelLabel(level))
                                         .font(.subheadline)
                                         .foregroundStyle(.secondary)
-                                    RatingDots(rating: rating)
+                                    RatingDots(level: level)
                                         .accessibilityHidden(true)
                                 }
                                 if !player.positions.isEmpty {

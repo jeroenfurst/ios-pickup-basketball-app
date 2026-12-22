@@ -3,17 +3,25 @@ import Foundation
 struct PlayerSnapshot: Equatable, Identifiable {
     let id: UUID
     let name: String
-    let rating: Int?
+    let level: SkillLevel?
     let positions: Set<BasketballPosition>
 
-    init(id: UUID, name: String, rating: Int?, positions: Set<BasketballPosition> = []) {
+    init(
+        id: UUID,
+        name: String,
+        rating: Int?,
+        positions: Set<BasketballPosition> = [],
+        hasHalfLevel: Bool = false
+    ) {
         self.id = id
         self.name = name
-        self.rating = rating
+        level = SkillLevel(rating: rating, hasHalf: hasHalfLevel)
         self.positions = positions
     }
 
-    var skill: Int { rating ?? 3 }
+    var rating: Int? { level?.rating }
+    var halfPoints: Int { level?.halfPoints ?? SkillLevel.unknownHalfPoints }
+    var skill: Double { Double(halfPoints) / 2 }
 }
 
 enum TeamSplitter {
@@ -47,9 +55,9 @@ enum TeamSplitter {
         var teams = Array(repeating: [PlayerSnapshot](), count: teamCount)
         var balance = Array(repeating: TeamBalance(), count: teamCount)
 
-        for player in players.sorted(by: { $0.skill > $1.skill }) {
+        for player in players.sorted(by: { $0.halfPoints > $1.halfPoints }) {
             let team = teams.indices.filter { teams[$0].count < capacities[$0] }.min { left, right in
-                balance[left].skill * capacities[right] < balance[right].skill * capacities[left]
+                balance[left].halfPoints * capacities[right] < balance[right].halfPoints * capacities[left]
             }!
             teams[team].append(player)
             balance[team].adjust(for: player, by: 1)
@@ -80,22 +88,22 @@ enum TeamSplitter {
     }
 
     private struct PlayerProfile: Hashable {
-        let skill: Int
+        let halfPoints: Int
         let positions: Set<BasketballPosition>
 
         init(_ player: PlayerSnapshot) {
-            skill = player.skill
+            halfPoints = player.halfPoints
             positions = player.positions
         }
     }
 
     private struct TeamBalance {
-        var skill = 0
+        var halfPoints = 0
         var roleCounts = [0, 0, 0]
         var positions: [BasketballPosition: Int] = [:]
 
         mutating func adjust(for player: PlayerSnapshot, by amount: Int) {
-            skill += player.skill * amount
+            halfPoints += player.halfPoints * amount
             for position in player.positions {
                 positions[position, default: 0] += amount
             }
@@ -155,7 +163,7 @@ enum TeamSplitter {
         weights: [Int],
         roles: Set<Int>
     ) -> (skillSpread: Int, missingRoles: Int, positionSpread: Int, skillDifferences: Double) {
-        let averages = zip(teams, weights).map { $0.skill * $1 }
+        let averages = zip(teams, weights).map { $0.halfPoints * $1 }
         let spread = averages.max()! - averages.min()!
         let missingRoles = teams.reduce(0) { total, team in
             total + roles.filter { team.roleCounts[$0] == 0 }.count
