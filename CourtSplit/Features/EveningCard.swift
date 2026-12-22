@@ -22,6 +22,10 @@ struct EveningCard: View {
         )
     }
 
+    nonisolated static func weekdayText(for date: Date) -> String {
+        date.formatted(Date.FormatStyle(locale: appLocale).weekday(.wide))
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Teams van \(Self.dateText(for: evening.startedAt))")

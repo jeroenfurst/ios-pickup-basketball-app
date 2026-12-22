@@ -66,13 +66,7 @@ struct PlayerEditor: View {
                 }
                 .courtRowBackground()
                 Section {
-                    ForEach(BasketballPosition.allCases, id: \.self) { position in
-                        Toggle(position.title, isOn: Binding(
-                            get: { positions.contains(position) },
-                            set: { setPosition(position, isOn: $0) }
-                        ))
-                        .accessibilityIdentifier("position-\(position.rawValue)")
-                    }
+                    PositionPicker(positions: $positions)
                 } header: {
                     Text("Posities")
                 } footer: {
@@ -105,17 +99,6 @@ struct PlayerEditor: View {
             } message: {
                 Text("Probeer het opnieuw.")
             }
-        }
-    }
-
-    private func setPosition(_ position: BasketballPosition, isOn: Bool) {
-        if !isOn {
-            positions.remove(position)
-        } else if position == .allround {
-            positions = [.allround]
-        } else {
-            positions.remove(.allround)
-            positions.insert(position)
         }
     }
 

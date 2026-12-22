@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "nl",
   "strings": {
+    "%@ zat %lld van de %lld keer in het te sterke team.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ was on the too-strong team %lld out of %lld times."
+          }
+        }
+      }
+    },
     "%lld spelers": {
       "extractionState": "manual",
       "localizations": {
@@ -518,6 +529,17 @@
         }
       }
     },
+    "Hoe was het %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How was %@?"
+          }
+        }
+      }
+    },
     "Indelen": {
       "extractionState": "manual",
       "localizations": {
@@ -536,6 +558,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Could not make teams"
+          }
+        }
+      }
+    },
+    "Ja": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
           }
         }
       }
@@ -650,6 +683,17 @@
         }
       }
     },
+    "Maak opnieuw teams met je nieuwe feedback.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make new teams with your latest feedback."
+          }
+        }
+      }
+    },
     "Maak teams": {
       "extractionState": "manual",
       "localizations": {
@@ -723,6 +767,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Go to players"
+          }
+        }
+      }
+    },
+    "Negeer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore"
+          }
+        }
+      }
+    },
+    "Niveau %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %@"
           }
         }
       }
@@ -826,6 +892,50 @@
         }
       }
     },
+    "Pas aan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "Pas alleen spelers aan die opvielen. Een stap is een half niveau.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only adjust players who stood out. One step is half a level."
+          }
+        }
+      }
+    },
+    "Positie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Positie wijzigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change position"
+          }
+        }
+      }
+    },
     "Posities": {
       "extractionState": "manual",
       "localizations": {
@@ -910,6 +1020,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select everyone"
+          }
+        }
+      }
+    },
+    "Sla over": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Sluit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -1035,6 +1167,28 @@
         }
       }
     },
+    "Sterker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stronger"
+          }
+        }
+      }
+    },
+    "Suggesties": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        }
+      }
+    },
     "Team %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1196,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team %lld"
+          }
+        }
+      }
+    },
+    "Team %lld te sterk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team %lld too strong"
           }
         }
       }
@@ -1156,6 +1321,17 @@
         }
       }
     },
+    "Waren de teams gelijkwaardig?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Were the teams even?"
+          }
+        }
+      }
+    },
     "We gaan spelen": {
       "extractionState": "manual",
       "localizations": {
@@ -1207,6 +1383,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Players without a rating count as level 3."
+          }
+        }
+      }
+    },
+    "Zwakker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weaker"
           }
         }
       }

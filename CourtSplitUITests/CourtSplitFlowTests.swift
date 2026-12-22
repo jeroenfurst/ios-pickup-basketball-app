@@ -149,6 +149,28 @@ final class CourtSplitFlowTests: XCTestCase {
             XCTAssertTrue(isShown, name)
         }
         app.buttons["Gereed"].tap()
+
+        app.buttons["review-evening"].tap()
+        let save = app.buttons["save-review"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertFalse(save.isEnabled)
+        app.buttons["verdict-balanced"].tap()
+        let stronger = app.buttons["stronger-Ari Test"]
+        scroll(to: stronger, in: app)
+        stronger.tap()
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        XCTAssertTrue(app.buttons["review-evening"].waitForNonExistence(timeout: 10))
+
+        app.tabBars.buttons["Spelers"].tap()
+        let ari = app.buttons["roster-Ari Test"]
+        XCTAssertTrue(ari.waitForExistence(timeout: 5))
+        XCTAssertTrue(ari.label.contains("3½ · Tussen gemiddeld en gevorderd"), ari.label)
+    }
+
+    private func scroll(to element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<5 where !(element.exists && element.isHittable) { app.swipeUp() }
+        XCTAssertTrue(element.exists && element.isHittable, app.debugDescription)
     }
 
     private func makeTwoTeams(_ names: [String], in app: XCUIApplication) {

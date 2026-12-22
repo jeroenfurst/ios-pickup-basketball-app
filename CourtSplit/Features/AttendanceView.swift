@@ -16,16 +16,19 @@ struct AttendanceView: View {
     @State private var minimumTeamSize = 4
     @State private var result: SplitResult?
     @State private var needsNewSplit = false
+    @State private var suggestsNewSplit = false
     @State private var route: Route?
 
     private enum Route: Identifiable {
         case result
         case evening(PlayedEvening)
+        case review(PlayedEvening)
 
         var id: String {
             switch self {
             case .result: "result"
             case .evening(let evening): "evening-\(evening.id)"
+            case .review(let evening): "review-\(evening.id)"
             }
         }
     }
@@ -105,6 +108,8 @@ struct AttendanceView: View {
                     EveningTeamsView(evening: evening) { first, second in
                         succeeds { try EveningJournal(context: context).swap(first, with: second, in: evening) }
                     }
+                case .review(let evening):
+                    EveningReviewView(evening: evening, players: storedPlayers, finished: finishReview)
                 }
             }
             .onChange(of: premium.isPremium) { _, isPremium in
@@ -132,7 +137,7 @@ struct AttendanceView: View {
                     EveningCard(
                         evening: openEvening,
                         showTeams: { route = .evening(openEvening) },
-                        review: {}
+                        review: { route = .review(openEvening) }
                     )
                 }
                 .courtRowBackground()
@@ -246,6 +251,11 @@ struct AttendanceView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
+            if suggestsNewSplit {
+                Text("Maak opnieuw teams met je nieuwe feedback.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
             Button {
                 if validResult == nil { makeTeams() }
                 if validResult != nil { route = .result }
@@ -326,7 +336,7 @@ struct AttendanceView: View {
         TeamResultStart(
             hasOpenEvening: openEvening != nil,
             begin: startEvening,
-            reviewFirst: {}
+            reviewFirst: { if let openEvening { route = .review(openEvening) } }
         )
     }
 
@@ -339,6 +349,15 @@ struct AttendanceView: View {
         needsNewSplit = false
         route = nil
         return true
+    }
+
+    private func finishReview(_ outcome: EveningReviewView.Outcome) {
+        if outcome == .saved {
+            suggestsNewSplit = result != nil
+            result = nil
+            needsNewSplit = false
+        }
+        route = nil
     }
 
     private func succeeds(_ change: () throws -> Void) -> Bool {
@@ -363,6 +382,7 @@ struct AttendanceView: View {
                 }
             )
             needsNewSplit = false
+            suggestsNewSplit = false
         } catch {
             showsSplitError = true
         }
