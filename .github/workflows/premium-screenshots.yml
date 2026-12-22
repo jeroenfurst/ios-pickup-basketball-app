@@ -35,9 +35,17 @@ jobs:
       - name: Capture the unlocked Premium screens
         timeout-minutes: 15
         run: |
+          mkdir -p "$RUNNER_TEMP/court-split-samples"
+          (
+            for i in $(seq 1 12); do
+              sleep 55
+              pid=$(pgrep -x CourtSplit | head -1 || true)
+              if [ -n "$pid" ]; then sample "$pid" 2 -file "$RUNNER_TEMP/court-split-samples/sample-$i.txt" >/dev/null 2>&1 || true; fi
+            done
+          ) &
           xcodebuild test-without-building -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
             -destination "platform=iOS Simulator,id=$DEVICE_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 720 -maximum-test-execution-time-allowance 720 \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 540 -maximum-test-execution-time-allowance 540 \
             -only-testing:CourtSplitUITests/CourtSplitFlowTests/testCapturePremiumScreenshots \
             -resultBundlePath CourtSplitPremium.xcresult
       - name: Export screenshots
@@ -68,5 +76,7 @@ jobs:
         if: always()
         with:
           name: court-split-premium
-          path: ${{ runner.temp }}/court-split-premium
+          path: |
+            ${{ runner.temp }}/court-split-premium
+            ${{ runner.temp }}/court-split-samples
           retention-days: 14
