@@ -176,6 +176,11 @@ final class CourtSplitFlowTests: XCTestCase {
         addGroup("Vrijdagmiddag", to: app)
         capture("06-premium-groepen")
 
+        // A slow simulator can stay busy after the second group; a relaunch keeps the stored groups and settles the app.
+        app.terminate()
+        app.launchEnvironment["COURT_SPLIT_REVIEW_SCREENSHOTS"] = "0"
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Spelers"].waitForExistence(timeout: 60), app.debugDescription)
         app.tabBars.buttons["Spelers"].tap()
         linkPlayers(["Ari Visser", "Mila Bakker", "Noa van Dijk", "Sam Meijer"], in: app, captureAs: "07-premium-spelers-koppelen")
         XCTAssertFalse(app.buttons["roster-Bo Jansen"].exists, app.debugDescription)

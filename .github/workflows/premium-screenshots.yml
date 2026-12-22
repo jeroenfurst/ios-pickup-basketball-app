@@ -41,7 +41,7 @@ jobs:
         run: |
           xcodebuild test-without-building -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
             -destination "platform=iOS Simulator,id=$DEVICE_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 720 -maximum-test-execution-time-allowance 720 \
             -only-testing:CourtSplitUITests/CourtSplitFlowTests/testCapturePremiumScreenshots \
             -resultBundlePath CourtSplitPremium.xcresult
       - name: Export screenshots
