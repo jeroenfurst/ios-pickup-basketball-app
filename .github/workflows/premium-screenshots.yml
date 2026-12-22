@@ -49,6 +49,7 @@ jobs:
           xcrun xcresulttool export attachments --path CourtSplitPremium.xcresult --output-path "$out"
           python3 - "$out" <<'PY'
           import json
+          import re
           import sys
           from pathlib import Path
 
@@ -56,7 +57,11 @@ jobs:
           for test in json.loads((out / "manifest.json").read_text()):
               for attachment in test["attachments"]:
                   name = attachment["suggestedHumanReadableName"].split("_0_")[0]
-                  (out / attachment["exportedFileName"]).rename(out / f"{name}.png")
+                  exported = out / attachment["exportedFileName"]
+                  if re.fullmatch(r"\d\d-[a-z-]+", name):
+                      exported.rename(out / f"{name}.png")
+                  else:
+                      exported.unlink()
           PY
           ls -l "$out"
       - uses: actions/upload-artifact@v7
