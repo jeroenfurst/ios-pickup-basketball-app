@@ -21,8 +21,7 @@ struct EveningReviewView: View {
     private var journal: EveningJournal { EveningJournal(context: context) }
 
     private var suggestions: [LevelSuggestion] {
-        guard verdict != nil,
-              let evidence = try? journal.evidence(reviewing: evening, verdict: verdict) else { return [] }
+        guard let evidence = try? journal.evidence(reviewing: evening, verdict: verdict) else { return [] }
         let present = Set(evening.teams.flatMap(\.players).map(\.id))
         let candidates = players
             .filter { present.contains($0.id) && steps[$0.id] == nil }
@@ -204,6 +203,11 @@ struct EveningReviewView: View {
             }
         }
         .buttonStyle(ChoiceButtonStyle(isSelected: positions != player.positions))
+        .accessibilityLabel(
+            positions.isEmpty
+                ? Text("Positie") + Text(verbatim: ", \(player.name)")
+                : Text(verbatim: "\(BasketballPosition.summary(positions)), \(player.name)")
+        )
         .accessibilityHint(Text("Positie wijzigen"))
         .accessibilityIdentifier("positions-\(player.name)")
     }

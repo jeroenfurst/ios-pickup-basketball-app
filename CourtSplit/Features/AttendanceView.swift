@@ -62,7 +62,7 @@ struct AttendanceView: View {
     var body: some View {
         NavigationStack {
             Group {
-                if players.isEmpty {
+                if players.isEmpty && openEvening == nil {
                     ContentUnavailableView {
                         VStack(spacing: 16) {
                             CourtLogoMark()
@@ -106,7 +106,8 @@ struct AttendanceView: View {
                     }
                 case .evening(let evening):
                     EveningTeamsView(evening: evening) { first, second in
-                        succeeds { try EveningJournal(context: context).swap(first, with: second, in: evening) }
+                        guard premium.isPremium else { return false }
+                        return succeeds { try EveningJournal(context: context).swap(first, with: second, in: evening) }
                     }
                 case .review(let evening):
                     EveningReviewView(evening: evening, players: storedPlayers, finished: finishReview)
@@ -168,7 +169,9 @@ struct AttendanceView: View {
             .courtRowBackground()
 
             Section("Spelers") {
-                if matches.isEmpty {
+                if players.isEmpty {
+                    Button("Naar spelers", action: openPlayers)
+                } else if matches.isEmpty {
                     ContentUnavailableView.search(text: search)
                 }
                 ForEach(matches) { player in

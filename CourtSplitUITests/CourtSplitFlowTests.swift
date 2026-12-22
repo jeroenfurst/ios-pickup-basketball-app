@@ -138,6 +138,15 @@ final class CourtSplitFlowTests: XCTestCase {
         app.buttons["start-evening"].tap()
         XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 10))
 
+        app.buttons["make-teams"].tap()
+        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 5))
+        app.buttons["start-evening"].tap()
+        XCTAssertTrue(app.buttons["Eerst terugblikken"].waitForExistence(timeout: 5))
+        app.buttons["Eerst terugblikken"].tap()
+        XCTAssertTrue(app.buttons["skip-review"].waitForExistence(timeout: 10), app.debugDescription)
+        app.buttons["Sluit"].tap()
+        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 5))
+
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["review-evening"].waitForExistence(timeout: 10))
