@@ -59,7 +59,7 @@ enum SuggestionEngine {
             if leftScore != rightScore { return leftScore > rightScore }
             return left.player.name.localizedStandardCompare(right.player.name) == .orderedAscending
         }
-        return sorted.prefix(maximumSuggestions).map(\.result.suggestion)
+        return sorted.prefix(maximumSuggestions).map { $0.result.suggestion }
     }
 
     /// Waar als de gemiddelde teamniveaus meer dan een half niveau uiteenlopen.
@@ -76,7 +76,7 @@ enum SuggestionEngine {
         _ player: SuggestionCandidate,
         evenings: [EveningEvidence]
     ) -> (suggestion: LevelSuggestion, tally: Tally)? {
-        let tally = tally(for: player, evenings: evenings)
+        let tally = Self.tally(for: player, evenings: evenings)
         guard tally.eveningCount >= minimumEvenings,
               abs(tally.sum) >= 2 * scale,
               // Minstens 0,3 per avond.

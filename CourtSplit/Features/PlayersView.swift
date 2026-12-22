@@ -191,7 +191,11 @@ struct PlayersView: View {
     }
 
     private func deletePlayer(_ player: Player) {
-        showsSaveError = !saveChanges { context.delete(player) }
+        do {
+            try EveningJournal(context: context).deletePlayer(player)
+        } catch {
+            showsSaveError = true
+        }
     }
 
     private func saveChanges(_ change: () -> Void) -> Bool {

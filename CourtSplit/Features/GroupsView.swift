@@ -111,9 +111,10 @@ struct GroupsView: View {
                 Button("Verwijder groep", role: .destructive) {
                     guard premium.isPremium else { return }
                     let wasActive = activeGroup?.id == group.id
-                    if saveChanges({ context.delete(group) }) {
+                    do {
+                        try EveningJournal(context: context).deleteGroup(group, at: .now)
                         if wasActive { select(nil) }
-                    } else {
+                    } catch {
                         showsSaveError = true
                     }
                 }

@@ -20,7 +20,9 @@ struct CourtSplitApp: App {
         #else
         configuration = ModelConfiguration(cloudKitDatabase: .none)
         #endif
-        store = try? ModelContainer(for: Player.self, RosterGroup.self, configurations: configuration)
+        store = try? ModelContainer(
+            for: Player.self, RosterGroup.self, PlayedEvening.self, configurations: configuration
+        )
     }
 
     var body: some Scene {

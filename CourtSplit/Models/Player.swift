@@ -21,12 +21,10 @@ final class Player {
 
     var positions: Set<BasketballPosition> {
         get {
-            Set((positionCodes ?? "").split(separator: ",").compactMap {
-                BasketballPosition(rawValue: String($0))
-            })
+            BasketballPosition.positions(from: (positionCodes ?? "").split(separator: ",").map(String.init))
         }
         set {
-            let codes = BasketballPosition.allCases.filter(newValue.contains).map(\.rawValue)
+            let codes = BasketballPosition.codes(newValue)
             positionCodes = codes.isEmpty ? nil : codes.joined(separator: ",")
         }
     }
