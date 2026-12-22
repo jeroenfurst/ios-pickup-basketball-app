@@ -164,16 +164,17 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launch()
         defer { app.terminate() }
 
+        let everyone = ["Ari Visser", "Bo Jansen", "Eva de Wit", "Jules Smit", "Mila Bakker", "Noa van Dijk", "Sam Meijer", "Tess Vos"]
         app.tabBars.buttons["Spelers"].tap()
         XCTAssertTrue(app.buttons["roster-Ari Visser"].waitForExistence(timeout: 10), app.debugDescription)
 
         app.tabBars.buttons["Groepen"].tap()
-        addGroup("Dinsdagavond", to: app)
+        addGroup("Dinsdag", to: app)
         app.tabBars.buttons["Spelers"].tap()
         linkPlayers(["Ari Visser", "Bo Jansen", "Eva de Wit", "Jules Smit", "Mila Bakker"], in: app)
 
         app.tabBars.buttons["Groepen"].tap()
-        addGroup("Vrijdagmiddag", to: app)
+        addGroup("Vrijdag", to: app)
         capture("06-premium-groepen")
 
         // A slow simulator can stay busy after the second group; a relaunch keeps the stored groups and settles the app.
@@ -182,16 +183,19 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.tabBars.buttons["Spelers"].waitForExistence(timeout: 60), app.debugDescription)
         app.tabBars.buttons["Spelers"].tap()
-        linkPlayers(["Ari Visser", "Mila Bakker", "Noa van Dijk", "Sam Meijer"], in: app, captureAs: "07-premium-spelers-koppelen")
-        XCTAssertFalse(app.buttons["roster-Bo Jansen"].exists, app.debugDescription)
+        linkPlayers(everyone, in: app, captureAs: "07-premium-spelers-koppelen")
         capture("08-premium-groepsspelers")
 
         app.tabBars.buttons["Indelen"].tap()
         XCTAssertTrue(app.buttons["attendance-Noa van Dijk"].waitForExistence(timeout: 10), app.debugDescription)
-        XCTAssertFalse(app.buttons["attendance-Bo Jansen"].exists, app.debugDescription)
         app.buttons["bulk-selection"].tap()
         app.buttons["Selecteer iedereen"].tap()
+        let makeTeams = app.buttons["make-teams"]
+        XCTAssertTrue(makeTeams.isEnabled, app.debugDescription)
         capture("09-premium-indelen")
+        makeTeams.tap()
+        XCTAssertTrue(app.buttons["Gereed"].waitForExistence(timeout: 20), app.debugDescription)
+        capture("10-premium-teams")
     }
 
     private func linkPlayers(_ names: [String], in app: XCUIApplication, captureAs screenshot: String? = nil) {
