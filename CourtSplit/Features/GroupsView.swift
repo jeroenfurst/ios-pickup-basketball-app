@@ -33,6 +33,7 @@ struct GroupsView: View {
     @Environment(PremiumStore.self) private var premium
     @Environment(\.modelContext) private var context
     @State private var showsPremium = false
+    @State private var showsHistory = false
     @State private var editor: EditorRoute?
     @State private var groupToDelete: RosterGroup?
     @State private var showsSaveError = false
@@ -80,6 +81,24 @@ struct GroupsView: View {
                 }
                 .courtRowBackground()
 
+                if premium.isPremium {
+                    Section {
+                        Button { showsHistory = true } label: {
+                            HStack {
+                                Label("Geschiedenis", systemImage: "clock.arrow.circlepath")
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                                    .accessibilityHidden(true)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("evening-history")
+                    }
+                    .courtRowBackground()
+                }
+
                 Section {
                     Button { showsPremium = true } label: {
                         Label("Court Split Premium", systemImage: "star.circle")
@@ -91,6 +110,7 @@ struct GroupsView: View {
             .courtListStyle()
             .navigationTitle("Groepen")
             .sheet(isPresented: $showsPremium) { PremiumView() }
+            .navigationDestination(isPresented: $showsHistory) { EveningHistoryView() }
             .sheet(item: $editor) { route in
                 GroupNameEditor(group: route.group) { name in
                     guard premium.isPremium else { return false }
@@ -128,6 +148,7 @@ struct GroupsView: View {
             }
             .onChange(of: premium.isPremium) { _, isPremium in
                 if !isPremium {
+                    showsHistory = false
                     editor = nil
                     groupToDelete = nil
                 }

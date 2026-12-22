@@ -166,6 +166,17 @@
         }
       }
     },
+    "Aanpassingen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjustments"
+          }
+        }
+      }
+    },
     "Aanwezig": {
       "extractionState": "manual",
       "localizations": {
@@ -239,6 +250,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple processes purchases and restores through the App Store. Court Split receives the purchase status from Apple to unlock Premium."
+          }
+        }
+      }
+    },
+    "Avond verwijderen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete session?"
           }
         }
       }
@@ -386,6 +408,17 @@
         }
       }
     },
+    "Deze speler is later gewijzigd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This player was changed later."
+          }
+        }
+      }
+    },
     "Een half niveau komt uit een terugblik en telt mee bij het indelen.": {
       "extractionState": "manual",
       "localizations": {
@@ -441,6 +474,39 @@
         }
       }
     },
+    "Geen oordeel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No verdict"
+          }
+        }
+      }
+    },
+    "Geen positie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No position"
+          }
+        }
+      }
+    },
+    "Gelijkwaardig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even teams"
+          }
+        }
+      }
+    },
     "Gereed": {
       "extractionState": "manual",
       "localizations": {
@@ -448,6 +514,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Geschiedenis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
           }
         }
       }
@@ -683,6 +760,17 @@
         }
       }
     },
+    "Maak ongedaan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
     "Maak opnieuw teams met je nieuwe feedback.": {
       "extractionState": "manual",
       "localizations": {
@@ -701,6 +789,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make teams"
+          }
+        }
+      }
+    },
+    "Maak teams en tik op We gaan spelen om een avond te bewaren.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make teams and tap Let's play to save a session."
           }
         }
       }
@@ -804,6 +903,39 @@
         }
       }
     },
+    "Niveau %@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %@ → %@"
+          }
+        }
+      }
+    },
+    "Niveaus en posities blijven staan. Deze avond telt niet meer mee voor suggesties.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels and positions stay as they are. This session no longer counts toward suggestions."
+          }
+        }
+      }
+    },
+    "Nog geen avonden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sessions yet"
+          }
+        }
+      }
+    },
     "Nog geen spelers": {
       "extractionState": "manual",
       "localizations": {
@@ -833,6 +965,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
+          }
+        }
+      }
+    },
+    "Ongedaan gemaakt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undone"
           }
         }
       }
@@ -1273,6 +1416,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replace teams"
+          }
+        }
+      }
+    },
+    "Verwijder avond": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete session"
           }
         }
       }

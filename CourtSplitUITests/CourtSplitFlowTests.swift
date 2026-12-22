@@ -166,6 +166,20 @@ final class CourtSplitFlowTests: XCTestCase {
         let ari = app.buttons["roster-Ari Test"]
         XCTAssertTrue(ari.waitForExistence(timeout: 5))
         XCTAssertTrue(ari.label.contains("3½ · Tussen gemiddeld en gevorderd"), ari.label)
+
+        app.tabBars.buttons["Groepen"].tap()
+        app.buttons["evening-history"].tap()
+        let evening = app.buttons["history-evening"].firstMatch
+        XCTAssertTrue(evening.waitForExistence(timeout: 5), app.debugDescription)
+        evening.tap()
+        let undo = app.buttons["undo-level-Ari Test"]
+        XCTAssertTrue(undo.waitForExistence(timeout: 5), app.debugDescription)
+        undo.tap()
+        XCTAssertTrue(app.staticTexts["Ongedaan gemaakt"].waitForExistence(timeout: 5))
+
+        app.tabBars.buttons["Spelers"].tap()
+        XCTAssertTrue(ari.waitForExistence(timeout: 5))
+        XCTAssertFalse(ari.label.contains("3½"), ari.label)
     }
 
     private func scroll(to element: XCUIElement, in app: XCUIApplication) {

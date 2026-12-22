@@ -47,8 +47,8 @@ struct EveningReviewView: View {
     }
 
     var body: some View {
-        let suggestions = suggestions
-        let reviews = reviews(for: suggestions)
+        let suggestions = self.suggestions
+        let reviews = self.reviews(for: suggestions)
         NavigationStack {
             List {
                 verdictSection
