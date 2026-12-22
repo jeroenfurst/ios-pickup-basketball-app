@@ -11,13 +11,20 @@ concurrency:
   cancel-in-progress: true
 jobs:
   capture:
-    runs-on: macos-26-intel
-    timeout-minutes: 28
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26-intel, xcode-27]
     steps:
       - uses: actions/checkout@v7
-      - run: xcodebuild -version
+      - name: Select Xcode 27 where it is installed
+        run: |
+          if [ -d /Applications/Xcode_27.0.app ]; then sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer; fi
+          xcodebuild -version
       - name: Boot the simulator while building the app and UI tests
-        timeout-minutes: 14
+        timeout-minutes: 16
         run: |
           set -euo pipefail
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"] in ("iPhone 18 Pro", "iPhone 17 Pro")))')
@@ -30,15 +37,16 @@ jobs:
           xcrun simctl ui "$device" appearance light
           xcrun simctl status_bar "$device" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryLevel 100 || true
       - name: Capture the unlocked Premium screens
-        timeout-minutes: 8
+        timeout-minutes: 15
         run: |
           xcodebuild test-without-building -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
             -destination "platform=iOS Simulator,id=$DEVICE_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
-            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 240 \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 \
             -only-testing:CourtSplitUITests/CourtSplitFlowTests/testCapturePremiumScreenshots \
             -resultBundlePath CourtSplitPremium.xcresult
       - name: Export screenshots
         if: always()
+        timeout-minutes: 5
         run: |
           set -euo pipefail
           out="$RUNNER_TEMP/court-split-premium"
@@ -58,6 +66,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: court-split-premium
+          name: court-split-premium-${{ matrix.runner }}
           path: ${{ runner.temp }}/court-split-premium
           retention-days: 14
