@@ -67,15 +67,18 @@ jobs:
         env:
           TEST_SUITE: ${{ matrix.suite }}
         run: |
-          premium_test='CourtSplitUITests/CourtSplitFlowTests/testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup'
+          premium_tests=(
+            'CourtSplitUITests/CourtSplitFlowTests/testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup'
+            'CourtSplitUITests/CourtSplitFlowTests/testPremiumEveningReviewAndUndo'
+          )
           if [[ "$TEST_SUITE" == 'premium' ]]; then
-            test_filter="-only-testing:$premium_test"
+            test_filters=("${premium_tests[@]/#/-only-testing:}")
           else
-            test_filter="-skip-testing:$premium_test"
+            test_filters=("${premium_tests[@]/#/-skip-testing:}")
           fi
           xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
             -destination "platform=iOS Simulator,id=$DEVICE_ID" -parallel-testing-enabled NO \
-            "$test_filter" -resultBundlePath CourtSplit.xcresult CODE_SIGNING_ALLOWED=NO
+            "${test_filters[@]}" -resultBundlePath CourtSplit.xcresult CODE_SIGNING_ALLOWED=NO
       - name: Bewaar testresultaten
         if: always()
         uses: actions/upload-artifact@v7

@@ -254,6 +254,17 @@
         }
       }
     },
+    "Blik eerst terug op de bewaarde teams, of vervang ze door deze indeling.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the saved teams first, or replace them with this split."
+          }
+        }
+      }
+    },
     "C · Center": {
       "extractionState": "manual",
       "localizations": {
@@ -386,6 +397,17 @@
         }
       }
     },
+    "Eerst terugblikken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review first"
+          }
+        }
+      }
+    },
     "Er is geen Premium-aankoop gevonden.": {
       "extractionState": "manual",
       "localizations": {
@@ -393,6 +415,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "No Premium purchase was found."
+          }
+        }
+      }
+    },
+    "Er staat nog een avond open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You still have an open session"
           }
         }
       }
@@ -1024,6 +1057,28 @@
         }
       }
     },
+    "Teams van %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teams for %@"
+          }
+        }
+      }
+    },
+    "Terugblik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
     "Tik op het plusteken om een speler toe te voegen.": {
       "extractionState": "manual",
       "localizations": {
@@ -1042,6 +1097,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skill level"
+          }
+        }
+      }
+    },
+    "Vervang teams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace teams"
           }
         }
       }
@@ -1086,6 +1152,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add players first"
+          }
+        }
+      }
+    },
+    "We gaan spelen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's play"
           }
         }
       }

@@ -122,6 +122,49 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["attendance-Ari"].exists)
     }
 
+    func testStartingAnEveningOpensPremiumForFreeUsers() {
+        let app = launchGroupTest(premium: false)
+        defer { app.terminate() }
+        makeTwoTeams(["Ari Test", "Bo Test", "Cato Test", "Devi Test"], in: app)
+        app.buttons["start-evening"].tap()
+        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 10))
+    }
+
+    func testPremiumEveningReviewAndUndo() {
+        let app = launchGroupTest(premium: true)
+        defer { app.terminate() }
+        let names = ["Ari Test", "Bo Test", "Cato Test", "Devi Test"]
+        makeTwoTeams(names, in: app)
+        app.buttons["start-evening"].tap()
+        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 10))
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["review-evening"].waitForExistence(timeout: 10))
+        app.buttons["show-evening"].tap()
+        for name in names {
+            let isShown = (1...2).contains { team in
+                app.descendants(matching: .any)["team-\(team)-\(name)"].firstMatch.waitForExistence(timeout: 3)
+            }
+            XCTAssertTrue(isShown, name)
+        }
+        app.buttons["Gereed"].tap()
+    }
+
+    private func makeTwoTeams(_ names: [String], in app: XCUIApplication) {
+        app.tabBars.buttons["Spelers"].tap()
+        for name in names { addPlayer(name, to: app) }
+        app.tabBars.buttons["Indelen"].tap()
+        let bulkSelection = app.buttons["bulk-selection"]
+        XCTAssertTrue(bulkSelection.waitForExistence(timeout: 5))
+        bulkSelection.tap()
+        app.buttons["Selecteer iedereen"].tap()
+        app.buttons["minimum-team-size"].tap()
+        app.buttons["2 spelers"].tap()
+        app.buttons["make-teams"].tap()
+        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 5))
+    }
+
     private func launchGroupTest(premium: Bool) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString

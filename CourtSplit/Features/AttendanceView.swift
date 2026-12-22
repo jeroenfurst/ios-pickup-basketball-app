@@ -7,17 +7,37 @@ struct AttendanceView: View {
     let openGroups: () -> Void
 
     @Environment(PremiumStore.self) private var premium
+    @Environment(\.modelContext) private var context
     @Query(sort: \Player.name) private var storedPlayers: [Player]
+    @Query private var evenings: [PlayedEvening]
     @State private var selectedIDs: Set<UUID> = []
     @State private var search = ""
     @State private var teamCount = 2
     @State private var minimumTeamSize = 4
     @State private var result: SplitResult?
     @State private var needsNewSplit = false
-    @State private var showsResult = false
+    @State private var route: Route?
+
+    private enum Route: Identifiable {
+        case result
+        case evening(PlayedEvening)
+
+        var id: String {
+            switch self {
+            case .result: "result"
+            case .evening(let evening): "evening-\(evening.id)"
+            }
+        }
+    }
+
     @State private var showsSplitError = false
 
     private var players: [Player] { RosterGroup.roster(from: storedPlayers, in: group) }
+
+    private var openEvening: PlayedEvening? {
+        guard premium.isPremium else { return nil }
+        return evenings.first { $0.closedAt == nil && $0.groupID == group?.id }
+    }
 
     private var selectedPlayers: [PlayerSnapshot] {
         players.filter { selectedIDs.contains($0.id) }.map(\.snapshot)
@@ -72,12 +92,23 @@ struct AttendanceView: View {
                     ToolbarItem(placement: .primaryAction) { selectionMenu }
                 }
             }
-            .sheet(isPresented: $showsResult) {
-                if let validResult {
-                    TeamResultView(teams: validResult.teams, redistribute: makeTeams) { first, second in
-                        result?.swap(first, with: second)
+            .sheet(item: $route) { route in
+                switch route {
+                case .result:
+                    if let validResult {
+                        TeamResultView(teams: validResult.teams, redistribute: makeTeams, start: startAction) {
+                            result?.swap($0, with: $1)
+                            return true
+                        }
+                    }
+                case .evening(let evening):
+                    EveningTeamsView(evening: evening) { first, second in
+                        succeeds { try EveningJournal(context: context).swap(first, with: second, in: evening) }
                     }
                 }
+            }
+            .onChange(of: premium.isPremium) { _, isPremium in
+                if !isPremium, route?.id != Route.result.id { route = nil }
             }
             .onChange(of: input) { _, snapshot in
                 if result?.input != snapshot { invalidateResult() }
@@ -96,6 +127,17 @@ struct AttendanceView: View {
     private var attendanceList: some View {
         let matches = Player.matching(search, in: players)
         return List {
+            if let openEvening {
+                Section {
+                    EveningCard(
+                        evening: openEvening,
+                        showTeams: { route = .evening(openEvening) },
+                        review: {}
+                    )
+                }
+                .courtRowBackground()
+            }
+
             Section {
                 Label {
                     Text("\(selectedPlayers.count) van \(players.count) aanwezig")
@@ -206,7 +248,7 @@ struct AttendanceView: View {
             }
             Button {
                 if validResult == nil { makeTeams() }
-                showsResult = validResult != nil
+                if validResult != nil { route = .result }
             } label: {
                 Text(validResult == nil ? LocalizedStringKey("Maak teams") : "Bekijk teams")
             }
@@ -277,7 +319,35 @@ struct AttendanceView: View {
         guard result != nil else { return }
         result = nil
         needsNewSplit = true
-        showsResult = false
+        if case .result = route { route = nil }
+    }
+
+    private var startAction: TeamResultStart {
+        TeamResultStart(
+            hasOpenEvening: openEvening != nil,
+            begin: startEvening,
+            reviewFirst: {}
+        )
+    }
+
+    private func startEvening() -> Bool {
+        guard premium.isPremium, let teams = validResult?.teams else { return false }
+        guard succeeds({ try EveningJournal(context: context).start(teams, group: group, at: .now) }) else {
+            return false
+        }
+        result = nil
+        needsNewSplit = false
+        route = nil
+        return true
+    }
+
+    private func succeeds(_ change: () throws -> Void) -> Bool {
+        do {
+            try change()
+            return true
+        } catch {
+            return false
+        }
     }
 
     private func makeTeams() {

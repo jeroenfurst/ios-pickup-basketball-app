@@ -189,6 +189,15 @@ final class EveningJournalTests: XCTestCase {
         XCTAssertEqual(evidence.map(\.verdict), [.tooStrong(1)])
     }
 
+    func testCardDateUsesTheStartDay() throws {
+        let zone = try XCTUnwrap(TimeZone(identifier: "Europe/Amsterdam"))
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
+        let evening = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 22, hour: 21)))
+        let text = EveningCard.dateText(for: evening, locale: Locale(identifier: "nl_NL"), timeZone: zone)
+        XCTAssertTrue(text.contains("dinsdag 22 december"), text)
+    }
+
     @MainActor
     private struct Fixture {
         let container: ModelContainer
