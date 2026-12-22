@@ -8,12 +8,12 @@
       "internalID" : "3D73ECF8-847F-4BA2-8002-1DB9A3329624",
       "localizations" : [
         {
-          "description" : "Beheer meerdere groepen en deel teams per groep in.",
+          "description" : "Meerdere groepen, terugblik en suggesties.",
           "displayName" : "Court Split Premium",
           "locale" : "nl"
         },
         {
-          "description" : "Manage multiple groups and split teams for each group.",
+          "description" : "Groups, session reviews and suggestions.",
           "displayName" : "Court Split Premium",
           "locale" : "en_US"
         }

@@ -298,6 +298,17 @@
         }
       }
     },
+    "Blik na het spelen terug op de teams. Stel spelers bij en krijg na meerdere avonden suggesties voor hun niveau.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the teams after playing. Adjust players and get level suggestions after several sessions."
+          }
+        }
+      }
+    },
     "C · Center": {
       "extractionState": "manual",
       "localizations": {
@@ -331,13 +342,13 @@
         }
       }
     },
-    "Court Split bewaart namen, niveaus, posities, groepen en je groepskeuze op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.": {
+    "Court Split bewaart namen, niveaus, posities, groepen, je groepskeuze en gespeelde avonden met je oordelen en aanpassingen op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Court Split stores names, skill levels, positions, groups, and your selected group on this device. The app does not send this data to the developer or use ads or analytics."
+            "value": "Court Split stores names, skill levels, positions, groups, your selected group, and played sessions with your verdicts and adjustments on this device. The app does not send this data to the developer or use ads or analytics."
           }
         }
       }
@@ -650,13 +661,13 @@
         }
       }
     },
-    "Je kunt spelers en extra groepen in de app verwijderen. Verwijder de app om de lokale gegevens van het apparaat te wissen.": {
+    "Je kunt spelers en extra groepen in de app verwijderen. Avonden verwijder je met Premium onder Geschiedenis. Als je een speler verwijdert, verdwijnen diens gegevens ook uit bewaarde avonden. Verwijder de app om de lokale gegevens van het apparaat te wissen.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can delete players and extra groups in the app. Uninstall the app to erase its local data from the device."
+            "value": "You can delete players and extra groups in the app. With Premium, you can delete sessions under History. Deleting a player also removes their details from saved sessions. Uninstall the app to erase its local data from the device."
           }
         }
       }
@@ -815,13 +826,13 @@
         }
       }
     },
-    "Met Premium kun je meerdere groepen beheren.": {
+    "Met Premium kun je meerdere groepen beheren en terugblikken op gespeelde avonden.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Premium lets you manage multiple groups."
+            "value": "Premium lets you manage multiple groups and review played sessions."
           }
         }
       }

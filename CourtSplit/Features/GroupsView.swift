@@ -76,7 +76,7 @@ struct GroupsView: View {
                     if premium.isPremium {
                         Text("Kies welke groep je gebruikt bij Spelers en Indelen.")
                     } else {
-                        Text("Met Premium kun je meerdere groepen beheren.")
+                        Text("Met Premium kun je meerdere groepen beheren en terugblikken op gespeelde avonden.")
                     }
                 }
                 .courtRowBackground()
@@ -247,9 +247,9 @@ private struct PrivacyPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Court Split bewaart namen, niveaus, posities, groepen en je groepskeuze op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.")
+                Text("Court Split bewaart namen, niveaus, posities, groepen, je groepskeuze en gespeelde avonden met je oordelen en aanpassingen op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.")
                 Text("Apple verwerkt aankopen en aankoopherstel via de App Store. Court Split ontvangt van Apple de aankoopstatus om Premium te activeren.")
-                Text("Je kunt spelers en extra groepen in de app verwijderen. Verwijder de app om de lokale gegevens van het apparaat te wissen.")
+                Text("Je kunt spelers en extra groepen in de app verwijderen. Avonden verwijder je met Premium onder Geschiedenis. Als je een speler verwijdert, verdwijnen diens gegevens ook uit bewaarde avonden. Verwijder de app om de lokale gegevens van het apparaat te wissen.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
