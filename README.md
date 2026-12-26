@@ -76,7 +76,7 @@ Voeg deze Engelse reviewnotitie toe.
 | `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID van het App Store Connect-team |
 | `APP_STORE_CONNECT_PRIVATE_KEY` | Volledige inhoud van het bijbehorende .p8-bestand |
 
-3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v0.3.0`. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
+3. Kies na een geslaagde CI-run de commit voor de bèta en push een versietag zoals `v1.1.0`, hoger dan de versie in de store. De workflow **TestFlight** ondertekent het Release-archief, exporteert een IPA en uploadt die naar App Store Connect. Het buildnummer komt uit het GitHub-runnummer.
 4. Wacht tot de build is verwerkt en controleer in **TestFlight** of hij is toegewezen aan de interne testgroep. Voor externe testers gelden de stappen voor TestFlight Beta App Review.
 
 Court Split implementeert geen eigen encryptie. Xcode zet daarom `ITSAppUsesNonExemptEncryption` op `false` in de app. CI controleert deze waarde in het Release-archief. Beoordeel de instelling opnieuw als de app encryptie of externe afhankelijkheden toevoegt.

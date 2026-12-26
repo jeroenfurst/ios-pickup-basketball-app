@@ -23,6 +23,9 @@ struct CourtSplitApp: App {
         store = try? ModelContainer(
             for: Player.self, RosterGroup.self, PlayedEvening.self, configurations: configuration
         )
+        #if DEBUG && targetEnvironment(simulator)
+        if let store { SampleData.seedIfRequested(store.mainContext) }
+        #endif
     }
 
     var body: some Scene {

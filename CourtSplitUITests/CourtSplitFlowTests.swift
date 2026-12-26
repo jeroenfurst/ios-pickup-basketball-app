@@ -165,8 +165,9 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertFalse(save.isEnabled)
         app.buttons["verdict-balanced"].tap()
         let stronger = app.buttons["stronger-Ari Test"]
-        scroll(to: stronger, in: app)
+        scroll(to: stronger, above: save, in: app)
         stronger.tap()
+        XCTAssertTrue(stronger.isSelected, app.debugDescription)
         XCTAssertTrue(save.isEnabled)
         save.tap()
         XCTAssertTrue(app.buttons["review-evening"].waitForNonExistence(timeout: 10))
@@ -191,9 +192,75 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertFalse(ari.label.contains("3½"), ari.label)
     }
 
-    private func scroll(to element: XCUIElement, in app: XCUIApplication) {
-        for _ in 0..<5 where !(element.exists && element.isHittable) { app.swipeUp() }
-        XCTAssertTrue(element.exists && element.isHittable, app.debugDescription)
+    /// Scrolt tot het element vrij boven de knoppenbalk staat. `isHittable` ziet die overlap niet.
+    private func scroll(to element: XCUIElement, above bar: XCUIElement, in app: XCUIApplication) {
+        func isClear() -> Bool { element.exists && element.isHittable && element.frame.maxY < bar.frame.minY - 8 }
+        for _ in 0..<5 where !isClear() { app.swipeUp() }
+        XCTAssertTrue(isClear(), app.debugDescription)
+    }
+
+    /// Alleen voor `store-screenshots.yml`, dat `TEST_RUNNER_COURT_SPLIT_CAPTURE` zet.
+    func testCaptureStoreScreenshots() throws {
+        guard let language = ProcessInfo.processInfo.environment["COURT_SPLIT_CAPTURE"] else {
+            throw XCTSkip("Alleen voor de App Store-screenshots.")
+        }
+        let isDutch = language == "nl"
+        let app = XCUIApplication()
+        app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
+        app.launchEnvironment["COURT_SPLIT_TEST_PREMIUM"] = "1"
+        app.launchEnvironment["COURT_SPLIT_SAMPLE_DATA"] = "1"
+        app.launchArguments = ["-AppleLanguages", "(\(language))", "-AppleLocale", isDutch ? "nl_NL" : "en_GB"]
+        app.launch()
+        defer { app.terminate() }
+
+        let review = app.buttons["review-evening"]
+        XCTAssertTrue(review.waitForExistence(timeout: 60), app.debugDescription)
+        app.buttons["bulk-selection"].tap()
+        app.buttons[isDutch ? "Selecteer iedereen" : "Select everyone"].tap()
+        capture("01-split")
+        app.buttons["make-teams"].tap()
+        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 20), app.debugDescription)
+        capture("02-teams")
+        app.buttons[isDutch ? "Gereed" : "Done"].tap()
+
+        XCTAssertTrue(review.waitForExistence(timeout: 20))
+        review.tap()
+        let save = app.buttons["save-review"]
+        XCTAssertTrue(save.waitForExistence(timeout: 20), app.debugDescription)
+        app.buttons["verdict-team-1"].tap()
+        let stronger = app.buttons["stronger-Ari Visser"]
+        if stronger.exists, stronger.frame.maxY < save.frame.minY - 8 { stronger.tap() }
+        capture("03-review")
+        let accept = app.buttons["accept-Sam Meijer"]
+        for _ in 0..<8 where !(accept.exists && accept.frame.maxY < save.frame.minY - 8) { app.swipeUp() }
+        XCTAssertTrue(accept.exists, app.debugDescription)
+        accept.tap()
+        capture("04-suggestion")
+
+        // Een nieuwe start houdt een trage simulator bruikbaar. De voorbeelddata staan er al.
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(review.waitForExistence(timeout: 60), app.debugDescription)
+        app.tabBars.buttons.element(boundBy: 1).tap()
+        XCTAssertTrue(app.buttons["roster-Ari Visser"].waitForExistence(timeout: 20), app.debugDescription)
+        capture("05-players")
+        app.tabBars.buttons.element(boundBy: 2).tap()
+        let history = app.buttons["evening-history"]
+        XCTAssertTrue(history.waitForExistence(timeout: 20), app.debugDescription)
+        capture("06-groups")
+        history.tap()
+        let evening = app.buttons["history-evening"].firstMatch
+        XCTAssertTrue(evening.waitForExistence(timeout: 20), app.debugDescription)
+        evening.tap()
+        XCTAssertTrue(app.buttons["undo-level-Noa van Dijk"].waitForExistence(timeout: 20), app.debugDescription)
+        capture("07-history")
+    }
+
+    private func capture(_ name: String) {
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 
     private func makeTwoTeams(_ names: [String], in app: XCUIApplication) {
@@ -225,6 +292,11 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(name)
+        // Een trage simulator laat soms toetsaanslagen vallen.
+        for _ in 0..<2 where field.value as? String != name {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: name.count))
+            field.typeText(name)
+        }
         XCTAssertEqual(field.value as? String, name)
         app.buttons["save-player"].tap()
         XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 10), app.debugDescription)
