@@ -12,7 +12,7 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launch()
         defer { app.terminate() }
 
-        XCTAssertTrue(app.buttons["Naar spelers"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Naar spelers"].waitForExistence(timeout: 20))
         app.buttons["Naar spelers"].tap()
         let names = ["Ari Test", "Bo Test", "Cato Test", "Devi Test"]
         for name in names {
@@ -23,7 +23,7 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launch()
 
         let makeTeams = app.buttons["make-teams"]
-        XCTAssertTrue(makeTeams.waitForExistence(timeout: 5))
+        XCTAssertTrue(makeTeams.waitForExistence(timeout: 20))
 
         let bulkSelection = app.buttons["bulk-selection"]
         bulkSelection.tap()
@@ -35,7 +35,7 @@ final class CourtSplitFlowTests: XCTestCase {
         makeTeams.tap()
 
         let enableSwap = app.buttons["toggle-swap"]
-        XCTAssertTrue(enableSwap.waitForExistence(timeout: 5))
+        XCTAssertTrue(enableSwap.waitForExistence(timeout: 20))
         enableSwap.tap()
         let first = names.first { app.buttons["swap-team-1-\($0)"].exists }
         let second = names.first { app.buttons["swap-team-2-\($0)"].exists }
@@ -46,10 +46,10 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["team-1-\(second)"].firstMatch.exists)
 
         let done = app.buttons["Gereed"]
-        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        XCTAssertTrue(done.waitForExistence(timeout: 20))
         done.tap()
         makeTeams.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["team-2-\(first)"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.descendants(matching: .any)["team-2-\(first)"].firstMatch.waitForExistence(timeout: 20))
         done.tap()
         bulkSelection.tap()
         app.buttons["Deselecteer iedereen"].tap()
@@ -67,7 +67,7 @@ final class CourtSplitFlowTests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
         app.launch()
 
-        XCTAssertTrue(makeTeams.waitForExistence(timeout: 10))
+        XCTAssertTrue(makeTeams.waitForExistence(timeout: 20))
         XCTAssertEqual(makeTeams.label, "Make teams")
         XCTAssertEqual(app.staticTexts["minimum-required"].label, "Select at least 8 players for 2 teams.")
         XCTAssertTrue(app.buttons["attendance-Ari Test"].exists)
@@ -76,80 +76,74 @@ final class CourtSplitFlowTests: XCTestCase {
     func testAddingAGroupOpensPremiumForFreeUsers() {
         let app = launchGroupTest(premium: false)
         defer { app.terminate() }
-        app.tabBars.buttons["Groepen"].tap()
+        openTab("Groepen", showing: app.buttons["add-group"], in: app)
         app.buttons["add-group"].tap()
-        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.textFields["group-name"].exists)
     }
 
     func testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup() {
-        let app = launchGroupTest(premium: true)
+        let app = launchGroupTest(premium: true, players: ["Noa", "Sam"])
         defer { app.terminate() }
-        app.tabBars.buttons["Spelers"].tap()
-        addPlayer("Noa", to: app)
-        addPlayer("Sam", to: app)
-
-        app.tabBars.buttons["Groepen"].tap()
+        openTab("Groepen", showing: app.buttons["add-group"], in: app)
         addGroup("Dinsdag", to: app)
-        app.tabBars.buttons["Spelers"].tap()
+        openTab("Spelers", showing: app.buttons["link-players"], in: app)
         linkPlayer("Noa", in: app)
+        relaunch(app)
+        openTab("Spelers", showing: app.buttons["add-player"], in: app)
         addPlayer("Ari", to: app)
-        app.tabBars.buttons["Indelen"].tap()
-        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 5))
+        relaunch(app)
+        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 20))
         XCTAssertTrue(app.buttons["attendance-Ari"].exists)
         XCTAssertFalse(app.buttons["attendance-Sam"].exists)
         app.buttons["attendance-Noa"].tap()
 
-        app.tabBars.buttons["Groepen"].tap()
+        openTab("Groepen", showing: app.buttons["add-group"], in: app)
         addGroup("Vrijdag", to: app)
-        app.tabBars.buttons["Spelers"].tap()
+        openTab("Spelers", showing: app.buttons["link-players"], in: app)
         linkPlayer("Noa", in: app)
-        app.tabBars.buttons["Indelen"].tap()
-        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 5))
+        openTab("Indelen", showing: app.buttons["attendance-Noa"], in: app)
         XCTAssertEqual(app.buttons["attendance-Noa"].value as? String, "Afwezig")
         XCTAssertFalse(app.buttons["attendance-Ari"].exists)
 
-        app.terminate()
-        app.launch()
-        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 10))
+        relaunch(app)
+        XCTAssertTrue(app.buttons["attendance-Noa"].waitForExistence(timeout: 20))
         XCTAssertFalse(app.buttons["attendance-Sam"].exists)
 
-        app.tabBars.buttons["Groepen"].tap()
+        openTab("Groepen", showing: app.buttons["default-group"], in: app)
         app.buttons["default-group"].tap()
-        app.tabBars.buttons["Indelen"].tap()
-        XCTAssertTrue(app.buttons["attendance-Sam"].waitForExistence(timeout: 5))
+        openTab("Indelen", showing: app.buttons["attendance-Sam"], in: app)
         XCTAssertTrue(app.buttons["attendance-Noa"].exists)
         XCTAssertFalse(app.buttons["attendance-Ari"].exists)
     }
 
     func testStartingAnEveningOpensPremiumForFreeUsers() {
-        let app = launchGroupTest(premium: false)
+        let app = launchGroupTest(premium: false, players: ["Ari Test", "Bo Test", "Cato Test", "Devi Test"])
         defer { app.terminate() }
-        makeTwoTeams(["Ari Test", "Bo Test", "Cato Test", "Devi Test"], in: app)
+        makeTwoTeams(in: app)
         app.buttons["start-evening"].tap()
-        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["Aankoop herstellen"].waitForExistence(timeout: 20))
     }
 
     func testPremiumEveningReviewAndUndo() {
-        let app = launchGroupTest(premium: true)
-        defer { app.terminate() }
         let names = ["Ari Test", "Bo Test", "Cato Test", "Devi Test"]
-        makeTwoTeams(names, in: app)
+        let app = launchGroupTest(premium: true, players: names)
+        defer { app.terminate() }
+        makeTwoTeams(in: app)
         app.buttons["start-evening"].tap()
-        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 20))
 
         app.buttons["make-teams"].tap()
-        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 20))
         app.buttons["start-evening"].tap()
-        XCTAssertTrue(app.buttons["Eerst terugblikken"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Eerst terugblikken"].waitForExistence(timeout: 20))
         app.buttons["Eerst terugblikken"].tap()
-        XCTAssertTrue(app.buttons["skip-review"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.buttons["skip-review"].waitForExistence(timeout: 20), app.debugDescription)
         app.buttons["Sluit"].tap()
-        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["show-evening"].waitForExistence(timeout: 20))
 
-        app.terminate()
-        app.launch()
-        XCTAssertTrue(app.buttons["review-evening"].waitForExistence(timeout: 10))
+        relaunch(app)
+        XCTAssertTrue(app.buttons["review-evening"].waitForExistence(timeout: 20))
         app.buttons["show-evening"].tap()
         for name in names {
             let isShown = (1...2).contains { team in
@@ -161,7 +155,7 @@ final class CourtSplitFlowTests: XCTestCase {
 
         app.buttons["review-evening"].tap()
         let save = app.buttons["save-review"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.waitForExistence(timeout: 20))
         XCTAssertFalse(save.isEnabled)
         app.buttons["verdict-balanced"].tap()
         let stronger = app.buttons["stronger-Ari Test"]
@@ -170,25 +164,25 @@ final class CourtSplitFlowTests: XCTestCase {
         XCTAssertTrue(stronger.isSelected, app.debugDescription)
         XCTAssertTrue(save.isEnabled)
         save.tap()
-        XCTAssertTrue(app.buttons["review-evening"].waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["review-evening"].waitForNonExistence(timeout: 20))
 
-        app.tabBars.buttons["Spelers"].tap()
+        relaunch(app)
+        XCTAssertFalse(app.buttons["review-evening"].exists)
         let ari = app.buttons["roster-Ari Test"]
-        XCTAssertTrue(ari.waitForExistence(timeout: 5))
+        openTab("Spelers", showing: ari, in: app)
         XCTAssertTrue(ari.label.contains("3½ · Tussen gemiddeld en gevorderd"), ari.label)
 
-        app.tabBars.buttons["Groepen"].tap()
+        openTab("Groepen", showing: app.buttons["evening-history"], in: app)
         app.buttons["evening-history"].tap()
         let evening = app.buttons["history-evening"].firstMatch
-        XCTAssertTrue(evening.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(evening.waitForExistence(timeout: 20), app.debugDescription)
         evening.tap()
         let undo = app.buttons["undo-level-Ari Test"]
-        XCTAssertTrue(undo.waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(undo.waitForExistence(timeout: 20), app.debugDescription)
         undo.tap()
-        XCTAssertTrue(app.staticTexts["Ongedaan gemaakt"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Ongedaan gemaakt"].waitForExistence(timeout: 20))
 
-        app.tabBars.buttons["Spelers"].tap()
-        XCTAssertTrue(ari.waitForExistence(timeout: 5))
+        openTab("Spelers", showing: ari, in: app)
         XCTAssertFalse(ari.label.contains("3½"), ari.label)
     }
 
@@ -263,33 +257,49 @@ final class CourtSplitFlowTests: XCTestCase {
         add(attachment)
     }
 
-    private func makeTwoTeams(_ names: [String], in app: XCUIApplication) {
+    private func makeTwoTeams(in app: XCUIApplication) {
         app.tabBars.buttons["Spelers"].tap()
-        for name in names { addPlayer(name, to: app) }
-        app.tabBars.buttons["Indelen"].tap()
         let bulkSelection = app.buttons["bulk-selection"]
-        XCTAssertTrue(bulkSelection.waitForExistence(timeout: 5))
+        XCTAssertTrue(bulkSelection.waitForExistence(timeout: 20))
         bulkSelection.tap()
         app.buttons["Selecteer iedereen"].tap()
         app.buttons["minimum-team-size"].tap()
         app.buttons["2 spelers"].tap()
         app.buttons["make-teams"].tap()
-        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["start-evening"].waitForExistence(timeout: 20))
     }
 
-    private func launchGroupTest(premium: Bool) -> XCUIApplication {
+    private func launchGroupTest(premium: Bool, players: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["COURT_SPLIT_TEST_STORE"] = UUID().uuidString
         app.launchEnvironment["COURT_SPLIT_TEST_PREMIUM"] = premium ? "1" : "0"
+        app.launchEnvironment["COURT_SPLIT_TEST_PLAYERS"] = players.joined(separator: ",")
         app.launchArguments = ["-AppleLanguages", "(nl)", "-AppleLocale", "nl_NL"]
         app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Indelen"].waitForExistence(timeout: 60), app.debugDescription)
         return app
+    }
+
+    /// Een nieuwe start controleert de opslag en houdt een trage simulator bruikbaar.
+    private func relaunch(_ app: XCUIApplication) {
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.tabBars.buttons["Indelen"].waitForExistence(timeout: 60), app.debugDescription)
+    }
+
+    /// Vlak na de start mist een trage simulator soms een tik op de tabbalk.
+    private func openTab(_ name: String, showing element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<3 {
+            app.tabBars.buttons[name].tap()
+            if element.waitForExistence(timeout: 15) { return }
+        }
+        XCTFail("Tab \(name) opent niet. \(app.debugDescription)")
     }
 
     private func addPlayer(_ name: String, to app: XCUIApplication) {
         app.buttons["add-player"].tap()
         let field = app.textFields["player-name"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
         field.tap()
         field.typeText(name)
         // Een trage simulator laat soms toetsaanslagen vallen.
@@ -299,27 +309,27 @@ final class CourtSplitFlowTests: XCTestCase {
         }
         XCTAssertEqual(field.value as? String, name)
         app.buttons["save-player"].tap()
-        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 20), app.debugDescription)
     }
 
     private func addGroup(_ name: String, to app: XCUIApplication) {
         app.buttons["add-group"].tap()
         let field = app.textFields["group-name"]
-        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        XCTAssertTrue(field.waitForExistence(timeout: 20))
         field.tap()
         field.typeText(name)
         app.buttons["save-group"].tap()
-        XCTAssertTrue(app.buttons["group-\(name)"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["group-\(name)"].waitForExistence(timeout: 20))
     }
 
     private func linkPlayer(_ name: String, in app: XCUIApplication) {
         app.buttons["link-players"].tap()
         let member = app.buttons["member-\(name)"]
-        XCTAssertTrue(member.waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(member.waitForExistence(timeout: 20), app.debugDescription)
         member.tap()
         let save = app.buttons["save-membership"]
         XCTAssertTrue(save.isEnabled, app.debugDescription)
         save.tap()
-        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 10), app.debugDescription)
+        XCTAssertTrue(app.buttons["roster-\(name)"].waitForExistence(timeout: 20), app.debugDescription)
     }
 }

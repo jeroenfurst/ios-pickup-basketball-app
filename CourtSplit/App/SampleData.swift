@@ -2,15 +2,21 @@
 import Foundation
 import SwiftData
 
-/// Fictieve spelers en avonden voor de App Store-screenshots. Zit niet in de Release-app.
+/// Fictieve spelers voor de UI-tests en de App Store-screenshots. Zit niet in de Release-app.
 @MainActor
 enum SampleData {
     static func seedIfRequested(_ context: ModelContext) {
         let environment = ProcessInfo.processInfo.environment
         guard environment["COURT_SPLIT_TEST_STORE"] != nil,
-              environment["COURT_SPLIT_SAMPLE_DATA"] == "1",
               (try? context.fetchCount(FetchDescriptor<Player>())) == 0 else { return }
-        try? seed(context)
+        if environment["COURT_SPLIT_SAMPLE_DATA"] == "1" {
+            try? seed(context)
+        } else if let names = environment["COURT_SPLIT_TEST_PLAYERS"] {
+            for name in names.split(separator: ",") {
+                context.insert(Player(name: String(name), rating: nil, positions: []))
+            }
+            try? context.save()
+        }
     }
 
     private static func seed(_ context: ModelContext) throws {
@@ -28,8 +34,8 @@ enum SampleData {
             return player
         }
         for player in players { context.insert(player) }
-        let tuesday = RosterGroup(name: isDutch ? "Dinsdagavond" : "Tuesday night")
-        let friday = RosterGroup(name: isDutch ? "Vrijdaggroep" : "Friday group")
+        let tuesday = RosterGroup(name: isDutch ? "Dinsdag" : "Tuesday")
+        let friday = RosterGroup(name: isDutch ? "Vrijdag" : "Friday")
         context.insert(tuesday)
         context.insert(friday)
         tuesday.players = players
