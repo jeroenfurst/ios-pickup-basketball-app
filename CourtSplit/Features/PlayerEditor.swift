@@ -4,19 +4,26 @@ struct PlayerEditor: View {
     @Environment(\.dismiss) private var dismiss
     @FocusState private var nameFocused: Bool
     @State private var name: String
-    @State private var rating: Int?
+    @State private var level: SkillLevel?
     @State private var positions: Set<BasketballPosition>
     @State private var showsSaveError = false
 
     private let isNewPlayer: Bool
-    private let save: (String, Int?, Set<BasketballPosition>) -> Bool
+    private let currentLevel: SkillLevel?
+    private let save: (String, SkillLevel?, Set<BasketballPosition>) -> Bool
 
-    init(player: Player?, save: @escaping (String, Int?, Set<BasketballPosition>) -> Bool) {
+    init(player: Player?, save: @escaping (String, SkillLevel?, Set<BasketballPosition>) -> Bool) {
         _name = State(initialValue: player?.name ?? "")
-        _rating = State(initialValue: player?.rating)
+        _level = State(initialValue: player?.level)
         _positions = State(initialValue: player?.positions ?? [])
+        currentLevel = player?.level
         isNewPlayer = player == nil
         self.save = save
+    }
+
+    private var levelOptions: [SkillLevel] {
+        (1...5).compactMap { SkillLevel(rating: $0, hasHalf: false) }
+            + [currentLevel].compactMap { $0 }.filter(\.hasHalf)
     }
 
     private var trimmedName: String {
@@ -43,29 +50,23 @@ struct PlayerEditor: View {
                 }
                 .listRowBackground(Theme.card)
                 Section {
-                    Picker("Vaardigheidsniveau", selection: $rating) {
-                        Text("Onbekend").tag(nil as Int?)
-                        ForEach(1...5, id: \.self) { value in
+                    Picker("Vaardigheidsniveau", selection: $level) {
+                        Text("Onbekend").tag(nil as SkillLevel?)
+                        ForEach(levelOptions.sorted(), id: \.self) { value in
                             Text(Self.levelLabel(value)).tag(Optional(value))
                         }
                     }
                     .pickerStyle(.menu)
                 } footer: {
-                    if let rating {
-                        Text(Self.levelDescription(rating))
+                    if let level {
+                        Text(Self.levelDescription(level))
                     } else {
                         Text("Zonder niveau telt een speler mee als niveau 3.")
                     }
                 }
                 .courtRowBackground()
                 Section {
-                    ForEach(BasketballPosition.allCases, id: \.self) { position in
-                        Toggle(position.title, isOn: Binding(
-                            get: { positions.contains(position) },
-                            set: { setPosition(position, isOn: $0) }
-                        ))
-                        .accessibilityIdentifier("position-\(position.rawValue)")
-                    }
+                    PositionPicker(positions: $positions)
                 } header: {
                     Text("Posities")
                 } footer: {
@@ -82,7 +83,7 @@ struct PlayerEditor: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Bewaar") {
-                        if save(trimmedName, rating, positions) {
+                        if save(trimmedName, level, positions) {
                             dismiss()
                         } else {
                             showsSaveError = true
@@ -101,30 +102,24 @@ struct PlayerEditor: View {
         }
     }
 
-    private func setPosition(_ position: BasketballPosition, isOn: Bool) {
-        if !isOn {
-            positions.remove(position)
-        } else if position == .allround {
-            positions = [.allround]
-        } else {
-            positions.remove(.allround)
-            positions.insert(position)
-        }
-    }
-
-    static func levelLabel(_ rating: Int) -> LocalizedStringKey {
-        switch rating {
-        case 1: "1 · Beginner"
-        case 2: "2 · Recreatief"
-        case 3: "3 · Gemiddeld"
-        case 4: "4 · Gevorderd"
-        case 5: "5 · Sterk"
+    static func levelLabel(_ level: SkillLevel) -> LocalizedStringKey {
+        switch level.halfPoints {
+        case 2: "1 · Beginner"
+        case 3: "1½ · Tussen beginner en recreatief"
+        case 4: "2 · Recreatief"
+        case 5: "2½ · Tussen recreatief en gemiddeld"
+        case 6: "3 · Gemiddeld"
+        case 7: "3½ · Tussen gemiddeld en gevorderd"
+        case 8: "4 · Gevorderd"
+        case 9: "4½ · Tussen gevorderd en sterk"
+        case 10: "5 · Sterk"
         default: "Onbekend"
         }
     }
 
-    private static func levelDescription(_ rating: Int) -> LocalizedStringKey {
-        switch rating {
+    private static func levelDescription(_ level: SkillLevel) -> LocalizedStringKey {
+        if level.hasHalf { return "Een half niveau komt uit een terugblik en telt mee bij het indelen." }
+        return switch level.rating {
         case 1: "Leert de spelregels en basistechniek."
         case 2: "Speelt af en toe en beheerst de basis."
         case 3: "Speelt regelmatig en kan goed meedoen in een gemengd team."

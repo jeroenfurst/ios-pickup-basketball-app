@@ -1,13 +1,28 @@
 import SwiftUI
 
+/// Wat het teamscherm nodig heeft om een speelavond te starten.
+struct TeamResultStart {
+    let hasOpenEvening: Bool
+    /// Geeft `false` terug als opslaan niet lukt.
+    let begin: () -> Bool
+    let reviewFirst: () -> Void
+}
+
 struct TeamResultView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(PremiumStore.self) private var premium
+    @State private var showsPremium = false
+    @State private var showsOpenEvening = false
+    @State private var showsSaveError = false
     @State private var isSwapping = false
     @State private var firstPlayerID: UUID?
 
     let teams: [[PlayerSnapshot]]
-    let redistribute: () -> Void
-    let swap: (UUID, UUID) -> Void
+    var lockedIDs: Set<UUID> = []
+    var redistribute: (() -> Void)?
+    var start: TeamResultStart?
+    /// Geeft `false` terug als opslaan niet lukt.
+    let swap: (UUID, UUID) -> Bool
 
     private var firstTeam: Int? {
         guard let firstPlayerID else { return nil }
@@ -81,17 +96,60 @@ struct TeamResultView: View {
                         .frame(maxWidth: .infinity)
                         .padding()
                         .background(.bar)
-                } else {
-                    Button(action: redistribute) {
-                        Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
+                } else if start != nil || redistribute != nil {
+                    VStack(spacing: 8) {
+                        if let start { startButton(start) }
+                        if let redistribute {
+                            Button(action: redistribute) {
+                                Label("Opnieuw verdelen", systemImage: "arrow.clockwise")
+                            }
+                            .buttonStyle(CourtSecondaryButtonStyle())
+                        }
                     }
-                    .buttonStyle(CourtSecondaryButtonStyle())
                     .padding(.horizontal)
                     .padding(.vertical, 8)
                     .background(.bar)
                 }
             }
+            .sheet(isPresented: $showsPremium) { PremiumView() }
+            .confirmationDialog(
+                "Er staat nog een avond open",
+                isPresented: $showsOpenEvening,
+                titleVisibility: .visible,
+                presenting: start
+            ) { start in
+                Button("Eerst terugblikken", action: start.reviewFirst)
+                Button("Vervang teams", role: .destructive) { begin(start) }
+                Button("Annuleer", role: .cancel) {}
+            } message: { _ in
+                Text("Blik eerst terug op de bewaarde teams, of vervang ze door deze indeling.")
+            }
+            .alert("Opslaan is niet gelukt", isPresented: $showsSaveError) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Probeer het opnieuw.")
+            }
         }
+    }
+
+    private func startButton(_ start: TeamResultStart) -> some View {
+        Button {
+            if !premium.isPremium {
+                showsPremium = true
+            } else if start.hasOpenEvening {
+                showsOpenEvening = true
+            } else {
+                begin(start)
+            }
+        } label: {
+            Label("We gaan spelen", systemImage: premium.isPremium ? "basketball.fill" : "lock")
+        }
+        .buttonStyle(CourtPrimaryButtonStyle())
+        .accessibilityIdentifier("start-evening")
+    }
+
+    private func begin(_ start: TeamResultStart) {
+        if !start.begin() { showsSaveError = true }
     }
 
     private func swapButton(_ player: PlayerSnapshot, teamIndex: Int) -> some View {
@@ -100,7 +158,7 @@ struct TeamResultView: View {
             if isFirst {
                 firstPlayerID = nil
             } else if let firstPlayerID {
-                swap(firstPlayerID, player.id)
+                if !swap(firstPlayerID, player.id) { showsSaveError = true }
                 self.firstPlayerID = nil
                 isSwapping = false
             } else {
@@ -121,7 +179,7 @@ struct TeamResultView: View {
         }
         .buttonStyle(.plain)
         .courtRowBackground()
-        .disabled(firstTeam == teamIndex && !isFirst)
+        .disabled(lockedIDs.contains(player.id) || (firstTeam == teamIndex && !isFirst))
         .accessibilityValue(isFirst ? Text("Geselecteerd om te wisselen") : Text(""))
         .accessibilityIdentifier("swap-team-\(teamIndex + 1)-\(player.name)")
     }

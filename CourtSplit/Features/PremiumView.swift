@@ -16,6 +16,8 @@ struct PremiumView: View {
                         .font(.system(.title, design: .rounded, weight: .bold))
                     Text("Maak een groep per speelmoment of vriendengroep. Gebruik dezelfde speler in meerdere groepen en deel teams in voor de groep die vandaag speelt.")
                         .foregroundStyle(.secondary)
+                    Text("Blik na het spelen terug op de teams. Stel spelers bij en krijg na meerdere avonden suggesties voor hun niveau.")
+                        .foregroundStyle(.secondary)
                     if premium.isPremium {
                         Label("Premium is actief", systemImage: "checkmark.seal.fill")
                             .font(.headline)

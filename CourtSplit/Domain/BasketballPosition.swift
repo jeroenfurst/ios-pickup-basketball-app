@@ -28,6 +28,15 @@ enum BasketballPosition: String, CaseIterable, Hashable {
         }
     }
 
+    /// Vaste volgorde, zodat dezelfde keuze altijd dezelfde codes geeft.
+    static func codes(_ positions: Set<Self>) -> [String] {
+        allCases.filter(positions.contains).map(\.rawValue)
+    }
+
+    static func positions(from codes: [String]) -> Set<Self> {
+        Set(codes.compactMap { Self(rawValue: $0) })
+    }
+
     static func summary(_ positions: Set<Self>) -> String {
         allCases.filter(positions.contains).map { position in
             position == .allround ? position.title : position.rawValue

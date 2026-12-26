@@ -9,33 +9,72 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-and-test:
-    runs-on: xcode-27
-    timeout-minutes: 20
+    # Een standaardrunner: gratis voor een publieke repository. `xcode-27` wordt altijd berekend.
+    runs-on: macos-26-intel
+    timeout-minutes: 65
     strategy:
       fail-fast: false
       matrix:
-        suite: [standard, premium]
+        suite: [unit, free, groups, evening]
     steps:
       - uses: actions/checkout@v7
-      - name: Selecteer Xcode 27
+      - name: Start de simulator en bouw de app met tests
+        timeout-minutes: 25
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.0.app/Contents/Developer
+          set -euo pipefail
           xcodebuild -version
-      - name: Bouw voor de iPhone-simulator
-        if: matrix.suite == 'standard'
+          device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"] in ("iPhone 18 Pro", "iPhone 17 Pro")))')
+          echo "DEVICE_ID=$device" >> "$GITHUB_ENV"
+          xcrun simctl boot "$device" &
+          xcodebuild build-for-testing -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
+            -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$RUNNER_TEMP/DerivedData" CODE_SIGNING_ALLOWED=NO
+          wait || true
+          xcrun simctl bootstatus "$device" -b
+      - name: Draai de tests van dit deel
+        timeout-minutes: 20
+        env:
+          TEST_SUITE: ${{ matrix.suite }}
         run: |
-          xcodebuild build -project CourtSplit.xcodeproj -scheme CourtSplit \
-            -configuration Debug -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
+          flow='CourtSplitUITests/CourtSplitFlowTests'
+          case "$TEST_SUITE" in
+            unit) tests=(CourtSplitTests) ;;
+            free) tests=(
+              "$flow/testAddPlayersRelaunchSearchSplitAndSwap"
+              "$flow/testAddingAGroupOpensPremiumForFreeUsers"
+              "$flow/testStartingAnEveningOpensPremiumForFreeUsers"
+            ) ;;
+            groups) tests=("$flow/testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup") ;;
+            evening) tests=("$flow/testPremiumEveningReviewAndUndo") ;;
+          esac
+          xcodebuild test-without-building -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
+            -destination "platform=iOS Simulator,id=$DEVICE_ID" -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 900 -maximum-test-execution-time-allowance 900 \
+            "${tests[@]/#/-only-testing:}" -resultBundlePath CourtSplit.xcresult
+      - name: Bewaar testresultaten
+        if: always()
+        timeout-minutes: 3
+        uses: actions/upload-artifact@v7
+        with:
+          name: CourtSplit-testresultaten-${{ matrix.suite }}
+          path: CourtSplit.xcresult
+          if-no-files-found: ignore
       - name: Controleer het Release-archief zonder ondertekening
-        if: matrix.suite == 'standard'
+        if: ${{ !cancelled() && matrix.suite == 'unit' }}
+        timeout-minutes: 15
         run: |
           xcodebuild archive -project CourtSplit.xcodeproj -scheme CourtSplit \
             -configuration Release -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/CourtSplit.xcarchive" CODE_SIGNING_ALLOWED=NO
       - name: Controleer exportinstelling en privacy in het Release-archief
-        if: matrix.suite == 'standard'
+        if: ${{ !cancelled() && matrix.suite == 'unit' }}
+        timeout-minutes: 1
         run: |
           python3 - "$RUNNER_TEMP/CourtSplit.xcarchive/Products/Applications/CourtSplit.app" <<'PY'
           import plistlib
@@ -58,28 +97,3 @@ jobs:
           if any(app.rglob("*.storekit")):
               raise SystemExit("Het Release-archief bevat de lokale StoreKit-testconfiguratie.")
           PY
-      - name: Kies een beschikbare iPhone
-        run: |
-          DEVICE_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; print(next(device["udid"] for devices in json.load(sys.stdin)["devices"].values() for device in devices if device["name"].startswith("iPhone")))')
-          echo "DEVICE_ID=$DEVICE_ID" >> "$GITHUB_ENV"
-          xcrun simctl list devices available
-      - name: Draai unit-tests en de UI-flow
-        env:
-          TEST_SUITE: ${{ matrix.suite }}
-        run: |
-          premium_test='CourtSplitUITests/CourtSplitFlowTests/testPremiumGroupsSharePlayersAndLimitAttendanceToTheActiveGroup'
-          if [[ "$TEST_SUITE" == 'premium' ]]; then
-            test_filter="-only-testing:$premium_test"
-          else
-            test_filter="-skip-testing:$premium_test"
-          fi
-          xcodebuild test -project CourtSplit.xcodeproj -scheme CourtSplit -configuration Debug \
-            -destination "platform=iOS Simulator,id=$DEVICE_ID" -parallel-testing-enabled NO \
-            "$test_filter" -resultBundlePath CourtSplit.xcresult CODE_SIGNING_ALLOWED=NO
-      - name: Bewaar testresultaten
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: CourtSplit-testresultaten-${{ matrix.suite }}
-          path: CourtSplit.xcresult
-          if-no-files-found: ignore

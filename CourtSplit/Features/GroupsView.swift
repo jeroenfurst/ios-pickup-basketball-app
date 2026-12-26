@@ -33,6 +33,7 @@ struct GroupsView: View {
     @Environment(PremiumStore.self) private var premium
     @Environment(\.modelContext) private var context
     @State private var showsPremium = false
+    @State private var showsHistory = false
     @State private var editor: EditorRoute?
     @State private var groupToDelete: RosterGroup?
     @State private var showsSaveError = false
@@ -75,10 +76,28 @@ struct GroupsView: View {
                     if premium.isPremium {
                         Text("Kies welke groep je gebruikt bij Spelers en Indelen.")
                     } else {
-                        Text("Met Premium kun je meerdere groepen beheren.")
+                        Text("Met Premium kun je meerdere groepen beheren en terugblikken op gespeelde avonden.")
                     }
                 }
                 .courtRowBackground()
+
+                if premium.isPremium {
+                    Section {
+                        Button { showsHistory = true } label: {
+                            HStack {
+                                Label("Geschiedenis", systemImage: "clock.arrow.circlepath")
+                                Spacer()
+                                Image(systemName: "chevron.right")
+                                    .font(.footnote.weight(.semibold))
+                                    .foregroundStyle(.tertiary)
+                                    .accessibilityHidden(true)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .accessibilityIdentifier("evening-history")
+                    }
+                    .courtRowBackground()
+                }
 
                 Section {
                     Button { showsPremium = true } label: {
@@ -91,6 +110,7 @@ struct GroupsView: View {
             .courtListStyle()
             .navigationTitle("Groepen")
             .sheet(isPresented: $showsPremium) { PremiumView() }
+            .navigationDestination(isPresented: $showsHistory) { EveningHistoryView() }
             .sheet(item: $editor) { route in
                 GroupNameEditor(group: route.group) { name in
                     guard premium.isPremium else { return false }
@@ -111,9 +131,10 @@ struct GroupsView: View {
                 Button("Verwijder groep", role: .destructive) {
                     guard premium.isPremium else { return }
                     let wasActive = activeGroup?.id == group.id
-                    if saveChanges({ context.delete(group) }) {
+                    do {
+                        try EveningJournal(context: context).deleteGroup(group, at: .now)
                         if wasActive { select(nil) }
-                    } else {
+                    } catch {
                         showsSaveError = true
                     }
                 }
@@ -127,6 +148,7 @@ struct GroupsView: View {
             }
             .onChange(of: premium.isPremium) { _, isPremium in
                 if !isPremium {
+                    showsHistory = false
                     editor = nil
                     groupToDelete = nil
                 }
@@ -225,9 +247,9 @@ private struct PrivacyPolicyView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("Court Split bewaart namen, niveaus, posities, groepen en je groepskeuze op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.")
+                Text("Court Split bewaart namen, niveaus, posities, groepen, je groepskeuze en gespeelde avonden met je oordelen en aanpassingen op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.")
                 Text("Apple verwerkt aankopen en aankoopherstel via de App Store. Court Split ontvangt van Apple de aankoopstatus om Premium te activeren.")
-                Text("Je kunt spelers en extra groepen in de app verwijderen. Verwijder de app om de lokale gegevens van het apparaat te wissen.")
+                Text("Je kunt spelers en extra groepen in de app verwijderen. Avonden verwijder je met Premium onder Geschiedenis. Als je een speler verwijdert, verdwijnen diens gegevens ook uit bewaarde avonden. Verwijder de app om de lokale gegevens van het apparaat te wissen.")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()

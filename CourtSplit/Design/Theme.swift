@@ -89,18 +89,23 @@ struct PlayerAvatar: View {
 
 /// Vijf stippen die het niveau van een speler tonen.
 struct RatingDots: View {
-    let rating: Int
+    let level: SkillLevel
 
     var body: some View {
         HStack(spacing: 4) {
             ForEach(1...5, id: \.self) { value in
                 Circle()
-                    .fill(value <= rating ? Theme.orange : Theme.separator)
+                    .fill(value <= level.rating ? Theme.orange : Theme.separator)
+                    .overlay {
+                        if level.hasHalf && value == level.rating + 1 {
+                            Circle().trim(from: 0.25, to: 0.75).fill(Theme.orange)
+                        }
+                    }
                     .frame(width: 8, height: 8)
             }
         }
         .accessibilityElement()
-        .accessibilityLabel(Text("Niveau \(rating) van 5"))
+        .accessibilityLabel(Text("Niveau \(level.text) van 5"))
     }
 }
 

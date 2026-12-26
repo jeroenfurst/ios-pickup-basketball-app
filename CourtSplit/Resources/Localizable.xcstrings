@@ -1,6 +1,17 @@
 {
   "sourceLanguage": "nl",
   "strings": {
+    "%@ zat %lld van de %lld keer in het te sterke team.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ was on the too-strong team %lld out of %lld times."
+          }
+        }
+      }
+    },
     "%lld spelers": {
       "extractionState": "manual",
       "localizations": {
@@ -45,6 +56,17 @@
         }
       }
     },
+    "1½ · Tussen beginner en recreatief": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1½ · Between beginner and casual"
+          }
+        }
+      }
+    },
     "2 · Recreatief": {
       "extractionState": "manual",
       "localizations": {
@@ -52,6 +74,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "2 · Casual"
+          }
+        }
+      }
+    },
+    "2½ · Tussen recreatief en gemiddeld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2½ · Between casual and intermediate"
           }
         }
       }
@@ -67,6 +100,17 @@
         }
       }
     },
+    "3½ · Tussen gemiddeld en gevorderd": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3½ · Between intermediate and advanced"
+          }
+        }
+      }
+    },
     "4 · Gevorderd": {
       "extractionState": "manual",
       "localizations": {
@@ -74,6 +118,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "4 · Advanced"
+          }
+        }
+      }
+    },
+    "4½ · Tussen gevorderd en sterk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "4½ · Between advanced and strong"
           }
         }
       }
@@ -107,6 +162,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "The purchase failed. Try again."
+          }
+        }
+      }
+    },
+    "Aanpassingen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adjustments"
           }
         }
       }
@@ -188,6 +254,17 @@
         }
       }
     },
+    "Avond verwijderen?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete session?"
+          }
+        }
+      }
+    },
     "Bekijk teams": {
       "extractionState": "manual",
       "localizations": {
@@ -206,6 +283,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        }
+      }
+    },
+    "Blik eerst terug op de bewaarde teams, of vervang ze door deze indeling.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the saved teams first, or replace them with this split."
+          }
+        }
+      }
+    },
+    "Blik na het spelen terug op de teams. Stel spelers bij en krijg na meerdere avonden suggesties voor hun niveau.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review the teams after playing. Adjust players and get level suggestions after several sessions."
           }
         }
       }
@@ -243,13 +342,13 @@
         }
       }
     },
-    "Court Split bewaart namen, niveaus, posities, groepen en je groepskeuze op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.": {
+    "Court Split bewaart namen, niveaus, posities, groepen, je groepskeuze en gespeelde avonden met je oordelen en aanpassingen op dit apparaat. De app verstuurt deze gegevens niet naar de ontwikkelaar en gebruikt geen advertenties of analytics.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Court Split stores names, skill levels, positions, groups, and your selected group on this device. The app does not send this data to the developer or use ads or analytics."
+            "value": "Court Split stores names, skill levels, positions, groups, your selected group, and played sessions with your verdicts and adjustments on this device. The app does not send this data to the developer or use ads or analytics."
           }
         }
       }
@@ -320,6 +419,28 @@
         }
       }
     },
+    "Deze speler is later gewijzigd.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This player was changed later."
+          }
+        }
+      }
+    },
+    "Een half niveau komt uit een terugblik en telt mee bij het indelen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Half levels come from a review and count when splitting teams."
+          }
+        }
+      }
+    },
     "Eenmalige aankoop": {
       "extractionState": "manual",
       "localizations": {
@@ -327,6 +448,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "One-time purchase"
+          }
+        }
+      }
+    },
+    "Eerst terugblikken": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review first"
           }
         }
       }
@@ -342,6 +474,50 @@
         }
       }
     },
+    "Er staat nog een avond open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You still have an open session"
+          }
+        }
+      }
+    },
+    "Geen oordeel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No verdict"
+          }
+        }
+      }
+    },
+    "Geen positie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No position"
+          }
+        }
+      }
+    },
+    "Gelijkwaardig": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Even teams"
+          }
+        }
+      }
+    },
     "Gereed": {
       "extractionState": "manual",
       "localizations": {
@@ -349,6 +525,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        }
+      }
+    },
+    "Geschiedenis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "History"
           }
         }
       }
@@ -430,6 +617,17 @@
         }
       }
     },
+    "Hoe was het %@?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How was %@?"
+          }
+        }
+      }
+    },
     "Indelen": {
       "extractionState": "manual",
       "localizations": {
@@ -452,13 +650,24 @@
         }
       }
     },
-    "Je kunt spelers en extra groepen in de app verwijderen. Verwijder de app om de lokale gegevens van het apparaat te wissen.": {
+    "Ja": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can delete players and extra groups in the app. Uninstall the app to erase its local data from the device."
+            "value": "Yes"
+          }
+        }
+      }
+    },
+    "Je kunt spelers en extra groepen in de app verwijderen. Avonden verwijder je met Premium onder Geschiedenis. Als je een speler verwijdert, verdwijnen diens gegevens ook uit bewaarde avonden. Verwijder de app om de lokale gegevens van het apparaat te wissen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can delete players and extra groups in the app. With Premium, you can delete sessions under History. Deleting a player also removes their details from saved sessions. Uninstall the app to erase its local data from the device."
           }
         }
       }
@@ -562,6 +771,28 @@
         }
       }
     },
+    "Maak ongedaan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "Maak opnieuw teams met je nieuwe feedback.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make new teams with your latest feedback."
+          }
+        }
+      }
+    },
     "Maak teams": {
       "extractionState": "manual",
       "localizations": {
@@ -569,6 +800,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make teams"
+          }
+        }
+      }
+    },
+    "Maak teams en tik op We gaan spelen om een avond te bewaren.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make teams and tap Let's play to save a session."
           }
         }
       }
@@ -584,13 +826,13 @@
         }
       }
     },
-    "Met Premium kun je meerdere groepen beheren.": {
+    "Met Premium kun je meerdere groepen beheren en terugblikken op gespeelde avonden.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Premium lets you manage multiple groups."
+            "value": "Premium lets you manage multiple groups and review played sessions."
           }
         }
       }
@@ -639,13 +881,68 @@
         }
       }
     },
-    "Niveau %lld van 5": {
+    "Negeer": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Level %lld out of 5"
+            "value": "Ignore"
+          }
+        }
+      }
+    },
+    "Niveau %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %@"
+          }
+        }
+      }
+    },
+    "Niveau %@ van 5": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %@ out of 5"
+          }
+        }
+      }
+    },
+    "Niveau %@ → %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %@ → %@"
+          }
+        }
+      }
+    },
+    "Niveaus en posities blijven staan. Deze avond telt niet meer mee voor suggesties.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levels and positions stay as they are. This session no longer counts toward suggestions."
+          }
+        }
+      }
+    },
+    "Nog geen avonden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sessions yet"
           }
         }
       }
@@ -679,6 +976,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
+          }
+        }
+      }
+    },
+    "Ongedaan gemaakt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undone"
           }
         }
       }
@@ -734,6 +1042,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "PG · Point guard"
+          }
+        }
+      }
+    },
+    "Pas aan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply"
+          }
+        }
+      }
+    },
+    "Pas alleen spelers aan die opvielen. Een stap is een half niveau.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only adjust players who stood out. One step is half a level."
+          }
+        }
+      }
+    },
+    "Positie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Position"
+          }
+        }
+      }
+    },
+    "Positie wijzigen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change position"
           }
         }
       }
@@ -822,6 +1174,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Select everyone"
+          }
+        }
+      }
+    },
+    "Sla over": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Sluit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         }
       }
@@ -947,6 +1321,28 @@
         }
       }
     },
+    "Sterker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stronger"
+          }
+        }
+      }
+    },
+    "Suggesties": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggestions"
+          }
+        }
+      }
+    },
     "Team %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -958,6 +1354,17 @@
         }
       }
     },
+    "Team %lld te sterk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team %lld too strong"
+          }
+        }
+      }
+    },
     "Teamindeling": {
       "extractionState": "manual",
       "localizations": {
@@ -965,6 +1372,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Team lineup"
+          }
+        }
+      }
+    },
+    "Teams van %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teams for %@"
+          }
+        }
+      }
+    },
+    "Terugblik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
           }
         }
       }
@@ -991,6 +1420,28 @@
         }
       }
     },
+    "Vervang teams": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace teams"
+          }
+        }
+      }
+    },
+    "Verwijder avond": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete session"
+          }
+        }
+      }
+    },
     "Verwijder groep": {
       "extractionState": "manual",
       "localizations": {
@@ -1013,6 +1464,17 @@
         }
       }
     },
+    "Verwijderde speler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted player"
+          }
+        }
+      }
+    },
     "Voeg eerst spelers toe": {
       "extractionState": "manual",
       "localizations": {
@@ -1020,6 +1482,28 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add players first"
+          }
+        }
+      }
+    },
+    "Waren de teams gelijkwaardig?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Were the teams even?"
+          }
+        }
+      }
+    },
+    "We gaan spelen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's play"
           }
         }
       }
@@ -1064,6 +1548,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Players without a rating count as level 3."
+          }
+        }
+      }
+    },
+    "Zwakker": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weaker"
           }
         }
       }

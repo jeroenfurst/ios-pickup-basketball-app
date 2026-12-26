@@ -89,6 +89,46 @@ final class PlayerStoreTests: XCTestCase {
         XCTAssertTrue(friday.players.isEmpty)
     }
 
+    @MainActor
+    func testVersion030StoreKeepsGroupsAndAcceptsEvenings() throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let url = directory.appendingPathComponent("Released.store")
+        let playerID = UUID()
+
+        do {
+            let config = ModelConfiguration(url: url, cloudKitDatabase: .none)
+            let old = try ModelContainer(
+                for: ReleasedRoster.Player.self, ReleasedRoster.RosterGroup.self, configurations: config
+            )
+            let player = ReleasedRoster.Player(id: playerID, name: "Noa", rating: 4, positionCodes: "PG,SG")
+            let group = ReleasedRoster.RosterGroup(name: "Dinsdag")
+            old.mainContext.insert(player)
+            old.mainContext.insert(group)
+            group.players.append(player)
+            try old.mainContext.save()
+        }
+
+        do {
+            let store = try openStore(at: url)
+            let player = try XCTUnwrap(store.mainContext.fetch(FetchDescriptor<Player>()).first)
+            let group = try XCTUnwrap(store.mainContext.fetch(FetchDescriptor<RosterGroup>()).first)
+            XCTAssertEqual(player.id, playerID)
+            XCTAssertEqual(player.level, SkillLevel(halfPoints: 8))
+            XCTAssertEqual(player.positions, [.pointGuard, .shootingGuard])
+            XCTAssertEqual(group.players.map(\.id), [playerID])
+            let other = PlayerSnapshot(id: UUID(), name: "Sam", rating: nil)
+            try EveningJournal(context: store.mainContext)
+                .start([[player.snapshot], [other]], group: group, at: Date(timeIntervalSince1970: 1))
+        }
+
+        let reopened = try openStore(at: url)
+        let evening = try XCTUnwrap(reopened.mainContext.fetch(FetchDescriptor<PlayedEvening>()).first)
+        XCTAssertEqual(evening.groupName, "Dinsdag")
+        XCTAssertEqual(evening.snapshots.map { $0.map(\.name) }, [["Noa"], ["Sam"]])
+    }
+
     func testOnlyUneditedLegacyExamplesAreHidden() throws {
         let id = try XCTUnwrap(UUID(uuidString: "A7C917C1-970E-4C6C-A5C1-675E2891B900"))
         let oldExample = Player(id: id, name: "Ari Voorbeeld", rating: 2)
@@ -101,7 +141,40 @@ final class PlayerStoreTests: XCTestCase {
 
     private func openStore(at url: URL) throws -> ModelContainer {
         let config = ModelConfiguration(url: url, cloudKitDatabase: .none)
-        return try ModelContainer(for: Player.self, RosterGroup.self, configurations: config)
+        return try ModelContainer(for: Player.self, RosterGroup.self, PlayedEvening.self, configurations: config)
+    }
+}
+
+/// Het opslagmodel van v0.3.0.
+private enum ReleasedRoster {
+    @Model
+    final class Player {
+        @Attribute(.unique) var id: UUID
+        var name: String
+        var rating: Int?
+        private var positionCodes: String? = nil
+        var isInDefaultGroup: Bool? = nil
+        var groups: [RosterGroup]? = nil
+
+        init(id: UUID, name: String, rating: Int?, positionCodes: String?) {
+            self.id = id
+            self.name = name
+            self.rating = rating
+            self.positionCodes = positionCodes
+        }
+    }
+
+    @Model
+    final class RosterGroup {
+        @Attribute(.unique) var id: UUID
+        var name: String
+        @Relationship(deleteRule: .nullify, inverse: \Player.groups)
+        var players: [Player] = []
+
+        init(name: String) {
+            id = UUID()
+            self.name = name
+        }
     }
 }
 
