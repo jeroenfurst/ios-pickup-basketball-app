@@ -258,7 +258,6 @@ final class CourtSplitFlowTests: XCTestCase {
     }
 
     private func makeTwoTeams(in app: XCUIApplication) {
-        app.tabBars.buttons["Spelers"].tap()
         let bulkSelection = app.buttons["bulk-selection"]
         XCTAssertTrue(bulkSelection.waitForExistence(timeout: 20))
         bulkSelection.tap()
